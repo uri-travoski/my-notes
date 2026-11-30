@@ -5,7 +5,7 @@ import PackageDescription
 // links it by that name for the iOS targets.
 let package = Package(
   name: "tauri-plugin-apple-ml",
-  platforms: [.iOS("17.4")],
+  platforms: [.macOS(.v13), .iOS("17.4")],
   products: [
     .library(name: "tauri-plugin-apple-ml", type: .static, targets: ["tauri-plugin-apple-ml"])
   ],
