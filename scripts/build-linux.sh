@@ -13,6 +13,7 @@ case "$ARCH" in
 esac
 
 cd "$ROOT_DIR/application"
+export APPIMAGE_EXTRACT_AND_RUN=1
 pnpm --filter desktop tauri build --target "$RUST_TARGET" --bundles deb,rpm,appimage
 
 if command -v flatpak-builder >/dev/null 2>&1; then

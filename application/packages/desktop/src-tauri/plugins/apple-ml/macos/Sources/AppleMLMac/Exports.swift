@@ -55,7 +55,7 @@ public func appleMlSpeechStatus(locale: SRString) -> SRString {
     return try wait { await speechStatus(id) }
   }
 #else
-  return envelope { throw CoreFailure.code("os-too-old") }
+  return envelope { () -> Bool in throw CoreFailure.code("os-too-old") }
 #endif
 }
 
@@ -74,7 +74,7 @@ public func appleMlSpeechInstall(
     }
   }
 #else
-  return envelope { throw CoreFailure.code("os-too-old") }
+  return envelope { () -> Bool in throw CoreFailure.code("os-too-old") }
 #endif
 }
 
@@ -90,7 +90,7 @@ public func appleMlTranscribe(pcm: SRData, locale: SRString, call: UInt64) -> SR
     return try wait { try await transcribePCM(audio, locale: id, call: call) }
   }
 #else
-  return envelope { throw CoreFailure.code("os-too-old") }
+  return envelope { () -> Bool in throw CoreFailure.code("os-too-old") }
 #endif
 }
 

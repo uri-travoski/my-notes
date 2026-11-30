@@ -119,7 +119,7 @@ const localizations = [...(declared[1] ?? '').matchAll(/'([^']+)'/g)].map((m) =>
 const LOCALIZATIONS = /(<key>CFBundleLocalizations<\/key>\s*<array>)[\s\S]*?\n([ \t]*)(<\/array>)/;
 for (const [plistRel, required] of [
   ['Info.plist', true],
-  ['gen/apple/privacynotes_iOS/Info.plist', false],
+  ['gen/apple/my-notes_iOS/Info.plist', false],
 ]) {
   const plistPath = resolve(root, 'packages/desktop/src-tauri', plistRel);
   const plist = existsSync(plistPath) ? readFileSync(plistPath, 'utf8') : '';

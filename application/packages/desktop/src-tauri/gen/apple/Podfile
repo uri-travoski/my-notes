@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 
-target 'privacynotes_iOS' do
+target 'my-notes_iOS' do
 platform :ios, '17.4'
-  # Pods for privacynotes_iOS
+  # Pods for my-notes_iOS
 end
 
-target 'privacynotes_macOS' do
+target 'my-notes_macOS' do
 platform :osx, '11.0'
-  # Pods for privacynotes_macOS
+  # Pods for my-notes_macOS
 end
 
 # Delete the deployment target for iOS and macOS, causing it to be inherited from the Podfile

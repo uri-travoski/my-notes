@@ -47,16 +47,16 @@ cp "$HERE/src-tauri/PrivacyInfo.xcprivacy" "$GEN/PrivacyInfo.xcprivacy"
 SPEC_CHANGED=0
 
 # Backup exclusion for Library/WebKit and the app group's ShareInbox. A fresh
-# `tauri ios init` wipes privacynotes_iOS/, so keep the canonical source beside
+# `tauri ios init` wipes my-notes_iOS/, so keep the canonical source beside
 # this script and copy it back before xcodegen scans the target folder.
 # Spec: docs/internal/specs/share-into-app.md
-mkdir -p "$GEN/privacynotes_iOS"
-if [ ! -f "$GEN/privacynotes_iOS/BackupExclusion.m" ] || \
-   { [ -f "$GEN/privacynotes.xcodeproj/project.pbxproj" ] && ! grep -q "BackupExclusion.m" "$GEN/privacynotes.xcodeproj/project.pbxproj"; }; then
+mkdir -p "$GEN/my-notes_iOS"
+if [ ! -f "$GEN/my-notes_iOS/BackupExclusion.m" ] || \
+   { [ -f "$GEN/my-notes.xcodeproj/project.pbxproj" ] && ! grep -q "BackupExclusion.m" "$GEN/my-notes.xcodeproj/project.pbxproj"; }; then
   SPEC_CHANGED=1
 fi
-cp "$HERE/scripts/ios-BackupExclusion.m" "$GEN/privacynotes_iOS/BackupExclusion.m"
-echo "Restored BackupExclusion.m in $GEN/privacynotes_iOS."
+cp "$HERE/scripts/ios-BackupExclusion.m" "$GEN/my-notes_iOS/BackupExclusion.m"
+echo "Restored BackupExclusion.m in $GEN/my-notes_iOS."
 if ! grep -q "PrivacyInfo.xcprivacy" "$GEN/project.yml"; then
   python3 - "$GEN/project.yml" <<'PYEOF'
 import sys
@@ -105,7 +105,7 @@ fi
 # embeds the extension in the app. Tauri's template knows neither, so a fresh
 # init drops both; the sources stay in src-tauri/ios-share, outside gen/.
 # Spec: docs/internal/specs/share-into-app.md
-if ! grep -q "privacynotes_Share:" "$GEN/project.yml"; then
+if ! grep -q "my-notes_Share:" "$GEN/project.yml"; then
   python3 - "$GEN/project.yml" "$HERE/src-tauri/ios-share/target.yml" <<'PYEOF'
 import sys
 p, frag = sys.argv[1], sys.argv[2]
@@ -116,7 +116,7 @@ top = [l for l in s.splitlines() if l and not l[0].isspace()]
 if anchor not in s or not top or top[-1] != "targets:":
     sys.exit("apply-ios-appearance-icons: project.yml dependencies anchor not found; "
              "Tauri changed its template, re-derive the share target by hand")
-s = s.replace(anchor, "    dependencies:\n      - target: privacynotes_Share\n      - framework: libapp.a\n", 1)
+s = s.replace(anchor, "    dependencies:\n      - target: my-notes_Share\n      - framework: libapp.a\n", 1)
 open(p, "w").write(s.rstrip("\n") + "\n" + open(frag).read())
 PYEOF
   SPEC_CHANGED=1
