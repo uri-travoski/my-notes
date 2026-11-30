@@ -22,6 +22,7 @@ public struct SpeechStatus: Codable {
   public let status: String
 }
 
+#if compiler(>=6.2)
 @available(iOS 26, macOS 26, *)
 func transcriberFor(_ identifier: String) async throws -> (DictationTranscriber, Locale) {
   guard
@@ -69,6 +70,7 @@ public func speechInstall(_ identifier: String, progress: @escaping (Double) -> 
   }
   return await speechStatus(identifier)
 }
+#endif
 
 /// The one running transcription (Rust lets one run at a time), so a stopped
 /// job ends it instead of letting it run to its end (beta #242 entry 2).
@@ -114,6 +116,7 @@ public func cancelTranscription(_ call: UInt64) {
   runningTranscription.cancel(call)
 }
 
+#if compiler(>=6.2)
 /// 16 kHz mono 16-bit PCM in memory (plugins.md D16: never a file), text
 /// out. The model must be installed first: this never fetches it. The work
 /// runs in a task the plugin holds, so `cancelTranscription` can end it.
@@ -235,3 +238,4 @@ func feed(
     if out.frameLength > 0 { input.yield(AnalyzerInput(buffer: out)) }
   }
 }
+#endif

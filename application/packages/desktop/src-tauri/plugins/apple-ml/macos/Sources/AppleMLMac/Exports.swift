@@ -48,11 +48,15 @@ public func appleMlOcr(image: SRData, languages: SRString) -> SRString {
 
 @_cdecl("apple_ml_speech_status")
 public func appleMlSpeechStatus(locale: SRString) -> SRString {
+#if compiler(>=6.2)
   let id = locale.toString()
   return envelope {
     guard #available(macOS 26, *) else { throw CoreFailure.code("os-too-old") }
     return try wait { await speechStatus(id) }
   }
+#else
+  return envelope { throw CoreFailure.code("os-too-old") }
+#endif
 }
 
 @_cdecl("apple_ml_speech_install")
@@ -60,6 +64,7 @@ public func appleMlSpeechInstall(
   locale: SRString, context: UnsafeRawPointer?,
   progress: @convention(c) (UnsafeRawPointer?, Double) -> Void
 ) -> SRString {
+#if compiler(>=6.2)
   let id = locale.toString()
   let ctx = UInt(bitPattern: context)
   return envelope {
@@ -68,18 +73,25 @@ public func appleMlSpeechInstall(
       try await speechInstall(id) { p in progress(UnsafeRawPointer(bitPattern: ctx), p) }
     }
   }
+#else
+  return envelope { throw CoreFailure.code("os-too-old") }
+#endif
 }
 
 /// 16 kHz mono 16-bit PCM, in memory. `call` is Rust's number for it, which
 /// `apple_ml_cancel` names.
 @_cdecl("apple_ml_transcribe")
 public func appleMlTranscribe(pcm: SRData, locale: SRString, call: UInt64) -> SRString {
+#if compiler(>=6.2)
   let audio = Data(pcm.toArray())
   let id = locale.toString()
   return envelope {
     guard #available(macOS 26, *) else { throw CoreFailure.code("os-too-old") }
     return try wait { try await transcribePCM(audio, locale: id, call: call) }
   }
+#else
+  return envelope { throw CoreFailure.code("os-too-old") }
+#endif
 }
 
 /// Ends the running transcription `call`; it then answers `canceled`.

@@ -89,6 +89,7 @@ class AppleMLPlugin: Plugin, VNDocumentCameraViewControllerDelegate {
   }
 
   @objc public func speechStatus(_ invoke: Invoke) {
+#if compiler(>=6.2)
     Task {
       guard #available(iOS 26, *) else { return invoke.reject("os-too-old", code: "os-too-old") }
       do {
@@ -96,9 +97,13 @@ class AppleMLPlugin: Plugin, VNDocumentCameraViewControllerDelegate {
         invoke.resolve(await AppleMLCore.speechStatus(args.locale))
       } catch { self.fail(invoke, error) }
     }
+#else
+    invoke.reject("os-too-old", code: "os-too-old")
+#endif
   }
 
   @objc public func speechInstall(_ invoke: Invoke) {
+#if compiler(>=6.2)
     Task {
       guard #available(iOS 26, *) else { return invoke.reject("os-too-old", code: "os-too-old") }
       do {
@@ -109,9 +114,13 @@ class AppleMLPlugin: Plugin, VNDocumentCameraViewControllerDelegate {
         invoke.resolve(status)
       } catch { self.fail(invoke, error) }
     }
+#else
+    invoke.reject("os-too-old", code: "os-too-old")
+#endif
   }
 
   @objc public func transcribe(_ invoke: Invoke) {
+#if compiler(>=6.2)
     Task {
       guard #available(iOS 26, *) else { return invoke.reject("os-too-old", code: "os-too-old") }
       do {
@@ -119,6 +128,9 @@ class AppleMLPlugin: Plugin, VNDocumentCameraViewControllerDelegate {
         invoke.resolve(try await transcribePCM(args.pcm, locale: args.locale, call: args.call))
       } catch { self.fail(invoke, error) }
     }
+#else
+    invoke.reject("os-too-old", code: "os-too-old")
+#endif
   }
 
   /// Ends the running transcription; it then answers `canceled`.
