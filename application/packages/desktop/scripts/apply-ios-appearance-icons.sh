@@ -125,6 +125,20 @@ else
   echo "Share extension target already in project.yml, skipping."
 fi
 
+if ! grep -q "AuthenticationServices.framework" "$GEN/project.yml"; then
+  python3 - "$GEN/project.yml" <<'PYEOF'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+anchor = "      - sdk: CoreGraphics.framework\n"
+add = "      - sdk: AuthenticationServices.framework\n"
+if anchor in s:
+    open(p, "w").write(s.replace(anchor, add + anchor, 1))
+PYEOF
+  SPEC_CHANGED=1
+  echo "Registered AuthenticationServices.framework in project.yml."
+fi
+
 # project.yml is only read by xcodegen, and Tauri already ran it during init -
 # so an edit above is invisible until xcodegen runs again. Do it here rather
 # than making the caller remember a second init.
