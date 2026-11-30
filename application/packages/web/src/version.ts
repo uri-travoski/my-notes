@@ -2,4 +2,4 @@
  * Single source of truth for the app version.
  * Bump on every change: patch for fixes/tweaks, minor for features.
  */
-export const VERSION = '0.864.3';
+export const VERSION = '1.1.0';

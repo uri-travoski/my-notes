@@ -272,7 +272,7 @@ const ARROW_UR =
 function landingHeader(): string {
   return `<header class="lp-head">
 <a class="lp-brand" href="${HOME}">
-<img src="/privacy-notes.webp" width="40" height="40" alt="" aria-hidden="true" draggable="false">
+<img src="/my-notes.webp" width="40" height="40" alt="" aria-hidden="true" draggable="false">
 <span class="lp-word">${brandMark()}</span>
 </a>
 <nav class="lp-nav" aria-label="Site">

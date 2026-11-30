@@ -1,20 +1,15 @@
 [package]
-name = "privacynotes"
-version = "0.864.3"
-description = "PrivacyNotes - private notes, encrypted on your device"
-authors = ["Lifetime Labs LLC <hi@lifetimelabs.dev>"]
-homepage = "https://privacynotes.app"
+name = "my-notes"
+version = "1.1.0"
+description = "My Notes - self-hosted private notes, encrypted on your device"
+authors = ["My Notes Contributors"]
+homepage = "https://github.com/mynotes/mynotes"
 edition = "2021"
-# Matches the toolchain the four release-*.yml workflows pin - bump all five together.
-# The floor comes from the tree, not from Tauri's own MSRV: tauri-plugin-iap needs
-# 1.90 and time/serde_with need 1.88, so cargo rejects anything older outright.
-# A floor below the true one is not harmless - it advertises Windows 7 support (the
-# last Rust with it was 1.77.2) that no shipped build has ever had.
-# Spec: docs/contrib/gotchas.md (pinned release toolchains)
+# Matches the toolchain the release-all.yml workflow pins.
 rust-version = "1.97.0"
 
 [lib]
-name = "privacynotes_lib"
+name = "mynotes_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -672,7 +672,7 @@ function renderInline(raw: string, opts?: { inlineTags?: boolean }): string {
       // Raw body text, so the name arrives markdown-escaped.
       const name = unescapeMarkdownText(rawName);
       const clip = inlineSvg([PAPERCLIP_ICON_PATH], '0.95em');
-      return stash(`<span class="pn-attachment-chip" title="This attachment is encrypted and only accessible within PrivacyNotes. Use the full backup (zip) export to include file attachments." style="display:inline-flex;align-items:center;gap:0.35em;padding:0.15em 0.55em;background:rgba(128,128,128,0.12);border:1px solid rgba(128,128,128,0.22);border-radius:6px;font-size:0.9em;cursor:help">${clip}<span>${name} (${size})</span></span>`);
+      return stash(`<span class="pn-attachment-chip" title="This attachment is encrypted and only accessible within My Notes. Use the full backup (zip) export to include file attachments." style="display:inline-flex;align-items:center;gap:0.35em;padding:0.15em 0.55em;background:rgba(128,128,128,0.12);border:1px solid rgba(128,128,128,0.22);border-radius:6px;font-size:0.9em;cursor:help">${clip}<span>${name} (${size})</span></span>`);
     },
   );
 

@@ -21,6 +21,7 @@ export { isNativeStoreBuild };
 import { isDemoMode } from './demo';
 import { isBackendNetworkAllowed, isLocalOnly, LocalOnlyNetworkBlockedError } from './localOnly';
 import { PAY_ORIGIN } from './hosts';
+import { getServerAnonKey, getServerUrl } from './serverConfig';
 import { cryptoCheckoutLink, newCryptoOrderId, rememberCryptoOrder, reusableCryptoOrder } from './cryptoCheckout';
 import { cryptoCheckoutReleased } from './cryptoRelease';
 import { openExternal, openExternalAsync } from './openExternal';
@@ -307,11 +308,11 @@ async function validateNativePurchase(
   }
   for (let attempt = 0; ; attempt++) {
     try {
-      const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/${fn}`, {
+      const res = await fetch(`${getServerUrl()}/functions/v1/${fn}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+          apikey: getServerAnonKey(),
         },
         body: JSON.stringify({ pubkey, productId, purchaseToken }),
       });

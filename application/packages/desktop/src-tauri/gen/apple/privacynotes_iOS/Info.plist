@@ -10,6 +10,8 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleDisplayName</key>
+	<string>My Notes</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -18,6 +20,24 @@
 	<string>0.864.3</string>
 	<key>CFBundleVersion</key>
 	<string>0.864.3</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.mynotes.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mynotes</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -41,11 +61,11 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>PrivacyNotes uses the camera to scan sign-in QR codes and pages.</string>
+	<string>My Notes uses the camera to scan sign-in QR codes and pages.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>PrivacyNotes uses the microphone only when you record an audio note. The recording is encrypted on this device before it is stored or synced.</string>
+	<string>My Notes uses the microphone only when you record an audio note. The recording is encrypted on this device before it is stored or synced.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>PrivacyNotes uses Face ID only to unlock the app on this device. Your notes stay encrypted with your recovery phrase, and no biometric data ever leaves this device.</string>
+	<string>My Notes uses Face ID only to unlock the app on this device. Your notes stay encrypted with your recovery phrase, and no biometric data ever leaves this device.</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -82,6 +102,6 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PrivacyNotes uses your location when you tap Use my current location, or for each new note if you turn on Automatically add my location, to add that place to the note.</string>
+	<string>My Notes uses your location when you tap Use my current location, or for each new note if you turn on Automatically add my location, to add that place to the note.</string>
 </dict>
 </plist>

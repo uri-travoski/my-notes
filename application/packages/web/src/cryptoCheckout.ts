@@ -20,6 +20,7 @@ import { isDemoMode } from './demo';
 import { isBackendNetworkAllowed, isLocalOnly } from './localOnly';
 import { detectPlatform } from './devices';
 import { APEX_ORIGIN } from './hosts';
+import { getServerAnonKey, getServerUrl } from './serverConfig';
 
 /** 'new': registered by the app, not confirmed on the page yet, so no checkout exists. */
 export type CryptoState = 'none' | 'new' | 'open' | 'seen' | 'partial' | 'expired' | 'paid';
@@ -45,11 +46,11 @@ async function call<T>(body: Record<string, unknown>, accessToken?: string): Pro
   if (isDemoMode()) return { ok: false, code: 'demo' };
   if (isLocalOnly() && !isBackendNetworkAllowed()) return { ok: false, code: 'local_only' };
   try {
-    const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/crypto-checkout`, {
+    const res = await fetch(`${getServerUrl()}/functions/v1/crypto-checkout`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+        apikey: getServerAnonKey(),
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       },
       body: JSON.stringify(body),

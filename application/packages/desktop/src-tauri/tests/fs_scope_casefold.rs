@@ -234,7 +234,7 @@ fn every_denied_folder_refuses_a_new_file_in_every_folded_spelling() {
     // Under `AppData/**`, and the one denied place whose name has an `st`.
     targets.push("AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup".into());
     // The CLI copy that `refresh_at_launch` runs, under the app's data.
-    targets.push("Library/Application Support/app.privacynotes/cli".into());
+    targets.push("Library/Application Support/com.mynotes.app/cli".into());
     for t in &targets {
         std::fs::create_dir_all(s.home.join(t)).unwrap();
     }

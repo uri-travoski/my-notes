@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=My Notes
+GenericName=Encrypted Notes
+Comment=Self-hosted private workspace for notes, tasks, and journal
+Exec=my-notes %F
+Icon=com.mynotes.App
+Terminal=false
+Categories=Office;TextEditor;Utility;
+MimeType=text/markdown;text/plain;x-scheme-handler/mynotes;
+StartupWMClass=my-notes

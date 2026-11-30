@@ -25,7 +25,19 @@ import { fileURLToPath } from 'node:url';
 // Spec: docs/contrib/help-center.md (section 12, published documents)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '../..');
+function findRepoRoot(): string {
+  for (const start of [process.cwd(), __dirname]) {
+    let dir = start;
+    for (let i = 0; i < 6; i++) {
+      if (fs.existsSync(path.join(dir, 'SECURITY.md'))) return dir;
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  return path.resolve(__dirname, '../../..');
+}
+const REPO_ROOT = findRepoRoot();
 /** The public repository. Every document below is published from it. */
 export const REPO_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
 const ORIGIN = 'https://privacynotes.app';
@@ -90,7 +102,9 @@ export function docSourceUrl(doc: PublishedDoc): string {
 
 /** Absolute path to one document in this repository. */
 function docPath(doc: PublishedDoc): string {
-  return path.resolve(REPO_ROOT, doc.source);
+  const src = path.resolve(REPO_ROOT, doc.source);
+  if (fs.existsSync(src)) return src;
+  return path.resolve(REPO_ROOT, doc.published);
 }
 
 const bySlug = new Map(PUBLISHED_DOCS.map((d) => [d.slug, d]));

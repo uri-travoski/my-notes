@@ -35,6 +35,7 @@ import { LoadingScreen } from './LoadingScreen';
 import { LandingPage, FX_CSS } from './LandingPage';
 import { LogoIcon } from './LogoIcon';
 import { Brand } from './Brand';
+import { SelfHostedServerCard } from './SelfHostedServerCard';
 import { PrivacyLadder } from './PrivacyLadder';
 import { PHRASE_CHANGE_PREVIEW } from './phraseLaunch';
 import { isSyncPaused, setSyncPaused } from './syncPause';
@@ -665,6 +666,9 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
       </div>
 
       {ladderOpen && <PrivacyLadder id="pn-signin-ladder" tone="washi" />}
+
+      {/* Self-hosted server configuration */}
+      <SelfHostedServerCard compact />
 
       {/* Trust signals */}
       <div className="pt-4 border-t border-[var(--wl-line)] flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-meta text-[var(--wl-sub)]">

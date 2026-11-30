@@ -1,6 +1,6 @@
-name: privacynotes
+name: my-notes
 options:
-  bundleIdPrefix: app.privacynotes
+  bundleIdPrefix: com.mynotes.app
   deploymentTarget:
     iOS: 17.4
 fileGroups: [../../src]
@@ -10,9 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: PrivacyNotes
-      PRODUCT_BUNDLE_IDENTIFIER: app.privacynotes
-      DEVELOPMENT_TEAM: PV88JJL329
+      PRODUCT_NAME: My Notes
+      PRODUCT_BUNDLE_IDENTIFIER: com.mynotes.app
 targetTemplates:
   app:
     type: application
@@ -112,9 +111,8 @@ targets:
           - target.yml
     settings:
       base:
-        PRODUCT_NAME: PrivacyNotesShare
-        PRODUCT_BUNDLE_IDENTIFIER: app.privacynotes.share
-        DEVELOPMENT_TEAM: PV88JJL329
+        PRODUCT_NAME: MyNotesShare
+        PRODUCT_BUNDLE_IDENTIFIER: com.mynotes.app.share
         INFOPLIST_FILE: ../../ios-share/Info.plist
         CODE_SIGN_ENTITLEMENTS: ../../ios-share/ShareExtension.entitlements
         SWIFT_VERSION: "5.0"

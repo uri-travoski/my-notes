@@ -62,29 +62,24 @@
   ; ProgID would relabel every plain-text file on the machine as "Markdown
   ; document" the moment a user picked PrivacyNotes for .txt in Settings. The
   ; label follows the file kind, not the app.
-  !insertmacro PN_PROGID "PrivacyNotes.Markdown" "Markdown document"
-  !insertmacro PN_PROGID "PrivacyNotes.Text"     "Plain text document"
+  !insertmacro PN_PROGID "MyNotes.Markdown" "Markdown document"
+  !insertmacro PN_PROGID "MyNotes.Text"     "Plain text document"
 
   ; ── 3. Offer, never take: appear in Open With for each extension ─────────
-  !insertmacro PN_OPEN_WITH ".md"       "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH ".markdown" "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH ".mdown"    "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH ".mkd"      "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH ".txt"      "PrivacyNotes.Text"
+  !insertmacro PN_OPEN_WITH ".md"       "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH ".markdown" "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH ".mdown"    "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH ".mkd"      "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH ".txt"      "MyNotes.Text"
 
   ; ── 4. Capabilities, so Settings can find us by name ────────────────────
   WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities" "ApplicationName" "${PRODUCTNAME}"
   WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities" "ApplicationDescription" "End-to-end encrypted notes, with a Markdown editor for your own files."
-  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".md" "PrivacyNotes.Markdown"
-  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".markdown" "PrivacyNotes.Markdown"
-  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".mdown" "PrivacyNotes.Markdown"
-  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".mkd" "PrivacyNotes.Markdown"
-  ; .txt is registered as a capability so the user CAN choose it in Settings, and
-  ; is deliberately absent from anything that would pre-select it. Claiming plain
-  ; text by default would make us the editor for every README and log on the
-  ; machine; the in-app button never touches it either. Its own ProgID, so
-  ; choosing it does not relabel every text file as a Markdown document.
-  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".txt" "PrivacyNotes.Text"
+  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".md" "MyNotes.Markdown"
+  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".markdown" "MyNotes.Markdown"
+  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".mdown" "MyNotes.Markdown"
+  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".mkd" "MyNotes.Markdown"
+  WriteRegStr SHCTX "Software\${PRODUCTNAME}\Capabilities\FileAssociations" ".txt" "MyNotes.Text"
 
   ; The named value here is what ms-settings:defaultapps?registeredAppUser= takes,
   ; so it must stay byte-identical to DEFAULT_APPS_URI in src/file_assoc.rs.
@@ -123,13 +118,13 @@
 ; Uninstall order in the generated script: NSIS_HOOK_PREUNINSTALL (~line 779),
 ; APP_UNASSOCIATE (~801), NSIS_HOOK_POSTUNINSTALL (~887). Re-check on a Tauri bump.
 !macro NSIS_HOOK_POSTUNINSTALL
-  DeleteRegKey SHCTX "Software\Classes\PrivacyNotes.Markdown"
-  DeleteRegKey SHCTX "Software\Classes\PrivacyNotes.Text"
-  !insertmacro PN_OPEN_WITH_REMOVE ".md"       "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH_REMOVE ".markdown" "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH_REMOVE ".mdown"    "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH_REMOVE ".mkd"      "PrivacyNotes.Markdown"
-  !insertmacro PN_OPEN_WITH_REMOVE ".txt"      "PrivacyNotes.Text"
+  DeleteRegKey SHCTX "Software\Classes\MyNotes.Markdown"
+  DeleteRegKey SHCTX "Software\Classes\MyNotes.Text"
+  !insertmacro PN_OPEN_WITH_REMOVE ".md"       "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH_REMOVE ".markdown" "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH_REMOVE ".mdown"    "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH_REMOVE ".mkd"      "MyNotes.Markdown"
+  !insertmacro PN_OPEN_WITH_REMOVE ".txt"      "MyNotes.Text"
   DeleteRegValue SHCTX "Software\RegisteredApplications" "${PRODUCTNAME}"
   DeleteRegKey SHCTX "Software\${PRODUCTNAME}\Capabilities"
   ; Only removes the key when it has no subkeys or values left, so a future

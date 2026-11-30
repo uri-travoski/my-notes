@@ -120,7 +120,8 @@ fn strip_appimage_entries(value: &str, appdir: Option<&str>) -> Option<String> {
 }
 
 fn is_our_emoji_fontconfig(value: &str) -> bool {
-    value.ends_with("/emoji/fonts.conf") && value.contains("app.privacynotes")
+    value.ends_with("/emoji/fonts.conf")
+        && (value.contains("com.mynotes.app") || value.contains("app.privacynotes"))
 }
 
 /// Returns a clean environment for spawning host Linux utilities (`xdg-open`,

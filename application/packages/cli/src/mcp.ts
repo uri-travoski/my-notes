@@ -68,8 +68,8 @@ export async function handleMcpLine(line: string, deps: McpDeps): Promise<object
       return ok(id, {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'privacynotes', title: 'PrivacyNotes', version: deps.version },
-        instructions: 'Use save_note to add a note to the PrivacyNotes Agent folder. This server cannot read notes.',
+        serverInfo: { name: 'mynotes', title: 'My Notes', version: deps.version },
+        instructions: 'Use save_note to add a note to the My Notes Agent folder. This server cannot read notes.',
       });
     }
     case 'ping':
@@ -85,10 +85,10 @@ export async function handleMcpLine(line: string, deps: McpDeps): Promise<object
       const tags = args.tags === undefined ? [] : args.tags;
       if (!Array.isArray(tags) || !tags.every((t) => typeof t === 'string')) return ok(id, text('tags must be a list of strings.', true));
       const c = deps.connection();
-      if (!c) return ok(id, text('privacynotes is not connected. The person must run privacynotes login in a terminal first, with a code from Settings > CLI.', true));
+      if (!c) return ok(id, text('mynotes is not connected. The person must run mynotes login in a terminal first, with a code from Settings > CLI.', true));
       try {
         const title = await deps.save(c, { markdown: args.markdown, ...(args.title !== undefined ? { title: args.title } : {}), tags: tags as string[] });
-        return ok(id, text(`Saved "${title || 'Untitled'}" to the Agent folder. It shows in the PrivacyNotes apps after the next sync.`));
+        return ok(id, text(`Saved "${title || 'Untitled'}" to the Agent folder. It shows in the My Notes apps after the next sync.`));
       } catch (e) {
         const msg = e instanceof CliError ? `${e.detail}${e.fix ? ` Fix: ${e.fix}.` : ''}` : 'The note was not saved.';
         return ok(id, text(msg, true));

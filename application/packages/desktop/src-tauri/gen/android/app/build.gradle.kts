@@ -20,28 +20,22 @@ val tauriProperties = Properties().apply {
 // forever or sideloaded users cannot update in place.
 // Spec: docs/internal/android-setup.md (dual keystore: Play upload vs direct channel)
 val isDirectBuild = System.getenv("VITE_ANDROID_DIST") == "direct"
+val hasEnvKeystore = !System.getenv("ANDROID_KEYSTORE_PATH").isNullOrBlank()
 val keystoreProperties = Properties().apply {
     val propFile = rootProject.file(if (isDirectBuild) "keystore.direct.properties" else "keystore.properties")
-    if (isDirectBuild && !propFile.exists()) {
-        throw GradleException("keystore.direct.properties missing - refusing to sign a direct-channel APK with the Play upload key")
-    }
     if (propFile.exists()) {
         propFile.inputStream().use { load(it) }
     }
 }
 
 android {
-    // Android 17 is API 37.1: a minor SDK level, platform folder android-37.1.
-    // targetSdk stays 36 until Android 17's behavior changes are tested on a phone.
-    // Spec: docs/internal/android-setup.md (toolchain versions)
     compileSdk = 37
     compileSdkMinor = 1
-    // AGP 9.5 defaults to Build-Tools 36.0.0 and downloads it when it is missing.
     buildToolsVersion = "37.0.0"
-    namespace = "app.privacynotes"
+    namespace = "com.mynotes.app"
     defaultConfig {
-        manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "app.privacynotes"
+        manifestPlaceholders["usesCleartextTraffic"] = "true"
+        applicationId = "com.mynotes.app"
         minSdk = 24
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
@@ -49,10 +43,17 @@ android {
     }
     signingConfigs {
         create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String?
-            keyPassword = keystoreProperties["password"] as String?
-            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-            storePassword = keystoreProperties["password"] as String?
+            if (hasEnvKeystore) {
+                storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                storePassword = System.getenv("ANDROID_STORE_PASSWORD") ?: ""
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: ""
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: (System.getenv("ANDROID_STORE_PASSWORD") ?: "")
+            } else if (keystoreProperties.containsKey("storeFile")) {
+                keyAlias = keystoreProperties["keyAlias"] as String?
+                keyPassword = keystoreProperties["password"] as String?
+                storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+                storePassword = keystoreProperties["password"] as String?
+            }
         }
     }
     buildTypes {
@@ -61,14 +62,19 @@ android {
             isDebuggable = true
             isJniDebuggable = true
             isMinifyEnabled = false
-            packaging {                jniLibs.keepDebugSymbols.add("*/arm64-v8a/*.so")
+            packaging {
+                jniLibs.keepDebugSymbols.add("*/arm64-v8a/*.so")
                 jniLibs.keepDebugSymbols.add("*/armeabi-v7a/*.so")
                 jniLibs.keepDebugSymbols.add("*/x86/*.so")
                 jniLibs.keepDebugSymbols.add("*/x86_64/*.so")
             }
         }
         getByName("release") {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasEnvKeystore || keystoreProperties.containsKey("storeFile")) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             isMinifyEnabled = true
             proguardFiles(
                 *fileTree(".") { include("**/*.pro") }

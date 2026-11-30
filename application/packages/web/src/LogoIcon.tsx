@@ -99,7 +99,7 @@ function TintedLogo({ size, className }: { size: number; className: string }) {
   const defaultMark = (
     <>
       <img
-        src="/privacy-notes.webp"
+        src="/my-notes.webp"
         alt=""
         width={size}
         height={size}
@@ -133,7 +133,7 @@ export function LogoIcon({ size = 24, className = '', tint = false }: { size?: n
   if (tint) return <TintedLogo size={size} className={className} />;
   return (
     <img
-      src="/privacy-notes.webp"
+      src="/my-notes.webp"
       alt=""
       width={size}
       height={size}

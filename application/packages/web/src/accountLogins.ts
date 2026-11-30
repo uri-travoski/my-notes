@@ -4,6 +4,7 @@ import { isDemoMode } from './demo';
 import { jwtPayloadPubkey } from './authStorage';
 import { fetchMfaStatus, MfaCancelledError, mfaSessionIdentity } from './mfaStep';
 import { supabaseAuthStorageKey } from './accountOAuth';
+import { getServerUrl } from './serverConfig';
 import { createAccountLoginsAdapter, type AccountLoginActor, type AccountLoginStatus } from './accountLoginsCore';
 export type { AccountLoginStatus } from './accountLoginsCore';
 
@@ -48,7 +49,7 @@ export function useAccountLogins() {
   const isCurrent = useCallback((previous: AccountLoginActor) => mounted.current && authRef.current.status === 'authenticated' &&
     generation.current === previous.generation && authRef.current.pubkey === previous.pubkey && authRef.current.phrase === previous.phrase, []);
   const adapter = useMemo(() => createAccountLoginsAdapter({ client: supabase, actor, isCurrent,
-    storageKey: supabaseAuthStorageKey(import.meta.env.VITE_SUPABASE_URL) }), [supabase, actor, isCurrent]);
+    storageKey: supabaseAuthStorageKey(getServerUrl()) }), [supabase, actor, isCurrent]);
 
   const refresh = useCallback(async (background = false) => {
     const request = ++refreshVersion.current;

@@ -2,5 +2,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    privacynotes_lib::run()
+    mynotes_lib::portable::configure_from_current_exe();
+    mynotes_lib::run()
 }

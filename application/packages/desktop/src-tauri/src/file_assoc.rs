@@ -417,7 +417,7 @@ mod linux {
     ///     AppImage is a single file no desktop environment ever indexes. Those
     ///     need an entry of our own.
     fn desktop_target(app: &tauri::AppHandle) -> (String, bool) {
-        let packaged = "PrivacyNotes.desktop";
+        let packaged = "My Notes.desktop";
         let system_paths = [
             PathBuf::from("/usr/share/applications").join(packaged),
             PathBuf::from("/usr/local/share/applications").join(packaged),
@@ -428,7 +428,7 @@ mod linux {
         if exists {
             return (packaged.to_owned(), false);
         }
-        ("privacynotes-markdown.desktop".to_owned(), true)
+        ("mynotes-markdown.desktop".to_owned(), true)
     }
 
     /// Read `Name=` out of a desktop file, for "currently opens with X".
@@ -492,7 +492,7 @@ mod linux {
         // Compare against BOTH ids we could ever have registered, not just the
         // one we would target now: a user who claimed the default from an
         // AppImage and later installed the deb must still read as "ours".
-        if current == "PrivacyNotes.desktop" || current == "privacynotes-markdown.desktop" {
+        if current == "My Notes.desktop" || current == "mynotes-markdown.desktop" {
             return AssocStatus::new("ours", None);
         }
         let name = desktop_entry_name(app, &current);
@@ -546,9 +546,9 @@ mod linux {
         let body = format!(
             "[Desktop Entry]\n\
              Type=Application\n\
-             Name=PrivacyNotes\n\
+             Name=My Notes\n\
              Exec=\"{}\" %F\n\
-             Icon=privacynotes\n\
+             Icon=my-notes\n\
              Terminal=false\n\
              Categories=Office;TextEditor;\n\
              MimeType={};\n",
@@ -590,7 +590,7 @@ mod windows_assoc {
     /// `registeredAppUser` and not `registeredAppMachine` because the installer
     /// runs in `currentUser` mode.
     // Spec: docs/internal/windows-release.md (default Markdown app)
-    const DEFAULT_APPS_URI: PCWSTR = w!("ms-settings:defaultapps?registeredAppUser=PrivacyNotes");
+    const DEFAULT_APPS_URI: PCWSTR = w!("ms-settings:defaultapps?registeredAppUser=My Notes");
 
     /// One `AssocQueryStringW` call. Called twice: once for the executable path
     /// (to decide whether the owner is us) and once for the friendly name (to
@@ -726,7 +726,7 @@ mod escape_tests {
     #[test]
     fn an_entry_id_is_a_bare_filename() {
         use super::is_desktop_entry_id;
-        assert!(is_desktop_entry_id("PrivacyNotes.desktop"));
+        assert!(is_desktop_entry_id("My Notes.desktop"));
         assert!(is_desktop_entry_id("org.gnome.gedit.desktop"));
         // The value comes out of the user's own configuration and is joined
         // onto a directory, so an absolute id would replace the directory and a

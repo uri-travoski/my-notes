@@ -48,7 +48,7 @@ if (cargoNext !== cargo) {
 // pin (beta #236 item 1). Nothing else in the lockfile is touched.
 const lockPath = resolve(root, 'packages/desktop/src-tauri/Cargo.lock');
 const lock = readFileSync(lockPath, 'utf8');
-const lockNext = lock.replace(/(\[\[package\]\]\r?\nname = "privacynotes"\r?\nversion = ")[^"]+(")/, `$1${version}$2`);
+const lockNext = lock.replace(/(\[\[package\]\]\r?\nname = "my-notes"\r?\nversion = ")[^"]+(")/, `$1${version}$2`);
 if (lockNext !== lock) {
   writeFileSync(lockPath, lockNext);
   updated.push('Cargo.lock');

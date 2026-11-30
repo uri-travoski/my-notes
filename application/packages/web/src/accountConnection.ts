@@ -3,6 +3,7 @@ import { isDemoMode } from './demo';
 import { takeDeepLinks } from './deepLinks';
 import { OAUTH_APP_LINK_REDIRECT } from './authStorage';
 import { APP_ORIGIN } from './hosts';
+import { getServerUrl } from './serverConfig';
 import { openExternalAsync } from './openExternal';
 import type { ConnectedAccountProvider } from './ConnectedAccounts';
 
@@ -104,8 +105,8 @@ export function beginAccountConnection(provider: ConnectedAccountProvider, optio
       redirect = new URL(platform === 'web' ? `${window.location.origin}/auth/connect`
         : platform === 'desktop' ? `${APP_ORIGIN}/auth/connect` : OAUTH_APP_LINK_REDIRECT);
       redirect.searchParams.set('pn_connect', state);
-      const authorize = new URL(`${import.meta.env.VITE_SUPABASE_URL.replace(/\/$/, '')}/auth/v1/authorize`);
-      if (authorize.protocol !== 'https:') throw new Error('invalid_auth_origin');
+      const authorize = new URL(`${getServerUrl().replace(/\/$/, '')}/auth/v1/authorize`);
+      if (authorize.protocol !== 'https:' && authorize.protocol !== 'http:') throw new Error('invalid_auth_origin');
       authorize.searchParams.set('provider', provider);
       authorize.searchParams.set('redirect_to', redirect.toString());
       authorize.searchParams.set('code_challenge', challenge);

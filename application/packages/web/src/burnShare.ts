@@ -26,6 +26,8 @@ import { isUnsyncedLocalVault, LocalOnlyNetworkBlockedError } from './localOnly'
 import { APEX_ORIGIN } from './hosts';
 import { readLineSpacing } from './theme';
 
+import { getServerAnonKey, getServerUrl } from './serverConfig';
+
 // Lightweight anon client - burn shares don't require auth.
 // persistSession: false avoids creating a duplicate GoTrueClient
 // instance that shares the same storage key as the main auth client.
@@ -34,8 +36,8 @@ const burnFetch: typeof fetch = (input, init) => {
   return fetch(input, init);
 };
 const supabase = createSupabaseClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
+  getServerUrl(),
+  getServerAnonKey(),
   { persistSession: false, storageKey: 'sb-burn-share-auth', fetch: burnFetch },
 );
 

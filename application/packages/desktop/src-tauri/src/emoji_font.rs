@@ -18,7 +18,7 @@
 use std::path::{Path, PathBuf};
 
 /// Where the repack step in `release-linux.yml` puts the font, under `$APPDIR`.
-const BUNDLED_FONT: &str = "usr/share/privacynotes/emoji/NotoColorEmoji.ttf";
+const BUNDLED_FONT: &str = "usr/share/my-notes/emoji/NotoColorEmoji.ttf";
 const FONT_FILE: &str = "NotoColorEmoji.ttf";
 const CONF_FILE: &str = "fonts.conf";
 

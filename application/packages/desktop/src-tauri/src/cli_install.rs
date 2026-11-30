@@ -30,13 +30,13 @@ use tauri::{AppHandle, Manager};
 /// The bundled file, as `bundle.resources` names it.
 const RESOURCE: &str = "pn.mjs";
 /// The second line of every launcher this app writes.
-const MARKER: &str = "privacynotes-pn: written by the PrivacyNotes app";
-const NODE_HELP: &str = "privacynotes needs Node.js 20 or newer: https://nodejs.org/en/download";
+const MARKER: &str = "mynotes-cli: written by the My Notes app";
+const NODE_HELP: &str = "mynotes needs Node.js 20 or newer: https://nodejs.org/en/download";
 /// The launcher name, and the name it had at first (#677).
-const NAME: &str = "privacynotes";
+const NAME: &str = "mynotes";
 const OLD_NAME: &str = "pn";
 #[cfg(not(windows))]
-const RENAMED: &str = "pn is now called privacynotes, because pnpm also installs a pn command. pn still works here.";
+const RENAMED: &str = "pn is now called mynotes. pn still works here.";
 
 #[derive(Serialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]

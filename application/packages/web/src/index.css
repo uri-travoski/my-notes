@@ -4393,7 +4393,7 @@ select.pn-select {
     inset: 0;
     background: rgb(var(--pn-accent));
     mix-blend-mode: color;
-    mask: url('/privacy-notes.webp') center / contain no-repeat;
+    mask: url('/my-notes.webp') center / contain no-repeat;
     opacity: var(--pn-logo-tint, 0);
     transition: opacity 0.2s;
     pointer-events: none;

@@ -316,29 +316,29 @@ export async function forget(fetchFn: Fetch, base: string, connection: Connectio
   }
 }
 
-export const HELP = `privacynotes - add notes to PrivacyNotes from a terminal or an AI agent
+export const HELP = `mynotes - add notes to My Notes from a terminal or an AI agent
 
 Usage:
-  privacynotes login        Connect this computer. Make a code in
+  mynotes login             Connect this computer. Make a code in
                             Settings > CLI, then paste it here (or pipe
-                            it in: privacynotes login < code.txt).
-  privacynotes save [FILE] [options]
+                            it in: mynotes login < code.txt).
+  mynotes save [FILE] [options]
                             Add a note from FILE, or from stdin.
       --title TEXT          The title. Default: the first # heading,
                             else the first line.
       --tag a,b             Tags (repeat or comma-separate).
                             On Windows, pipe the note in (type note.md |
-                            privacynotes save): cmd can change % signs
+                            mynotes save): cmd can change % signs
                             and quotes in words typed on the line.
-  privacynotes mcp          Run as an MCP server, so an AI app with no
+  mynotes mcp               Run as an MCP server, so an AI app with no
                             terminal can save notes. In the app's MCP
                             settings:
-                            "command": "privacynotes", "args": ["mcp"]
-  privacynotes status       Show the connection saved on this computer.
+                            "command": "mynotes", "args": ["mcp"]
+  mynotes status            Show the connection saved on this computer.
                             It does not ask the server: a computer
                             removed in Settings > CLI shows as connected
                             until a save is refused.
-  privacynotes logout       Disconnect this computer.
+  mynotes logout            Disconnect this computer.
 
 Options for every command:
   --json                    Print the result as JSON.
@@ -346,7 +346,7 @@ Options for every command:
 
 Each note goes to your Agent folder. It shows in your apps after one of
 them opens and syncs. A note that no app picks up within 90 days is
-deleted from the server. privacynotes can only add notes: it cannot open, change
+deleted from the server. mynotes can only add notes: it cannot open, change
 or delete the notes you have.
 
 Exit codes: 0 done, 1 refused by the server, 2 bad input,

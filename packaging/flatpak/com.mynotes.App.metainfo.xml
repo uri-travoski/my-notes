@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mynotes.App</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>My Notes</name>
+  <summary>Self-hosted notes, tasks, and journal, encrypted on your device</summary>
+  <developer id="com.mynotes">
+    <name>My Notes Contributors</name>
+  </developer>
+  <description>
+    <p>
+      My Notes is an end-to-end encrypted workspace for notes, tasks, files, and journaling.
+      Your 12- or 24-word BIP-39 recovery phrase derives all encryption keys on your device.
+    </p>
+    <p>
+      Connect to your self-hosted PostgreSQL 18 backend or stay offline in Local-Only mode.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.mynotes.App.desktop</launchable>
+  <provides>
+    <binary>my-notes</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+</component>

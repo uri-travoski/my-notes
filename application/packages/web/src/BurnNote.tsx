@@ -25,12 +25,14 @@ import { readBurnSeconds } from './burnOptions';
  * are no longer supported - they can't be server-burned.
  */
 
+import { getServerAnonKey, getServerUrl } from './serverConfig';
+
 // Lightweight anon client - burn pages are unauthenticated.
 // persistSession: false avoids creating a duplicate GoTrueClient
 // instance that shares the same storage key as the main auth client.
 const supabase = createSupabaseClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
+  getServerUrl(),
+  getServerAnonKey(),
   { persistSession: false, storageKey: 'sb-burn-view-auth' },
 );
 

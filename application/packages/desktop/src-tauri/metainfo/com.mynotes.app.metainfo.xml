@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mynotes.app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>My Notes</name>
+  <summary>Self-hosted notes, tasks, and journal, encrypted on your device</summary>
+  <developer id="com.mynotes">
+    <name>My Notes Contributors</name>
+  </developer>
+  <description>
+    <p>
+      My Notes is a private workspace for your notes, tasks, and journal, encrypted on your device
+      before anything touches disk or leaves for your self-hosted PostgreSQL 18 server.
+    </p>
+    <p>
+      It works offline and syncs across Linux, Windows, macOS, Android, iOS, iPadOS, and Web
+      with end-to-end XChaCha20-Poly1305 encryption derived from your 12- or 24-word recovery phrase.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.mynotes.app.desktop</launchable>
+  <content_rating type="oars-1.1" />
+</component>

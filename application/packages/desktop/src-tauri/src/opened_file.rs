@@ -170,9 +170,9 @@ const OPENABLE_EXT: [&str; 5] = ["md", "markdown", "mdown", "mkd", "txt"];
 /// The URL scheme the bundle registers, kept in step with `plugins.deep-link`
 /// in tauri.conf.json and asserted against it by
 /// `the_scheme_the_queue_refuses_is_the_one_the_bundle_registers` below.
-const APP_SCHEME: &str = "privacynotes:";
+const APP_SCHEME: &str = "mynotes:";
 
-/// True when the argument is one of our own deep links.
+/// True when the argument is one of our own deep links (including legacy `privacynotes:`).
 ///
 /// Case-insensitively, because a scheme is case-insensitive and the shell
 /// hands over whatever the sender typed. Compared as bytes, because every
@@ -560,7 +560,7 @@ mod inbox_tests {
     /// is about a library, not about our code.
     #[test]
     fn a_non_file_url_has_no_file_path() {
-        let deep = tauri::Url::parse("privacynotes://x/y.md").unwrap();
+        let deep = tauri::Url::parse("mynotes://x/y.md").unwrap();
         assert!(deep.to_file_path().is_err());
         let web = tauri::Url::parse("https://example.com/a.md").unwrap();
         assert!(web.to_file_path().is_err());
@@ -571,23 +571,17 @@ mod inbox_tests {
     #[test]
     fn a_batch_carrying_the_app_scheme_queues_nothing() {
         let _queue = QUEUE.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        // What the Windows forwarder produces from one crafted link: the
-        // scheme token, then the payload, which announces nothing and ends in
-        // a registered extension. A UNC name is the sharp one - opening it is
-        // an outbound connection to a host the sender chose.
         INBOX.lock().unwrap().clear();
         queue_batch([
             "app.exe".to_string(),
-            "privacynotes:x".to_string(),
+            "mynotes:x".to_string(),
             "\\\\attacker.example\\share\\x.md".to_string(),
         ]);
         assert!(INBOX.lock().unwrap().is_empty());
 
-        // And the same batch shape with a local path, which is the same
-        // injection with a quieter payload.
         queue_batch([
             "app.exe".to_string(),
-            "privacynotes://auth-callback".to_string(),
+            "mynotes://auth-callback".to_string(),
             "C:\\Users\\victim\\notes\\private.md".to_string(),
         ]);
         assert!(INBOX.lock().unwrap().is_empty());
@@ -633,21 +627,21 @@ mod inbox_tests {
     #[test]
     fn a_non_ascii_launch_argument_is_not_a_link() {
         for arg in [
-            "C:\\Users\\José\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "C:\\Users\\René\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "C:\\Users\\María\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "C:\\Users\\田中\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "C:\\Users\\김철수\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "C:\\Users\\さくら\\AppData\\Local\\PrivacyNotes\\privacynotes.exe",
-            "/home/wang/文档/note.md",
+            "C:\\AJosé\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "C:\\ARené\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "C:\\AMaría\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "C:\\Use\\田中\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "C:\\Use\\김철수\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "C:\\Use\\さくら\\AppData\\Local\\MyNotes\\my-notes.exe",
+            "/tmp/A/文档/note.md",
         ] {
             assert!(!arg.is_char_boundary(APP_SCHEME.len()), "{arg}");
             assert!(!announces_app_scheme(arg), "{arg}");
         }
         // Still a scheme test: ASCII case is ignored, and an argument
         // shorter than the scheme is never a link.
-        assert!(announces_app_scheme("PrivacyNotes://auth-callback"));
-        assert!(!announces_app_scheme("privacynote"));
+        assert!(announces_app_scheme("MyNotes://auth-callback"));
+        assert!(!announces_app_scheme("mynote"));
     }
 
     /// The same launches end to end: a Windows cold start from a profile
@@ -728,17 +722,17 @@ mod inbox_tests {
             assert_eq!(way(&["privacynotes", abs], cwd), [abs]);
             assert_eq!(way(&["privacynotes", "b.md"], cwd), [rel]);
             assert_eq!(way(&["privacynotes", abs, "--flag", "c.pdf"], cwd), [abs]);
-            assert!(way(&["privacynotes", "privacynotes://note/1"], cwd).is_empty());
-            assert!(way(&["privacynotes", "privacynotes://x/y.md"], cwd).is_empty());
-            assert!(way(&["privacynotes", "PrivacyNotes:x", abs], cwd).is_empty());
-            assert!(way(&["privacynotes", abs, "privacynotes://auth-callback"], cwd).is_empty());
+            assert!(way(&["privacynotes", "mynotes://note/1"], cwd).is_empty());
+            assert!(way(&["privacynotes", "mynotes://x/y.md"], cwd).is_empty());
+            assert!(way(&["privacynotes", "MyNotes:x", abs], cwd).is_empty());
+            assert!(way(&["privacynotes", abs, "mynotes://auth-callback"], cwd).is_empty());
         }
         assert_eq!(macos_opened(&["file:///tmp/a.md"]), ["/tmp/a.md"]);
         assert_eq!(macos_opened(&["file:///tmp/my%20note.MD", "file:///tmp/b.pdf"]), ["/tmp/my note.MD"]);
-        assert!(macos_opened(&["privacynotes://note/1"]).is_empty());
-        assert!(macos_opened(&["privacynotes://x/y.md"]).is_empty());
+        assert!(macos_opened(&["mynotes://note/1"]).is_empty());
+        assert!(macos_opened(&["mynotes://x/y.md"]).is_empty());
         // Each URL of the event on its own: a link beside a file drops only itself.
-        assert_eq!(macos_opened(&["privacynotes://x/y.md", "file:///tmp/a.md"]), ["/tmp/a.md"]);
+        assert_eq!(macos_opened(&["mynotes://x/y.md", "file:///tmp/a.md"]), ["/tmp/a.md"]);
         assert!(macos_opened(&["https://example.com/a.md"]).is_empty());
     }
 

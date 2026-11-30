@@ -77,22 +77,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -101,22 +101,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     },
@@ -181,22 +181,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -205,22 +205,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     },
@@ -285,22 +285,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -309,22 +309,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     },
@@ -389,22 +389,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -413,22 +413,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     },
@@ -493,22 +493,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -517,22 +517,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     },
@@ -597,22 +597,22 @@
           "path": "$HOME/Documents/PowerShell/**"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes"
+          "path": "$HOME/Library/Application Support/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Application Support/app.privacynotes/**"
+          "path": "$HOME/Library/Application Support/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes"
+          "path": "$HOME/Library/Caches/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Caches/app.privacynotes/**"
+          "path": "$HOME/Library/Caches/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes"
+          "path": "$HOME/Library/Logs/com.mynotes.app"
         },
         {
-          "path": "$HOME/Library/Logs/app.privacynotes/**"
+          "path": "$HOME/Library/Logs/com.mynotes.app/**"
         },
         {
           "path": "$HOME/Library/WebKit"
@@ -621,22 +621,22 @@
           "path": "$HOME/Library/WebKit/**"
         },
         {
-          "path": "$HOME/.config/app.privacynotes"
+          "path": "$HOME/.config/com.mynotes.app"
         },
         {
-          "path": "$HOME/.config/app.privacynotes/**"
+          "path": "$HOME/.config/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes"
+          "path": "$HOME/.local/share/com.mynotes.app"
         },
         {
-          "path": "$HOME/.local/share/app.privacynotes/**"
+          "path": "$HOME/.local/share/com.mynotes.app/**"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes"
+          "path": "$HOME/.cache/com.mynotes.app"
         },
         {
-          "path": "$HOME/.cache/app.privacynotes/**"
+          "path": "$HOME/.cache/com.mynotes.app/**"
         }
       ]
     }

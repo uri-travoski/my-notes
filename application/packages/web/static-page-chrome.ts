@@ -282,7 +282,7 @@ export function siteNav(opts: {
     .join('\n');
   return `<div class="brand-row">
 <a class="brand" href="${home}">
-<img src="/privacy-notes.webp" width="64" height="64" alt="" aria-hidden="true" draggable="false">
+<img src="/my-notes.webp" width="64" height="64" alt="" aria-hidden="true" draggable="false">
 <span class="name">${brandMark()}</span>
 </a>
 <div class="actions">
@@ -340,7 +340,7 @@ function footerColumns(faqHref: string, home: string): string {
   return FOOTER_COLUMNS.map((col, i) => {
     const brand = i === 0
       ? `<a class="f-brand" href="${home}">
-<img src="/privacy-notes.webp" width="26" height="26" alt="" aria-hidden="true" draggable="false">
+<img src="/my-notes.webp" width="26" height="26" alt="" aria-hidden="true" draggable="false">
 ${brandMark()}
 </a>
 <a class="f-ver" href="/changelog"><span class="f-dot"></span>v${VERSION}<span class="f-latest">latest</span></a>

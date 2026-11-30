@@ -1,0 +1,5 @@
+.env
+credentials.md
+dist/
+packaging/flatpak/build-payload/
+application/packages/desktop/src-tauri/target/

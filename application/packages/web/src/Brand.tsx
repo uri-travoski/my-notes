@@ -39,7 +39,7 @@ const TONE = {
 export function Brand({ tone = 'paper', suffix = '' }: { tone?: keyof typeof TONE; suffix?: string }) {
   return (
     <span className={`font-bold ${TONE[tone]}`}>
-      <span className={BRAND_BLUE}>Privacy</span>Notes{suffix}
+      <span className={BRAND_BLUE}>My</span> Notes{suffix}
     </span>
   );
 }

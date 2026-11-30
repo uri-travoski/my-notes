@@ -1806,7 +1806,7 @@ kbd.s-cap,.s-g h2,.sheet .pn-mark-a{-webkit-print-color-adjust:exact;print-color
 </head>
 <body data-static-page="cheatsheet">
 <div class="bar">
-<a class="bar-brand" href="${helpPath('en')}"><img src="/privacy-notes.webp" width="26" height="26" alt="" aria-hidden="true" draggable="false">${brandMark()}</a>
+<a class="bar-brand" href="${helpPath('en')}"><img src="/my-notes.webp" width="26" height="26" alt="" aria-hidden="true" draggable="false">${brandMark()}</a>
 <div class="bar-picks" hidden>
 <div class="bar-pickset">${hkPick('os', 'mac', 'Mac', true)}${hkPick('os', 'pc', 'Windows and Linux')}</div>
 <div class="bar-pickset" data-hk-apps>${hkPick('app', 'web', 'Browser', true)}${hkPick('app', 'desktop', 'Desktop app')}</div>
@@ -1817,7 +1817,7 @@ kbd.s-cap,.s-g h2,.sheet .pn-mark-a{-webkit-print-color-adjust:exact;print-color
 <p class="hint">${esc(hint)}</p>
 <main class="sheet" data-hk-os="mac" data-hk-app="web">
 <header class="s-head">
-<div class="s-brand"><img src="/privacy-notes.webp" width="22" height="22" alt="" aria-hidden="true" draggable="false">${brandMark()}</div>
+<div class="s-brand"><img src="/my-notes.webp" width="22" height="22" alt="" aria-hidden="true" draggable="false">${brandMark()}</div>
 <h1>${esc(title)}</h1>
 <span class="s-meta"><span data-set-name="mac">Mac</span><span data-set-name="pc">Windows and Linux</span>, <span data-set-name="web">browser</span><span data-set-name="desktop">desktop app</span><span data-set-name="drawing">drawing</span> · v${VERSION}</span>
 </header>

@@ -1,0 +1,43 @@
+app-id: com.mynotes.App
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: my-notes
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+
+modules:
+  - name: my-notes
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 my-notes /app/bin/my-notes
+      - install -Dm644 pn.mjs /app/lib/my-notes/pn.mjs || true
+      - install -Dm644 com.mynotes.App.desktop /app/share/applications/com.mynotes.App.desktop
+      - install -Dm644 com.mynotes.App.metainfo.xml /app/share/metainfo/com.mynotes.App.metainfo.xml
+      - install -Dm644 icon-512.png /app/share/icons/hicolor/512x512/apps/com.mynotes.App.png
+      - install -Dm644 icon-128.png /app/share/icons/hicolor/128x128/apps/com.mynotes.App.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.mynotes.App.svg
+    sources:
+      - type: file
+        path: build-payload/my-notes
+      - type: file
+        path: build-payload/pn.mjs
+      - type: file
+        path: com.mynotes.App.desktop
+      - type: file
+        path: com.mynotes.App.metainfo.xml
+      - type: file
+        path: build-payload/icon-512.png
+      - type: file
+        path: build-payload/icon-128.png
+      - type: file
+        path: ../../assets/icon.svg

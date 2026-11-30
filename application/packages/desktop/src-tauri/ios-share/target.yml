@@ -13,9 +13,8 @@
           - target.yml
     settings:
       base:
-        PRODUCT_NAME: PrivacyNotesShare
-        PRODUCT_BUNDLE_IDENTIFIER: app.privacynotes.share
-        DEVELOPMENT_TEAM: PV88JJL329
+        PRODUCT_NAME: MyNotesShare
+        PRODUCT_BUNDLE_IDENTIFIER: com.mynotes.app.share
         INFOPLIST_FILE: ../../ios-share/Info.plist
         CODE_SIGN_ENTITLEMENTS: ../../ios-share/ShareExtension.entitlements
         SWIFT_VERSION: "5.0"

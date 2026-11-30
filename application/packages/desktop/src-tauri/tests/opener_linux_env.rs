@@ -32,8 +32,8 @@ fn restores_saved_host_snapshot_and_strips_appimage_markers() {
         ("HOME", "/home/user"),
         ("XDG_RUNTIME_DIR", "/run/user/1000"),
         ("APPDIR", "/tmp/.mount_PrivaXYZ"),
-        ("APPIMAGE", "/home/user/PrivacyNotes_x86_64.AppImage"),
-        ("ARGV0", "./PrivacyNotes_x86_64.AppImage"),
+        ("APPIMAGE", "/home/user/MyNotes_x86_64.AppImage"),
+        ("ARGV0", "./MyNotes_x86_64.AppImage"),
         ("OWD", "/home/user"),
         ("PN_HOST_ENV_SAVED", "1"),
         ("PN_HOST_SET_PATH", "1"),
@@ -52,7 +52,7 @@ fn restores_saved_host_snapshot_and_strips_appimage_markers() {
         ("GSETTINGS_SCHEMA_DIR", "/tmp/.mount_PrivaXYZ//usr/share/glib-2.0/schemas"),
         ("GST_PLUGIN_SYSTEM_PATH_1_0", "/tmp/.mount_PrivaXYZ/usr/lib/gstreamer-1.0"),
         ("PYTHONHOME", "/tmp/.mount_PrivaXYZ/usr/"),
-        ("FONTCONFIG_FILE", "/home/user/.cache/app.privacynotes.appimage/emoji/fonts.conf"),
+        ("FONTCONFIG_FILE", "/home/user/.cache/com.mynotes.app.appimage/emoji/fonts.conf"),
         ("WEBKIT_DISABLE_DMABUF_RENDERER", "1"),
         ("PN_SET_WEBKIT_DISABLE_DMABUF", "1"),
     ];
@@ -116,7 +116,7 @@ fn strips_appdir_entries_without_saved_snapshot() {
         ("GIO_MODULE_DIR", "/home/user/pn/appimage/squashfs-root//usr/lib/gio/modules"),
         ("GDK_PIXBUF_MODULE_FILE", "/home/user/pn/appimage/squashfs-root/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"),
         ("GST_PLUGIN_SYSTEM_PATH_1_0", "/home/user/pn/appimage/squashfs-root/usr/lib/gstreamer-1.0"),
-        ("FONTCONFIG_FILE", "/home/user/.cache/app.privacynotes.appimage/emoji/fonts.conf"),
+        ("FONTCONFIG_FILE", "/home/user/.cache/com.mynotes.app.appimage/emoji/fonts.conf"),
     ];
 
     let cleaned = to_map(tauri_plugin_opener::clean_host_env(polluted));

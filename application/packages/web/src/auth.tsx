@@ -22,6 +22,7 @@ import {
   type SupabaseClient,
 } from '@notes/shared';
 import { registerLocalDataKey, clearLocalDataKey } from './localKey';
+import { getServerAnonKey, getServerUrl } from './serverConfig';
 import {
   bindSessionEpoch,
   BindRefusedError,
@@ -271,7 +272,9 @@ const hmrGlobal = globalThis as unknown as {
 // session and before App.tsx reads a phrase or a wrap (signOutFinish.ts,
 // beta.privacynotes.app #211).
 finishInterruptedSignOut();
-const AUTH_STORAGE_KEY = supabaseAuthStorageKey(import.meta.env.VITE_SUPABASE_URL);
+const SERVER_URL = getServerUrl();
+const SERVER_ANON_KEY = getServerAnonKey();
+const AUTH_STORAGE_KEY = supabaseAuthStorageKey(SERVER_URL);
 // A tab that is not trusted keeps its secrets in memory (trustStorage.ts):
 // what an older version kept in sessionStorage goes from there, and the
 // database such a tab left is removed when nothing can sign in from it.
@@ -285,12 +288,12 @@ setSessionStorageName(AUTH_STORAGE_KEY);
 const supabase =
   (import.meta.env.DEV && hmrGlobal.__pnSupabase) ||
   createSupabaseClient(
-    import.meta.env.VITE_SUPABASE_URL,
-    import.meta.env.VITE_SUPABASE_ANON_KEY,
+    SERVER_URL,
+    SERVER_ANON_KEY,
     {
       storage: trustAwareStorage,
       storageKey: AUTH_STORAGE_KEY,
-      fetch: accountOAuthFetch(import.meta.env.VITE_SUPABASE_URL, AUTH_STORAGE_KEY),
+      fetch: accountOAuthFetch(SERVER_URL, AUTH_STORAGE_KEY),
       // PKCE for every OAuth flow, web and native: the provider returns a
       // one-time code that only the install holding the verifier can
       // exchange, so a callback URL is worthless to anyone who did not
@@ -307,7 +310,7 @@ if (import.meta.env.DEV) hmrGlobal.__pnSupabase = supabase;
 // The account-switch question asks the server which account a typed phrase
 // signs for, through this client, and every such question goes out with the
 // anon key rather than the session. Spec: docs/internal/plans/phrase-change.md (4.6)
-registerIdentityClient(supabase, import.meta.env.VITE_SUPABASE_ANON_KEY ?? null);
+registerIdentityClient(supabase, SERVER_ANON_KEY || null);
 
 // Breadcrumb every lifecycle event supabase-js emits - including the
 // SIGNED_OUT that fires when a definitive refresh failure removes the

@@ -42,9 +42,9 @@ const PROMPT_IFACE: &str = "org.freedesktop.Secret.Prompt";
 /// The object path that means "none" (no prompt, no alias).
 const NO_PATH: &str = "/";
 
-const APPLICATION: &str = "app.privacynotes";
+const APPLICATION: &str = "com.mynotes.app";
 const PURPOSE: &str = "device-wrap-v1";
-const LABEL: &str = "PrivacyNotes device key";
+const LABEL: &str = "My Notes device key";
 const HANDLE_PREFIX: &str = "ss1.";
 const MASTER_BYTES: usize = 32;
 const NONCE_BYTES: usize = 32;

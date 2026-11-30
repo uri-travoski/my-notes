@@ -38,6 +38,7 @@ import { reportPhraseReplaced } from './phraseReplaced';
 import { recordSyncFault } from './syncFaults';
 import { db } from './db';
 import { VERSION } from './version';
+import { getServerUrl } from './serverConfig';
 
 const DEVICE_SECRET_KEY = 'privacynotes.deviceSecret';
 
@@ -228,7 +229,7 @@ let edgeWarmupFired = false;
 export function warmAuthEdgeFunctions(): void {
   if (edgeWarmupFired || isDemoMode() || isUnsyncedLocalVault()) return;
   edgeWarmupFired = true;
-  const base = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const base = getServerUrl();
   if (!base) return;
   const fns = ['link-pubkey', 'register-device'];
   for (const fn of fns) {

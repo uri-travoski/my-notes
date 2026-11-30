@@ -31,7 +31,7 @@ use serde::{Deserialize, Serialize};
 /// The app group the iOS app and its share extension both belong to. The
 /// extension's Swift source and both entitlements files carry the same string.
 #[cfg(target_os = "ios")]
-const APP_GROUP: &str = "group.app.privacynotes";
+const APP_GROUP: &str = "group.com.mynotes.app";
 
 const ITEM_FILE: &str = "item.json";
 /// Beside the inbox, never in it: `list_in` would delete it as an invalid item.

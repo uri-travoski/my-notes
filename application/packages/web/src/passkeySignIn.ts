@@ -46,6 +46,7 @@ import { ensureLevel2 } from './mfaStep';
 import { passkeysReleased } from './passkeysRelease';
 import { sha256Hex } from './sha256Hex';
 import { isUuid } from './uuid';
+import { getServerAnonKey } from './serverConfig';
 import { buf, keyFromPrf, prfOutput, prfResultsOf, signalUnknownCredential } from './webauthn';
 
 // ── Constants ─────────────────────────────────────────────────────────
@@ -741,7 +742,7 @@ export type SignInPasskeyResult =
 
 /** The anon key every signed-out call goes out with, never a session. */
 function anonKey(): string | null {
-  const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  const key = getServerAnonKey();
   return key || null;
 }
 

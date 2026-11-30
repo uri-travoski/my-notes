@@ -54,21 +54,16 @@ export const PLUGINS_ORIGIN = 'https://plugins.privacynotes.app';
  *  Spec: docs/internal/plans/r2-migration-spec.md (section 6) */
 export const FILES_ORIGIN = 'https://files.privacynotes.app';
 
+import { getServerUrl } from './serverConfig';
+
 /**
- * The sync host of the official builds. The CSP of every official build
- * (worker.ts, tauri.conf.json) allows only this sync host, so a build whose
- * VITE_SUPABASE_URL names another host was built by somebody else, for
- * another server.
+ * The sync host of upstream builds. Self-hosted My Notes builds always resolve
+ * `usesOfficialServer()` to `false` when pointing at a custom or localhost server.
  */
 const OFFICIAL_SYNC_HOSTNAME = 'sync.privacynotes.app';
 
-/**
- * True when this build syncs with the official server. A build that syncs
- * elsewhere must not call our other hosts on its own (the icon proxy, the
- * update checks): the person running it chose not to send us anything.
- */
 export function usesOfficialServer(): boolean {
-  return isOfficialSyncUrl(import.meta.env.VITE_SUPABASE_URL);
+  return isOfficialSyncUrl(getServerUrl());
 }
 
 /** True when this address is on the official sync host. The extension asks
@@ -98,7 +93,7 @@ export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
  * APP_STORE_URL, and worker.ts keeps the same copy for /dl/play.
  * Spec: docs/internal/mobile-release-status.md (app records)
  */
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.privacynotes';
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mynotes.app';
 
 let cachedApp: boolean | null = null;
 let cachedApex: boolean | null = null;

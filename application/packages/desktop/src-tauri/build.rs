@@ -178,7 +178,7 @@ fn claim_associated_domains() {
         // Spec: docs/internal/specs/share-into-app.md
         entitlements.insert(
             "com.apple.security.application-groups".into(),
-            plist::Value::Array(vec![plist::Value::String("group.app.privacynotes".into())]),
+            plist::Value::Array(vec![plist::Value::String("group.com.mynotes.app".into())]),
         );
     })
     .expect("failed to write the iOS entitlements");

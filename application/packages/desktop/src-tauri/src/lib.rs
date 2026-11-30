@@ -58,6 +58,8 @@ mod app_icon;
 /// Ninja from any app: the global key and the small window it opens.
 /// Spec: docs/internal/plans/ninja-anywhere-694.md
 #[cfg(desktop)]
+pub mod portable;
+#[cfg(desktop)]
 mod ninja;
 /// Open at login: the sign-in entry and its `--autostart` start.
 /// Spec: docs/internal/plans/ninja-anywhere-694.md (section 7)
@@ -799,12 +801,16 @@ pub fn run() {
                 if let Some(window) = app.get_webview_window("main") {
                     disable_browser_accelerator_keys(&window);
                 }
-                autostart::refresh(app.handle());
+                if !portable::is_portable_mode() {
+                    autostart::refresh(app.handle());
+                }
             }
             // An entry an earlier build wrote names the AppImage unquoted.
             #[cfg(target_os = "linux")]
             {
-                autostart::refresh(app.handle());
+                if !portable::is_portable_mode() {
+                    autostart::refresh(app.handle());
+                }
             }
             // Bring the main window to the foreground on launch. After an
             // updater relaunch() the new process can otherwise come up behind
@@ -1659,9 +1665,9 @@ mod tests {
     #[test]
     fn a_split_link_never_opens_the_ninja_box() {
         let argv = |a: &[&str]| a.iter().map(|s| s.to_string()).collect::<Vec<_>>();
-        assert!(wants_ninja_box(&argv(&["privacynotes", "--ninja"])));
-        assert!(!wants_ninja_box(&argv(&["privacynotes", "privacynotes:x", "--ninja"])));
-        assert!(!wants_ninja_box(&argv(&["privacynotes", "PRIVACYNOTES://x", "--ninja"])));
-        assert!(!wants_ninja_box(&argv(&["privacynotes", "notes.md"])));
+        assert!(wants_ninja_box(&argv(&["my-notes", "--ninja"])));
+        assert!(!wants_ninja_box(&argv(&["my-notes", "mynotes:x", "--ninja"])));
+        assert!(!wants_ninja_box(&argv(&["my-notes", "MYNOTES://x", "--ninja"])));
+        assert!(!wants_ninja_box(&argv(&["my-notes", "notes.md"])));
     }
 }

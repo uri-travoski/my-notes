@@ -45,6 +45,7 @@ import { isDemoMode } from './demo';
 import { useUnsyncedLocalVault } from './localOnly';
 import { DemoAccountTeaser } from './DemoAccountTeaser';
 import { LocalOnlyNotice } from './LocalOnlyNotice';
+import { SelfHostedServerCard } from './SelfHostedServerCard';
 import { usePaneTab } from './settingsPaneTab';
 
 type Props = {
@@ -724,6 +725,8 @@ export function SyncOptionsModal({ onClose, onOpenUpgrade, onSignOut, onSyncNow,
                 )}
               </div>
             )}
+
+            <SelfHostedServerCard />
 
           </>
         )}

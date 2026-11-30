@@ -65,7 +65,7 @@ export function shortcutUrl(id: string, heading?: string): string {
 
 /** The form the desktop app registers, for the "Open in app" offer. */
 export function desktopShortcutUrl(t: ShortcutTarget): string {
-  return `privacynotes://note/${t.id}${t.heading ? `/${t.heading}` : ''}`;
+  return `mynotes://note/${t.id}${t.heading ? `/${t.heading}` : ''}`;
 }
 
 /** The target an address names, or null for anything that is not a shortcut. */
@@ -80,7 +80,7 @@ export function parseShortcut(raw: string): ShortcutTarget | null {
   // it would select the same item. The origin check below covers the port
   // of the web form.
   if (url.username || url.password) return null;
-  if (url.protocol === 'privacynotes:') {
+  if (url.protocol === 'mynotes:' || url.protocol === 'privacynotes:') {
     if (url.hostname !== 'note' || url.port || url.search || url.hash) return null;
     return target(url.pathname.replace(/^\//, ''));
   }

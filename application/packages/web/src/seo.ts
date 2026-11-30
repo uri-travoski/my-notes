@@ -47,7 +47,7 @@ function setHreflang() {
 export function applyMarketingSeo() {
   const urlLocale = localeFromPath();
   const locale = urlLocale || activeLocale();
-  const m = META[locale] || META.en || { title: 'PrivacyNotes', description: '' };
+  const m = META[locale] || META.en || { title: 'My Notes', description: '' };
   document.title = m.title;
   upsertMeta('name', 'description', m.description);
   upsertMeta('property', 'og:title', m.title);

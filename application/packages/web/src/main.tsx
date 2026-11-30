@@ -403,4 +403,13 @@ const tree = (
 void i18nReady.then(() => {
   if (leavingApex) return;
   ReactDOM.createRoot(document.getElementById('root')!).render(tree);
+  // Register offline PWA service worker in regular web/Safari/iPadOS browsers (never in Tauri/file views).
+  if (
+    typeof window !== 'undefined' &&
+    !('__TAURI_INTERNALS__' in window) &&
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ) {
+    void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  }
 });

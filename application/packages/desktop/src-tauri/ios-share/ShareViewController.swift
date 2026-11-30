@@ -22,7 +22,7 @@ import UniformTypeIdentifiers
 /// writes them into the `.lproj` folders beside this file.
 /// Spec: docs/internal/specs/share-into-app.md
 final class ShareViewController: UIViewController, UITextFieldDelegate, UITextViewDelegate {
-    private static let appGroup = "group.app.privacynotes"
+    private static let appGroup = "group.com.mynotes.app"
     /// The largest per-file limit the app grants (the storage add-on); the app's
     /// own check names the lower limits to the user. src/share_inbox.rs holds the
     /// same cap.
