@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PN_BUDGETS_WARN: "1"
+
 jobs:
   backend:
     name: Backend (Go static binaries)
