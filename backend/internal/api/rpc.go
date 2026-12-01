@@ -73,13 +73,20 @@ func (s *Server) handleRPC(w http.ResponseWriter, r *http.Request) {
 		_ = s.db.QueryRow(ctx, `SELECT count(*) FROM mfa_factors WHERE user_id = $1 AND status = 'verified'`, auth.UserID).Scan(&factorCount)
 		enrolled := factorCount > 0
 		satisfied := !enrolled || auth.AAL == "aal2"
-		canEnroll := auth.Provider == "" || auth.Provider == "email" || auth.Provider == "anonymous" || auth.Provider == "phrase"
+		mfaProvider := any(nil)
+		switch auth.Provider {
+		case "google", "apple", "github":
+			mfaProvider = auth.Provider
+		case "", "email", "anonymous", "phrase":
+			mfaProvider = "phrase"
+		}
+		canEnroll := mfaProvider == "phrase"
 		writeJSON(w, http.StatusOK, map[string]any{
 			"available":     true,
 			"setup_enabled": true,
 			"enrolled":      enrolled,
 			"satisfied":     satisfied,
-			"provider":      auth.Provider,
+			"provider":      mfaProvider,
 			"wrong_login":   false,
 			"can_enroll":    canEnroll,
 			"reason":        nil,

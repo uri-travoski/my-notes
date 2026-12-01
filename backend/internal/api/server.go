@@ -148,8 +148,13 @@ func (s *Server) corsMiddleware(next http.Handler) http.Handler {
 		w.Header().Set("Access-Control-Allow-Origin", allowOrigin)
 		w.Header().Set("Vary", "Origin")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD")
-		w.Header().Set("Access-Control-Allow-Headers", "Authorization, apikey, Content-Type, Prefer, Range, x-client-info, x-upsert, x-pn-sha256, cache-control")
+		allowHeaders := "Authorization, apikey, Content-Type, Prefer, Range, Accept, Accept-Profile, Content-Profile, x-client-info, x-supabase-api-version, x-upsert, x-pn-sha256, cache-control, pragma, if-match, if-none-match"
+		if reqHeaders := strings.TrimSpace(r.Header.Get("Access-Control-Request-Headers")); reqHeaders != "" {
+			allowHeaders = allowHeaders + ", " + reqHeaders
+		}
+		w.Header().Set("Access-Control-Allow-Headers", allowHeaders)
 		w.Header().Set("Access-Control-Expose-Headers", "Content-Range, X-Total-Count, Date, Content-Length, Content-Type")
+		w.Header().Set("Access-Control-Max-Age", "86400")
 		w.Header().Set("Date", time.Now().UTC().Format(http.TimeFormat))
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
