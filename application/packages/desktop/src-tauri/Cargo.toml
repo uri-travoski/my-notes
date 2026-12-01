@@ -1,6 +1,6 @@
 [package]
 name = "my-notes"
-version = "1.1.0"
+version = "1.2.0"
 description = "My Notes - self-hosted private notes, encrypted on your device"
 authors = ["My Notes Contributors"]
 homepage = "https://github.com/mynotes/mynotes"
