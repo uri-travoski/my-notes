@@ -153,8 +153,9 @@ func (s *Server) corsMiddleware(next http.Handler) http.Handler {
 			allowHeaders = allowHeaders + ", " + reqHeaders
 		}
 		w.Header().Set("Access-Control-Allow-Headers", allowHeaders)
-		w.Header().Set("Access-Control-Expose-Headers", "Content-Range, X-Total-Count, Date, Content-Length, Content-Type")
+		w.Header().Set("Access-Control-Expose-Headers", "Content-Range, X-Total-Count, Date, Content-Length, Content-Type, X-Supabase-Api-Version")
 		w.Header().Set("Access-Control-Max-Age", "86400")
+		w.Header().Set("X-Supabase-Api-Version", "2024-01-01")
 		w.Header().Set("Date", time.Now().UTC().Format(http.TimeFormat))
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)

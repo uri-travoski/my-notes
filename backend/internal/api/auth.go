@@ -15,6 +15,21 @@ import (
 const accessTokenTTL = 3600 // 1 hour
 const refreshTokenTTL = 30 * 24 * time.Hour
 
+func writeAuthError(w http.ResponseWriter, status int, code, msg string, extra ...map[string]any) {
+	body := map[string]any{
+		"code":       code,
+		"error_code": code,
+		"message":    msg,
+		"msg":        msg,
+	}
+	for _, m := range extra {
+		for k, v := range m {
+			body[k] = v
+		}
+	}
+	writeJSON(w, status, body)
+}
+
 func (s *Server) buildSessionResponse(ctx context.Context, userID, sessionID string) (map[string]any, error) {
 	var email *string
 	var isAnon bool
@@ -161,11 +176,11 @@ func (s *Server) handleAuthSignup(w http.ResponseWriter, r *http.Request) {
 	if !isAnon {
 		lower := strings.ToLower(strings.TrimSpace(body.Email))
 		if !strings.Contains(lower, "@") || strings.HasSuffix(lower, "@"+crypto.AuthEmailDomain) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"code": "validation_failed", "message": "Please enter a valid email address"})
+			writeAuthError(w, http.StatusBadRequest, "validation_failed", "Please enter a valid email address")
 			return
 		}
 		if len(body.Password) < 8 {
-			writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"code": "weak_password", "message": "Password should be at least 8 characters"})
+			writeAuthError(w, http.StatusUnprocessableEntity, "weak_password", "Password should be at least 8 characters")
 			return
 		}
 		emailPtr = &lower
@@ -195,7 +210,7 @@ func (s *Server) handleAuthSignup(w http.ResponseWriter, r *http.Request) {
 		INSERT INTO users (id, email, password_hash, is_anonymous, app_metadata, user_metadata)
 		VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb)
 	`, userID, emailPtr, pwHashPtr, isAnon, string(appMeta), string(userMeta)); err != nil {
-		writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"code": "user_already_exists", "message": "User already registered"})
+		writeAuthError(w, http.StatusUnprocessableEntity, "user_already_exists", "User already registered")
 		return
 	}
 
@@ -245,16 +260,14 @@ func (s *Server) handleAuthToken(w http.ResponseWriter, r *http.Request) {
 			SELECT id, password_hash, banned_until FROM users WHERE email = $1
 		`, email).Scan(&userID, &pwHash, &bannedUntil)
 		if err != nil || pwHash == nil || !crypto.CheckPassword(*pwHash, body.Password) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
-				"code":              "invalid_credentials",
+			writeAuthError(w, http.StatusBadRequest, "invalid_credentials", "Invalid login credentials", map[string]any{
 				"error":             "invalid_grant",
 				"error_description": "Invalid login credentials",
-				"message":           "Invalid login credentials",
 			})
 			return
 		}
 		if bannedUntil != nil && bannedUntil.After(time.Now()) {
-			writeJSON(w, http.StatusForbidden, map[string]any{"code": "user_banned", "message": "User is banned"})
+			writeAuthError(w, http.StatusForbidden, "user_banned", "User is banned")
 			return
 		}
 		sessionID := uuid.NewString()
@@ -290,10 +303,8 @@ func (s *Server) handleAuthToken(w http.ResponseWriter, r *http.Request) {
 			WHERE rt.token = $1 AND u.banned_until IS NULL
 		`, hash).Scan(&userID, &sessionID, &revoked, &expiresAt)
 		if err != nil || revoked || expiresAt.Before(time.Now()) {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
-				"code":    "refresh_token_not_found",
-				"error":   "invalid_grant",
-				"message": "Invalid Refresh Token: Refresh Token Not Found",
+			writeAuthError(w, http.StatusBadRequest, "refresh_token_not_found", "Invalid Refresh Token: Refresh Token Not Found", map[string]any{
+				"error": "invalid_grant",
 			})
 			return
 		}
@@ -307,14 +318,14 @@ func (s *Server) handleAuthToken(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, resp)
 
 	default:
-		writeJSON(w, http.StatusBadRequest, map[string]any{"code": "unsupported_grant_type", "message": "Unsupported grant type"})
+		writeAuthError(w, http.StatusBadRequest, "unsupported_grant_type", "Unsupported grant type")
 	}
 }
 
 func (s *Server) handleAuthGetUser(w http.ResponseWriter, r *http.Request) {
 	auth := authFrom(r)
 	if !auth.Authenticated() {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"code": "bad_jwt", "message": "invalid or expired JWT"})
+		writeAuthError(w, http.StatusUnauthorized, "bad_jwt", "invalid or expired JWT")
 		return
 	}
 	var email *string
@@ -327,7 +338,7 @@ func (s *Server) handleAuthGetUser(w http.ResponseWriter, r *http.Request) {
 		FROM users WHERE id = $1
 	`, auth.UserID).Scan(&email, &isAnon, &role, &appMetaRaw, &userMetaRaw, &createdAt, &updatedAt)
 	if err != nil {
-		writeJSON(w, http.StatusUnauthorized, map[string]any{"code": "user_not_found", "message": "User from sub claim in JWT does not exist"})
+		writeAuthError(w, http.StatusUnauthorized, "user_not_found", "User from sub claim in JWT does not exist")
 		return
 	}
 	appMeta := map[string]any{}
@@ -390,10 +401,7 @@ func (s *Server) handleAuthLogout(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleAuthAuthorize(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusBadRequest, map[string]any{
-		"code":    "provider_disabled",
-		"message": "OAuth providers are not configured on this self-hosted instance; use your 12-word recovery phrase.",
-	})
+	writeAuthError(w, http.StatusBadRequest, "provider_disabled", "OAuth providers are not configured on this self-hosted instance; use your 12-word recovery phrase.")
 }
 
 func (s *Server) handleMFAEnroll(w http.ResponseWriter, r *http.Request) {
@@ -514,11 +522,11 @@ func (s *Server) handleMFAVerify(w http.ResponseWriter, r *http.Request) {
 		WHERE c.id = $1 AND c.factor_id = $2 AND f.user_id = $3 AND c.verified_at IS NULL AND c.expires_at > now()
 	`, body.ChallengeID, factorID, auth.UserID).Scan(&secret)
 	if err != nil {
-		writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"code": "mfa_challenge_expired", "message": "MFA challenge expired or invalid"})
+		writeAuthError(w, http.StatusUnprocessableEntity, "mfa_challenge_expired", "MFA challenge expired or invalid")
 		return
 	}
 	if !crypto.VerifyTOTP(secret, body.Code, time.Now().UTC()) {
-		writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"code": "mfa_verification_failed", "message": "Invalid TOTP code"})
+		writeAuthError(w, http.StatusUnprocessableEntity, "mfa_verification_failed", "Invalid TOTP code")
 		return
 	}
 	now := time.Now().UTC()

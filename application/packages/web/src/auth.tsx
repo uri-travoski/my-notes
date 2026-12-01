@@ -1498,7 +1498,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             user: pwData.session.user,
           };
         }
-        const pwCode = (pwError as { code?: string } | null)?.code ?? '';
+        const pwCode =
+          (pwError as { code?: string; error_code?: string } | null)?.code ??
+          (pwError as { error_code?: string } | null)?.error_code ??
+          '';
+        const isInvalidCreds =
+          pwCode === 'invalid_credentials' ||
+          (!pwCode && pwError?.name === 'AuthApiError' && /invalid login credentials/i.test(pwError?.message ?? ''));
         // Same taxonomy as the anonymous path below, same reasons.
         if (pwCode === 'captcha_failed' || /captcha/i.test(pwError?.message ?? '')) {
           throw new CaptchaRequiredError();
@@ -1516,7 +1522,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // would either fail identically (offline) or paper over a state that
         // should surface (a banned user must not quietly re-enter through a
         // fresh anonymous identity).
-        if (pwCode !== 'invalid_credentials' && pwCode !== 'email_provider_disabled') {
+        if (!isInvalidCreds && pwCode !== 'email_provider_disabled') {
           if (isTransportFailure(pwError)) {
             throw new NetworkSignInError(SERVER_URL, pwError?.message ?? 'network error');
           }
@@ -1533,7 +1539,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // link-pubkey refuses a replaced key there. Failing here instead would
         // cost a legacy account with no stored credential its re-mint and
         // buy no security.
-        if (pwCode === 'invalid_credentials' && identity.source === 'own') {
+        if (isInvalidCreds && identity.source === 'own') {
           const answer = await resolveSigningKey(supabase, signingPubkey, signingPrivateKey);
           if (answer?.status === 'retired' || answer?.status === 'deleted') throw new PhraseReplacedError(answer.status);
           if (answer?.status === 'current') throw new Error('Sign-in failed: the account of this phrase is not the one this device holds.');
@@ -1544,7 +1550,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // A retired phrase keeps its record: it still signed for this account,
         // and the screen of a replaced phrase finds the account's notes by it.
         // A deleted account takes it.
-        if (pwCode === 'invalid_credentials' && identity.source === 'record') {
+        if (isInvalidCreds && identity.source === 'record') {
           const answer = await resolveSigningKey(supabase, signingPubkey, signingPrivateKey);
           if (answer?.status === 'retired' || answer?.status === 'deleted') {
             if (answer.status === 'deleted') await clearIdentityBinding();
