@@ -36,17 +36,17 @@ Accesso con Google, Apple o GitHub? Più avanti puoi passare dall'una all'altra 
 
 ## Controlla di persona
 
-[Istruzioni dettagliate per la verifica su GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Istruzioni dettagliate per la verifica su GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Apri la scheda di rete del browser, poi modifica una nota. Guarda cosa riceviamo: un blocco di testo illeggibile.
 - [ ] Leggi il codice di cifratura. È pubblico e abbastanza corto da finirlo in una sola volta.
 
 | Cosa | Dove |
 | --- | --- |
-| La cifratura vera e propria | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Cosa riceve il nostro server | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Cosa può e non può fare un attaccante | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Come segnalare una falla | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| La cifratura vera e propria | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Cosa riceve il nostro server | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Cosa può e non può fare un attaccante | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Come segnalare una falla | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Una sola serratura copre tutto
 > Note, pagine di diario, segnalibri, voci della cassaforte e allegati sono cifrati allo stesso modo. [[Il trasloco]] mostra come portare qui ognuno di essi.

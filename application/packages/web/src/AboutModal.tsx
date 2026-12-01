@@ -223,15 +223,15 @@ function AboutTab() {
               <EyebrowGlyph icon={MapTrifold} />
               {t('header.roadmap')}
             </h3>
-            <a
-              href={siteHref('/roadmap')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:underline transition inline-flex items-center gap-1.5"
-            >
-              privacynotes.app
-              <ExternalLinkIcon />
-            </a>
+              <a
+                href={siteHref('/roadmap')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline transition inline-flex items-center gap-1.5"
+              >
+                localhost:5173
+                <ExternalLinkIcon />
+              </a>
           </div>
         </div>
         {SHOW_DESKTOP_UPDATER && <DesktopUpdateControl />}
@@ -243,7 +243,7 @@ function AboutTab() {
           {t('trust.openSourceHeading')}
         </h3>
         <a
-          href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app"
+          href="https://github.com/uri-travoski/my-notes"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-small text-accent hover:underline"
@@ -318,7 +318,7 @@ function AboutTab() {
         </h3>
         <div className="flex gap-3">
           <a
-            href="https://lifetimelabs.dev/privacy/"
+            href="https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md"
             target="_blank"
             rel="noopener noreferrer"
             className="text-small text-accent hover:underline"
@@ -326,7 +326,7 @@ function AboutTab() {
             {t('about.privacyPolicy')}
           </a>
           <a
-            href="https://lifetimelabs.dev/terms/"
+            href="https://github.com/uri-travoski/my-notes/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
             className="text-small text-accent hover:underline"
@@ -334,7 +334,7 @@ function AboutTab() {
             {t('about.termsOfService')}
           </a>
           <a
-            href="https://lifetimelabs.dev/terms/#refunds"
+            href="https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md"
             target="_blank"
             rel="noopener noreferrer"
             className="text-small text-accent hover:underline"
@@ -343,7 +343,7 @@ function AboutTab() {
           </a>
         </div>
         <p className={`${SETTINGS_HELP} mt-3 leading-relaxed`}>
-          <a href="https://lifetimelabs.dev" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Lifetime Labs LLC</a>
+          <a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">My Notes Contributors</a>
           {' - '}
           <span className="italic">{t('about.tagline')}</span>
         </p>

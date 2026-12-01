@@ -580,7 +580,7 @@
           "h": "Dove vanno i tuoi luoghi",
           "p": [
             "Diario registra il luogo in cui è stata scritta una pagina. Un luogo registrato con le coordinate diventa una mappa in una sezione Luoghi alla fine della pagina, e il primo è anche la posizione della pagina stessa, sul suo chip Posizione.",
-            "Un luogo di cui Diario ha solo il nome non ha nulla da segnare sulla mappa, quindi diventa un link che cerca quel nome su OpenStreetMap. Le mappe si caricano dal nostro server, maps.privacynotes.app, quando apri la pagina. Un link di ricerca non invia nulla finché non lo clicchi."
+            "Un luogo di cui Diario ha solo il nome non ha nulla da segnare sulla mappa, quindi diventa un link che cerca quel nome su OpenStreetMap. Le mappe si caricano dal nostro server, localhost:8080, quando apri la pagina. Un link di ricerca non invia nulla finché non lo clicchi."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Esporta le tue attività di Microsoft To Do in tre passaggi",
           "p": [
-            "Microsoft To Do non ha ancora un pulsante di esportazione integrato, quindi abbiamo creato un [esportatore per Microsoft To Do](https://todo.privacynotes.app) gratuito e open source che funziona direttamente nel browser su Windows, Mac, Linux e dispositivi mobili."
+            "Microsoft To Do non ha ancora un pulsante di esportazione integrato, quindi abbiamo creato un [esportatore per Microsoft To Do](http://localhost:5173) gratuito e open source che funziona direttamente nel browser su Windows, Mac, Linux e dispositivi mobili."
           ],
           "steps": [
-            "Apri [todo.privacynotes.app](https://todo.privacynotes.app) e fai clic su **Sign in with Microsoft**.",
+            "Apri [localhost:5173](http://localhost:5173) e fai clic su **Sign in with Microsoft**.",
             "Consenti l'accesso in sola lettura (`Tasks.Read`) così il browser può leggere i tuoi elenchi senza modificare né eliminare nulla.",
             "Fai clic su **Fetch my Microsoft To Do data**, poi su **Download ZIP (recommended)** per salvare in locale elenchi, attività, sottoattività, note e allegati."
           ]

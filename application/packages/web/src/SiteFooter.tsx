@@ -180,8 +180,8 @@ export function SiteFooter() {
             </p>
             <p>
               No subscriptions. Just Software. Not a service.
-              {' '}&copy; {new Date().getFullYear()} <a href="https://lifetimelabs.dev" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Lifetime Labs LLC</a>. All rights reserved.
-              {' '}<a href="https://lifetimelabs.dev/contact/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Contact</a>
+              {' '}&copy; {new Date().getFullYear()} <a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">My Notes Contributors</a>.
+              {' '}<a href="https://github.com/uri-travoski/my-notes/issues" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Issues</a>
             </p>
           </div>
           <div className="shrink-0">

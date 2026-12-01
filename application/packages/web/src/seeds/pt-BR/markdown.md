@@ -190,8 +190,8 @@ Coloque um lugar em uma nota com **Inserir** > **Localização**. O mapa vem do 
 
 São dois tipos, e eles são diferentes de propósito.
 
-- Um link da web abre um site: [privacynotes.app](https://privacynotes.app/br)
-- Um link da web pode ter um texto ao passar o mouse. Aponte para [este aqui](https://privacynotes.app/br/help "Nossas páginas de ajuda") e espere.
+- Um link da web abre um site: [localhost:5173](http://localhost:5173/br)
+- Um link da web pode ter um texto ao passar o mouse. Aponte para [este aqui](http://localhost:5173/br/help "Nossas páginas de ajuda") e espere.
 - Um link entre notas abre outra nota sua: [[Como suas notas são protegidas]]
 
 Os dois têm botão na barra. A corrente faz um link da web. Os colchetes fazem um link entre notas: listam suas notas e você escolhe qual quer. Digitar `[[` faz a mesma coisa.

@@ -53,7 +53,7 @@
     if (major < 12) return;
     // No package and no component: Android picks the handler exactly as it
     // would for the return itself. The one address the App Link claims.
-    role('open-link').setAttribute('href', 'intent://use.privacynotes.app/auth/callback?' + back.toString()
+    role('open-link').setAttribute('href', 'intent://' + window.location.host + '/auth/callback?' + back.toString()
       + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end');
     role('back').hidden = true;
     role('open').hidden = false;

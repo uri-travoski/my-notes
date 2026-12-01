@@ -24,7 +24,7 @@ title: الانتقال
 - [ ] أفلت الملف في أي مكان داخل هذه النافذة
 - [ ] افتح خمس ملاحظات تهمّك وتحقق منها
 
-أدلة الاستيراد لدينا هنا: [privacynotes.app/ar/help](https://privacynotes.app/ar/help)
+أدلة الاستيراد لدينا هنا: [privacynotes.app/ar/help](http://localhost:5173/ar/help)
 
 > [!tip] احتفظ بملف التصدير القديم شهرًا
 > استورده، واستخدم التطبيق بضعة أسابيع، ثم احذف الملف. لا داعي للعجلة، ولن تخسر شيئًا بالمحاولة.
@@ -43,14 +43,14 @@ title: الانتقال
 - [ ] صدِّر إشارات متصفحك المرجعية في ملف `.html`
 - [ ] استورد ذلك الملف: **الإعدادات > نقل البيانات > استيراد > إشارات المتصفح المرجعية**
 
-يمكنك أيضًا لصق رابط في ملاحظة فارغة. العنوان وأيقونة الموقع يصلان وحدهما: [privacynotes.app/ar/help/import/browser-bookmarks](https://privacynotes.app/ar/help/import/browser-bookmarks)
+يمكنك أيضًا لصق رابط في ملاحظة فارغة. العنوان وأيقونة الموقع يصلان وحدهما: [privacynotes.app/ar/help/import/browser-bookmarks](http://localhost:5173/ar/help/import/browser-bookmarks)
 
 ## كلمات المرور
 
 - [ ] استورد ملف `.json` من Bitwarden، أو ملف `.csv` لكلمات المرور من متصفحك
 - [ ] **احذف ذلك الملف مباشرة بعدها**
 
-كيفية استيراد كلمات مرور المتصفح: [privacynotes.app/ar/help/import/browser-passwords](https://privacynotes.app/ar/help/import/browser-passwords)
+كيفية استيراد كلمات مرور المتصفح: [privacynotes.app/ar/help/import/browser-passwords](http://localhost:5173/ar/help/import/browser-passwords)
 
 > [!warning] ملف تصدير كلمات المرور نص عادي
 > كل من يفتح ذلك الملف يقرأ كل كلمة مرور فيه. استورده، وتحقق من **الخزنة**، ثم احذف الملف وأفرغ سلة المهملات.

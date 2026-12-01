@@ -24,7 +24,7 @@ Todas começam no mesmo lugar: **Configurações > Transferência**.
 - [ ] Solte o arquivo em qualquer parte desta janela
 - [ ] Abra cinco notas que importam para você e confira
 
-Nossos guias de importação estão aqui: [privacynotes.app/br/help](https://privacynotes.app/br/help)
+Nossos guias de importação estão aqui: [privacynotes.app/br/help](http://localhost:5173/br/help)
 
 > [!tip] Guarde a exportação antiga por um mês
 > Importe, use o aplicativo por algumas semanas e só depois apague o arquivo. Não tem pressa, e tentar não faz você perder nada.
@@ -43,14 +43,14 @@ Uma entrada de diário guarda mais do que texto. Acima da área de escrita ficam
 - [ ] Exporte os favoritos do seu navegador como arquivo `.html`
 - [ ] Importe esse arquivo: **Configurações > Transferência > Importar > Favoritos do navegador**
 
-Você também pode colar um link em uma nota vazia. O título e o ícone do site chegam sozinhos: [privacynotes.app/br/help/import/browser-bookmarks](https://privacynotes.app/br/help/import/browser-bookmarks)
+Você também pode colar um link em uma nota vazia. O título e o ícone do site chegam sozinhos: [privacynotes.app/br/help/import/browser-bookmarks](http://localhost:5173/br/help/import/browser-bookmarks)
 
 ## Senhas
 
 - [ ] Importe um arquivo `.json` do Bitwarden, ou o `.csv` de senhas do seu navegador
 - [ ] **Apague esse arquivo logo depois**
 
-Como importar as senhas do navegador: [privacynotes.app/br/help/import/browser-passwords](https://privacynotes.app/br/help/import/browser-passwords)
+Como importar as senhas do navegador: [privacynotes.app/br/help/import/browser-passwords](http://localhost:5173/br/help/import/browser-passwords)
 
 > [!warning] Uma exportação de senhas é texto puro
 > Quem abrir esse arquivo lê todas as senhas dentro dele. Importe, confira o **Cofre**, e depois apague o arquivo e esvazie a lixeira.

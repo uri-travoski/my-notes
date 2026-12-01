@@ -24,7 +24,7 @@ Totes comencen al mateix lloc: **Configuració > Transferència**.
 - [ ] Deixa anar el fitxer en qualsevol punt d'aquesta finestra
 - [ ] Obre cinc notes que t'importin i comprova-les
 
-Les nostres guies d'importació són aquí: [privacynotes.app/ca/help](https://privacynotes.app/ca/help)
+Les nostres guies d'importació són aquí: [privacynotes.app/ca/help](http://localhost:5173/ca/help)
 
 > [!tip] Guarda l'exportació antiga un mes
 > Importa-la, fes servir l'aplicació unes setmanes i després esborra el fitxer. No hi ha pressa, i provar-ho no et fa perdre res.
@@ -43,14 +43,14 @@ Una entrada de diari conté més que text. Sobre l'àrea d'escriptura hi ha els 
 - [ ] Exporta els marcadors del navegador com a fitxer `.html`
 - [ ] Importa aquest fitxer: **Configuració > Transferència > Importa > Marcadors del navegador**
 
-També pots enganxar un enllaç en una nota buida. El títol i la icona del lloc arriben sols: [privacynotes.app/ca/help/import/browser-bookmarks](https://privacynotes.app/ca/help/import/browser-bookmarks)
+També pots enganxar un enllaç en una nota buida. El títol i la icona del lloc arriben sols: [privacynotes.app/ca/help/import/browser-bookmarks](http://localhost:5173/ca/help/import/browser-bookmarks)
 
 ## Contrasenyes
 
 - [ ] Importa un fitxer `.json` de Bitwarden, o el `.csv` de contrasenyes del navegador
 - [ ] **Esborra aquest fitxer just després**
 
-Com importar les contrasenyes del navegador: [privacynotes.app/ca/help/import/browser-passwords](https://privacynotes.app/ca/help/import/browser-passwords)
+Com importar les contrasenyes del navegador: [privacynotes.app/ca/help/import/browser-passwords](http://localhost:5173/ca/help/import/browser-passwords)
 
 > [!warning] Una exportació de contrasenyes és text pla
 > Qui obri aquest fitxer llegeix totes les contrasenyes que hi ha. Importa'l, mira la **Caixa forta**, i després esborra el fitxer i buida la paperera.

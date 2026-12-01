@@ -466,7 +466,7 @@
     "errorOff": "Bu telefonda konum servisleri kapalı. Ayarlar'dan açın ya da koordinatları yapıştırın.",
     "errorTimeout": "Konumunuzu alamadık. Dışarıda yeniden deneyin ya da koordinatları yapıştırın.",
     "saveFailed": "Yer kaydedilmedi. Yeniden deneyin.",
-    "mapNotice": "Gizliliğiniz için harita kendi sunucumuzdan: maps.privacynotes.app",
+    "mapNotice": "Gizliliğiniz için harita kendi sunucumuzdan: localhost:8080",
     "mapLoading": "Harita yükleniyor",
     "mapLabel": "{{place}} haritası",
     "mapFailed": "Harita burada gösterilemiyor. Bunun yerine OpenStreetMap'te açın.",

@@ -41,7 +41,7 @@ export interface CommunityTheme {
 
 /** The Themes discussions of the public repository; a theme's thread is
  *  this URL, a slash and its `discussion` number. */
-export const THEME_DISCUSSIONS_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/discussions';
+export const THEME_DISCUSSIONS_URL = 'https://github.com/uri-travoski/my-notes/discussions';
 
 export const COMMUNITY_THEMES: CommunityTheme[] = [
   { id: 'haveaviceday', code: 'pn1:Have a Vice Day:FFF4F0,C5EFE7,7DCBC0,132B34,39626E,BD1868:list=F3FAF8,well=E3F5F1,hover=085E66,fill=BD1868,fillhover=9E1457,danger=B82339,warning=8A4B00,success=0E6E5D,by=privacytoolsIO', added: '2026-11-27', discussion: 980, description: "Grand Theft Auto VI: Ocean Beach Art Deco in sunlit stucco, a seafoam-mint sidebar, hot flamingo magenta, and a deep teal hover." },

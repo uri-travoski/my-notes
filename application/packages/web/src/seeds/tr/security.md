@@ -36,17 +36,17 @@ Google, Apple veya GitHub ile mi giriş yaptınız? İlk ikisi arasında daha so
 
 ## Kendiniz kontrol edin
 
-[GitHub'da ayrıntılı doğrulama talimatları](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[GitHub'da ayrıntılı doğrulama talimatları](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Tarayıcınızın ağ sekmesini açın, sonra bir notu düzenleyin. Bize ne ulaştığına bakın: okunamayan bir metin bloğu.
 - [ ] Şifreleme kodunu okuyun. Herkese açık ve tek oturuşta bitirecek kadar kısa.
 
 | Ne | Nerede |
 | --- | --- |
-| Şifrelemenin kendisi | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Sunucumuzun aldıkları | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Bir saldırganın yapabildikleri ve yapamadıkları | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Bir açığı nasıl bildirirsiniz | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Şifrelemenin kendisi | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Sunucumuzun aldıkları | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Bir saldırganın yapabildikleri ve yapamadıkları | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Bir açığı nasıl bildirirsiniz | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Tek bir kilit hepsini kapsar
 > Notlar, günlük kayıtları, yer imleri, kasa öğeleri ve dosya ekleri aynı şekilde şifrelenir. [[Taşınma]] her birini nasıl getireceğinizi gösterir.

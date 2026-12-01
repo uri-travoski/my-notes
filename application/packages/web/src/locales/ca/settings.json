@@ -791,7 +791,7 @@
     "add": "Afegeix a aquest dispositiu",
     "storage": "En aquest dispositiu: {{size}}",
     "engine": "Motor de connectors",
-    "footer": "Triem i provem cada connector, i allotgem cada fitxer al nostre propi servidor, plugins.privacynotes.app. El primer connector que el necessita també baixa el motor de connectors ({{size}}) una sola vegada, i els connectors posteriors el comparteixen.",
+    "footer": "Triem i provem cada connector, i allotgem cada fitxer al nostre propi servidor, localhost:8080. El primer connector que el necessita també baixa el motor de connectors ({{size}}) una sola vegada, i els connectors posteriors el comparteixen.",
     "removeAllConfirm": "Vols eliminar tots els connectors d'aquest dispositiu? Els pots tornar a baixar en qualsevol moment.",
     "stopJobConfirm": "Això atura la feina que encara està en curs.",
     "builtIn": "Integrat en aquest dispositiu",

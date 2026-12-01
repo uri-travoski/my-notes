@@ -7,7 +7,7 @@
     "conflict": "你有一篇筆記出現需要你決定的同步衝突。請在對話框中解決後再試一次。"
   },
   "moveScreen": {
-    "title": "應用程式已搬家到 use.privacynotes.app",
+    "title": "應用程式已搬家到 localhost:5173",
     "bodySignIn": "請在那裡用你的復原助憶詞或「{{scanQr}}」登入。這台裝置會先同步，所以你所有的筆記都在那裡等你，這裡的東西也不會被刪除。",
     "openNotes": "要解決問題，請先在這裡打開一次你的筆記",
     "showPhrase": "顯示我的復原助憶詞",

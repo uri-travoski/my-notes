@@ -46,7 +46,7 @@ const CHANGELOG_SRC = path.resolve(__dirname, 'src/publicChangelog.ts');
  *  edit without a restart. */
 const RELEASE_CSS = path.resolve(__dirname, 'changelog-release.css');
 
-const ORIGIN = 'https://privacynotes.app';
+const ORIGIN = 'http://localhost:5173';
 const FEED_PATH = '/changelog/feed.xml';
 /** The plain-text twin, for AI agents. See renderMd. */
 const MD_PATH = '/changelog.md';
@@ -244,7 +244,7 @@ const TYPE_ICON: Record<ChangelogItem['type'], string> = {
 };
 
 /** The public tracker, where every issue an item answers is linked. */
-const ISSUES_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues';
+const ISSUES_URL = 'https://github.com/uri-travoski/my-notes/issues';
 
 function renderReleases(releases: ChangelogRelease[], shotMap: ShotMap): string {
   const vocab = loadPathVocab(path.resolve(__dirname, 'src'), 'en', PAST_LABELS);
@@ -355,7 +355,7 @@ ${months}
 <a class="ritem" href="${ISSUES_URL}?q=is%3Aissue+state%3Aclosed" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}<span class="rlbl">Closed issues</span></a>
 </div>
 <div class="rail rail-extra">
-<a class="ritem r-bug" href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues" target="_blank" rel="noopener noreferrer">${BUG_ICON}<span class="rlbl">Report a bug</span></a>
+<a class="ritem r-bug" href="https://github.com/uri-travoski/my-notes/issues" target="_blank" rel="noopener noreferrer">${BUG_ICON}<span class="rlbl">Report a bug</span></a>
 <a class="ritem r-rss" href="${FEED_PATH}">${RSS_ICON}<span class="rlbl">RSS feed</span></a>
 <a class="ritem r-md" href="${MD_PATH}">${TEXT_ICON}<span class="rlbl">Plain text for AI</span></a>
 </div>

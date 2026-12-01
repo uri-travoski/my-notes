@@ -24,7 +24,7 @@ Wszystkie zaczynają się w tym samym miejscu: **Ustawienia > Przenoszenie**.
 - [ ] Upuść plik w dowolnym miejscu tego okna
 - [ ] Otwórz pięć notatek, na których ci zależy, i sprawdź je
 
-Nasze poradniki importu są tutaj: [privacynotes.app/pl/help](https://privacynotes.app/pl/help)
+Nasze poradniki importu są tutaj: [privacynotes.app/pl/help](http://localhost:5173/pl/help)
 
 > [!tip] Zachowaj stary eksport przez miesiąc
 > Zaimportuj go, poużywaj aplikacji kilka tygodni, a potem usuń plik. Nie ma pośpiechu, a próbując, niczego nie stracisz.
@@ -43,14 +43,14 @@ Wpis w dzienniku mieści więcej niż tekst. Nad polem pisania siedzą trackery:
 - [ ] Wyeksportuj zakładki przeglądarki jako plik `.html`
 - [ ] Zaimportuj ten plik: **Ustawienia > Przenoszenie > Import > Zakładki przeglądarki**
 
-Możesz też wkleić link do pustej notatki. Tytuł i ikona strony przychodzą same: [privacynotes.app/pl/help/import/browser-bookmarks](https://privacynotes.app/pl/help/import/browser-bookmarks)
+Możesz też wkleić link do pustej notatki. Tytuł i ikona strony przychodzą same: [privacynotes.app/pl/help/import/browser-bookmarks](http://localhost:5173/pl/help/import/browser-bookmarks)
 
 ## Hasła
 
 - [ ] Zaimportuj plik `.json` z Bitwardena albo `.csv` z hasłami z przeglądarki
 - [ ] **Usuń ten plik zaraz potem**
 
-Jak zaimportować hasła z przeglądarki: [privacynotes.app/pl/help/import/browser-passwords](https://privacynotes.app/pl/help/import/browser-passwords)
+Jak zaimportować hasła z przeglądarki: [privacynotes.app/pl/help/import/browser-passwords](http://localhost:5173/pl/help/import/browser-passwords)
 
 > [!warning] Eksport haseł to zwykły tekst
 > Kto otworzy ten plik, przeczyta każde hasło w środku. Zaimportuj go, sprawdź **Sejf**, potem usuń plik i opróżnij kosz.

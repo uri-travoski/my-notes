@@ -580,7 +580,7 @@
           "h": "위치 정보가 가는 곳",
           "p": [
             "일기는 항목이 일어난 위치를 기록해요. 좌표와 함께 기록된 장소는 항목 끝의 \"Places\" 부분에 지도로 나타나고, 첫 번째 장소는 항목 자체의 위치이기도 해서 위치 칩에 표시돼요.",
-            "일기가 이름만 기록한 장소는 핀으로 꽂을 곳이 없어서, 그 이름으로 OpenStreetMap을 검색하는 링크가 돼요. 지도는 항목을 열 때 저희 서버인 maps.privacynotes.app에서 불러와요. 검색 링크는 클릭하기 전까지 아무것도 전송하지 않아요."
+            "일기가 이름만 기록한 장소는 핀으로 꽂을 곳이 없어서, 그 이름으로 OpenStreetMap을 검색하는 링크가 돼요. 지도는 항목을 열 때 저희 서버인 localhost:8080에서 불러와요. 검색 링크는 클릭하기 전까지 아무것도 전송하지 않아요."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "3단계로 Microsoft To Do 할 일 내보내기",
           "p": [
-            "Microsoft To Do에는 아직 기본 내보내기 버튼이 없어서, Windows, Mac, Linux, 모바일의 브라우저에서 바로 실행되는 무료 오픈소스 [Microsoft To Do 내보내기 도구](https://todo.privacynotes.app)를 만들었어요."
+            "Microsoft To Do에는 아직 기본 내보내기 버튼이 없어서, Windows, Mac, Linux, 모바일의 브라우저에서 바로 실행되는 무료 오픈소스 [Microsoft To Do 내보내기 도구](http://localhost:5173)를 만들었어요."
           ],
           "steps": [
-            "[todo.privacynotes.app](https://todo.privacynotes.app)을 열고 **Sign in with Microsoft**를 클릭하세요.",
+            "[localhost:5173](http://localhost:5173)을 열고 **Sign in with Microsoft**를 클릭하세요.",
             "브라우저가 아무것도 바꾸거나 삭제하지 않고 목록만 읽을 수 있도록 읽기 전용 권한(`Tasks.Read`)을 허용하세요.",
             "**Fetch my Microsoft To Do data**를 클릭한 다음, **Download ZIP (recommended)**를 클릭해 목록, 할 일, 하위 할 일, 메모, 첨부 파일을 기기에 저장하세요."
           ]

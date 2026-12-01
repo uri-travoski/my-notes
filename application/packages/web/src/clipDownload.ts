@@ -113,7 +113,7 @@ async function viaWorker(url: string, kind: ClipKind, token: TokenSource): Promi
 /** The beta site is static, with no Worker of its own: it asks the app
  *  host's route, which answers that one origin with CORS (GitHub #849). */
 function clipFetchUrl(): string {
-  return typeof location !== 'undefined' && location.origin === 'https://beta.privacynotes.app' ? 'https://use.privacynotes.app/clip-fetch' : '/clip-fetch';
+  return '/clip-fetch';
 }
 
 /** Whether a site's answer to a plain page request means it turns the

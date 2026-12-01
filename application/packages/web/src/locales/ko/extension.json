@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "이 브라우저 연결",
-    "step1": "이 컴퓨터에서 PrivacyNotes를 열거나 use.privacynotes.app을 사용하세요.",
+    "step1": "이 컴퓨터에서 PrivacyNotes를 열거나 localhost:5173을 사용하세요.",
     "step2": "설정 > 확장 프로그램을 열고 코드 만들기를 선택하세요.",
     "step3": "여기에 코드를 붙여넣으세요.",
     "codeLabel": "앱에서 받은 코드",

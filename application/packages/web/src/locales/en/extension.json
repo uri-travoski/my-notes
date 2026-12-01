@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Connect this browser",
-    "step1": "Open PrivacyNotes on this computer or use.privacynotes.app.",
+    "step1": "Open PrivacyNotes on this computer or localhost:5173.",
     "step2": "Open Settings > Extension and choose Make a code.",
     "step3": "Paste the code here.",
     "codeLabel": "Code from the app",

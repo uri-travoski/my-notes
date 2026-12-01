@@ -36,17 +36,17 @@ Inloggad med Google, Apple eller GitHub? Du kan byta mellan de två första sena
 
 ## Kolla själv
 
-[Utförliga instruktioner för granskning på GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Utförliga instruktioner för granskning på GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Öppna webbläsarens nätverksflik och ändra sedan en anteckning. Titta på vad vi tar emot: ett block oläslig text.
 - [ ] Läs krypteringskoden. Den är offentlig, och kort nog att läsa ut i ett svep.
 
 | Vad | Var |
 | --- | --- |
-| Själva krypteringen | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Vad vår server tar emot | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Vad en angripare kan och inte kan | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Hur man rapporterar ett hål | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Själva krypteringen | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Vad vår server tar emot | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Vad en angripare kan och inte kan | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Hur man rapporterar ett hål | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Ett lås täcker allt
 > Anteckningar, dagboksinlägg, bokmärken, valvposter och bilagor krypteras på samma sätt. [[Flytten]] visar hur du tar med dig var och en av dem.

@@ -36,17 +36,17 @@ title: Як захищено ваші нотатки
 
 ## Перевірте самі
 
-[Докладні інструкції з перевірки на GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Докладні інструкції з перевірки на GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Відкрийте вкладку «Мережа» у браузері й відредагуйте нотатку. Подивіться, що ми отримуємо: один блок нечитабельного тексту.
 - [ ] Прочитайте код шифрування. Він публічний і досить короткий, щоб подужати його за один раз.
 
 | Що | Де |
 | --- | --- |
-| Саме шифрування | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Що отримує наш сервер | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Що може й чого не може зловмисник | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Як повідомити про вразливість | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Саме шифрування | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Що отримує наш сервер | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Що може й чого не може зловмисник | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Як повідомити про вразливість | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Один замок на все
 > Нотатки, записи щоденника, закладки, елементи Сейфа й вкладені файли зашифровані однаково. [[Переїзд]] показує, як перенести кожне з них.

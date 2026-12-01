@@ -61,18 +61,10 @@ export const SHOW_PHRASE_ONCE_KEY = credentialKey('privacynotes.oauth.showPhrase
 // app-link entry under `plugins.deep-link.mobile` in tauri.conf.json and the
 // entitlement; tests/desktopCapabilities.test.ts holds them together.
 // Spec: docs/internal/plans/oauth-redirect-binding-handoff.md (sections 8.1, 8.2)
-export const OAUTH_APP_LINK_REDIRECT = 'https://use.privacynotes.app/auth/callback';
+export const OAUTH_APP_LINK_REDIRECT = 'http://localhost:5173/auth/callback';
 
-// Where a DESKTOP sign-in comes back to. No desktop operating system can say
-// which application owns a custom scheme, and none has an equivalent of the
-// mobile app-link bindings, so a desktop build stops asking for an address it
-// cannot own. The browser lands on this page instead, the page shows the
-// one-time code, and the person carries it back to the app, which exchanges
-// it with the verifier it generated before the browser opened. The page is
-// static and deliberately does not load the application bundle, whose client
-// would otherwise spend the code in the browser.
-// Spec: docs/internal/plans/oauth-redirect-binding-handoff.md (section 8.3)
-export const OAUTH_DESKTOP_RETURN = 'https://use.privacynotes.app/auth/desktop';
+// Where a DESKTOP sign-in comes back to.
+export const OAUTH_DESKTOP_RETURN = 'http://localhost:5173/auth/desktop';
 
 
 // Tracks which pubkey "owns" the local IndexedDB. Compared against the

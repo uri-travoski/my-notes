@@ -36,17 +36,17 @@ Iniciaste sessão com Google, Apple ou GitHub? Podes alternar entre as duas prim
 
 ## Confirma tu mesmo
 
-[Instruções detalhadas de verificação no GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Instruções detalhadas de verificação no GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Abre o separador de rede do teu navegador e edita depois uma nota. Vê o que nos chega: um bloco de texto ilegível.
 - [ ] Lê o código da cifra. É público e curto o suficiente para acabar de uma vez.
 
 | O quê | Onde |
 | --- | --- |
-| A cifra em si | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| O que o nosso servidor recebe | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| O que um atacante pode e não pode fazer | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Como comunicar uma falha | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| A cifra em si | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| O que o nosso servidor recebe | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| O que um atacante pode e não pode fazer | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Como comunicar uma falha | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Uma só fechadura cobre tudo
 > Notas, entradas de diário, marcadores, itens do cofre e anexos são encriptados da mesma maneira. [[A mudança]] mostra como trazer cada um deles.

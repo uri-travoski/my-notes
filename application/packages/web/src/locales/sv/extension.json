@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Anslut den här webbläsaren",
-    "step1": "Öppna PrivacyNotes på den här datorn eller använd use.privacynotes.app.",
+    "step1": "Öppna PrivacyNotes på den här datorn eller använd localhost:5173.",
     "step2": "Öppna Inställningar > Tillägg och välj Skapa en kod.",
     "step3": "Klistra in koden här.",
     "codeLabel": "Kod från appen",

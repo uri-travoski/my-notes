@@ -580,7 +580,7 @@
           "h": "Konumlarınız nereye gidiyor",
           "p": [
             "Journal, bir kaydın nerede yazıldığını tutar. Koordinatlarla kaydettiği bir yer, kaydın sonundaki Places bölümünde bir haritaya dönüşür ve ilki aynı zamanda kaydın kendi yeridir, konum rozetinde görünür.",
-            "Journal'ın yalnızca adını verdiği bir yerde iğnelenecek bir nokta yoktur, bu yüzden o adı OpenStreetMap'te arayan bir bağlantıya dönüşür. Haritalar, kaydı açtığınızda kendi sunucumuzdan, maps.privacynotes.app'ten yüklenir. Bir arama bağlantısı siz tıklayana kadar hiçbir şey göndermez."
+            "Journal'ın yalnızca adını verdiği bir yerde iğnelenecek bir nokta yoktur, bu yüzden o adı OpenStreetMap'te arayan bir bağlantıya dönüşür. Haritalar, kaydı açtığınızda kendi sunucumuzdan, localhost:8080'ten yüklenir. Bir arama bağlantısı siz tıklayana kadar hiçbir şey göndermez."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Microsoft To Do görevlerinizi üç adımda dışa aktarın",
           "p": [
-            "Microsoft To Do'nun henüz yerleşik bir dışa aktarma düğmesi yok; bu yüzden Windows, Mac, Linux ve mobilde doğrudan tarayıcınızda çalışan ücretsiz, açık kaynak bir [Microsoft To Do dışa aktarıcısı](https://todo.privacynotes.app) geliştirdik."
+            "Microsoft To Do'nun henüz yerleşik bir dışa aktarma düğmesi yok; bu yüzden Windows, Mac, Linux ve mobilde doğrudan tarayıcınızda çalışan ücretsiz, açık kaynak bir [Microsoft To Do dışa aktarıcısı](http://localhost:5173) geliştirdik."
           ],
           "steps": [
-            "[todo.privacynotes.app](https://todo.privacynotes.app) adresini açın ve **Sign in with Microsoft** düğmesine tıklayın.",
+            "[localhost:5173](http://localhost:5173) adresini açın ve **Sign in with Microsoft** düğmesine tıklayın.",
             "Tarayıcınızın hiçbir şeyi değiştirmeden veya silmeden listelerinizi okuyabilmesi için salt okunur erişime (`Tasks.Read`) izin verin.",
             "**Fetch my Microsoft To Do data** düğmesine, ardından listelerinizi, görevlerinizi, alt görevlerinizi, notlarınızı ve eklerinizi cihazınıza kaydetmek için **Download ZIP (recommended)** düğmesine tıklayın."
           ]

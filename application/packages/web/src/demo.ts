@@ -18,14 +18,9 @@
 
 import { APP_ORIGIN, BETA_ORIGIN, isBetaHost } from './hosts';
 
-const DEMO_HOSTNAME = 'try.privacynotes.app';
+const DEMO_HOSTNAME = 'demo.localhost';
 
-/**
- * Separate IndexedDB so demo data never shares a database with a real
- * install. Subdomains are already separate origins (storage is origin
- * scoped), so this is belt-and-suspenders, not the primary isolation.
- */
-export const DEMO_DB_NAME = 'privacynotes-demo';
+export const DEMO_DB_NAME = 'mynotes-demo';
 
 /** Where every "sign up / unlock" CTA in demo sends the user. */
 // Demo conversions land on the app host, which boots signed-out

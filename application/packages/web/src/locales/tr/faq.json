@@ -74,8 +74,8 @@
     "try-before-signup": {
       "q": "PrivacyNotes'u hesap açmadan deneyebilir miyim?",
       "a": [
-        "Evet. [try.privacynotes.app](https://try.privacynotes.app) adresindeki demo, örnek içerikle birlikte uygulamanın tamamı: kayıt yok, e-posta yok, hesap yok. Yazdığınız hiçbir şey gönderilmez: kırptığınız bir sayfa ya da abone olduğunuz bir takvim sunucumuz üzerinden indirilir ve bir harita harita sunucumuzdan okunur.",
-        "Demoya koyduğunuz her şey, demo burada yeniden açılana kadar bu tarayıcıda kalır; hemen kaldırmak için site verilerini temizleyin. Notlarınızı saklamaya hazır olduğunuzda [use.privacynotes.app](https://use.privacynotes.app) adresinde gerçek bir kasa oluşturun ve sıfırdan başlayın: demodan yanınıza almak istediklerinizi önce dışarı kopyalayın."
+        "Evet. [localhost:5173/?demo=1](http://localhost:5173/?demo=1) adresindeki demo, örnek içerikle birlikte uygulamanın tamamı: kayıt yok, e-posta yok, hesap yok. Yazdığınız hiçbir şey gönderilmez: kırptığınız bir sayfa ya da abone olduğunuz bir takvim sunucumuz üzerinden indirilir ve bir harita harita sunucumuzdan okunur.",
+        "Demoya koyduğunuz her şey, demo burada yeniden açılana kadar bu tarayıcıda kalır; hemen kaldırmak için site verilerini temizleyin. Notlarınızı saklamaya hazır olduğunuzda [localhost:5173](http://localhost:5173) adresinde gerçek bir kasa oluşturun ve sıfırdan başlayın: demodan yanınıza almak istediklerinizi önce dışarı kopyalayın."
       ]
     },
     "need-email": {
@@ -117,13 +117,13 @@
       "q": "PrivacyNotes notlarım hakkında ne görebilir?",
       "a": [
         "Notlar, başlıklar, etiketler ve ekler her zaman şifrelidir: cihazınızda da, sunucuya giderken de. İfadeyle açılan her hesabın başlangıç modu olan [kendi saklama modunda](/tr/help/threat-model-levels), bizde şifre çözme anahtarı bulunmaz. Google, Apple veya GitHub ile kayıt olurken anahtarınızın nerede saklanacağını sorarız; başlangıçta \"Basit ve pratik olsun\" seçilidir. Bu seçenek ifadenizi bize ait bir anahtarla şifreleyerek sunucumuzda saklar. Bu modda sunucumuz ifadenizin, dolayısıyla notlarınızın şifresini çözebilir. Ayarlar > Hesap > Anahtar saklama mevcut modunuzu gösterir ve değiştirmenizi sağlar.",
-        "Görebildiğimiz bilgiler hizmeti çalıştırmak için gerekenlerdir: ifadenizin ürettiği açık anahtar, kaç öğeniz olduğu ve ne kadar şifreli depolama kullandığınız, kaç cihaz bağladığınız, her cihazın türü, uygulama sürümü ve en son ne zaman çevrimiçi olduğu, satın alımlarınızın sipariş kimlikleri ve eşitleme zamanları. [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) hepsini listeler. Hız sınırlarımız her isteğin IP adresini de görür, ancak bunu hesabınıza yazmayız. Yalnızca ifadenizi kullanıyor ve [bir Google, Apple veya GitHub hesabı bağlamadıysanız](/tr/help/connected-logins) e-posta adresinizi bilmeyiz."
+        "Görebildiğimiz bilgiler hizmeti çalıştırmak için gerekenlerdir: ifadenizin ürettiği açık anahtar, kaç öğeniz olduğu ve ne kadar şifreli depolama kullandığınız, kaç cihaz bağladığınız, her cihazın türü, uygulama sürümü ve en son ne zaman çevrimiçi olduğu, satın alımlarınızın sipariş kimlikleri ve eşitleme zamanları. [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) hepsini listeler. Hız sınırlarımız her isteğin IP adresini de görür, ancak bunu hesabınıza yazmayız. Yalnızca ifadenizi kullanıyor ve [bir Google, Apple veya GitHub hesabı bağlamadıysanız](/tr/help/connected-logins) e-posta adresinizi bilmeyiz."
       ]
     },
     "us-company": {
       "q": "PrivacyNotes bir ABD şirketi tarafından işletiliyor. Bu, notlarımı riske sokar mı?",
       "a": [
-        "Notlarınız cihazınızda şifrelenir ve [kendi saklama](/tr/help/threat-model-levels) modunda sunucuda bunları açan hiçbir şey bulunmaz. Yazdıklarınız sunucuya yalnızca şifreli metin olarak ulaşır; bu yüzden şirket nerede kayıtlı olursa olsun, herhangi bir ülkeden gelen yasal talep de yalnızca şifreli metin elde eder. Kendiniz doğrulayın: kod [GitHub'da açık kaynak](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) ve tarayıcınızın ağ sekmesi, yazdıklarınızın cihazınızdan yalnızca şifreli metin olarak çıktığını gösterir.",
+        "Notlarınız cihazınızda şifrelenir ve [kendi saklama](/tr/help/threat-model-levels) modunda sunucuda bunları açan hiçbir şey bulunmaz. Yazdıklarınız sunucuya yalnızca şifreli metin olarak ulaşır; bu yüzden şirket nerede kayıtlı olursa olsun, herhangi bir ülkeden gelen yasal talep de yalnızca şifreli metin elde eder. Kendiniz doğrulayın: kod [GitHub'da açık kaynak](https://github.com/uri-travoski/my-notes) ve tarayıcınızın ağ sekmesi, yazdıklarınızın cihazınızdan yalnızca şifreli metin olarak çıktığını gösterir.",
         "Lifetime Labs LLC, projelerimizi tek bir isim altında toplamanın en hızlı yolu olduğu için bir ABD şirketi. Ekipte kimse ABD'de yaşamıyor ve eşitlenen notlarınız İsviçre'nin Zürih şehrinde saklanıyor.",
         "Yasanın ulaşabildiği şey hizmetin ihtiyaç duyduğu verilerdir: açık anahtarınız, eşitleme zaman damgaları, depolama boyutu, her cihazın türü, uygulama sürümü ve en son ne zaman çevrimiçi olduğu, satın alımlarınızın sipariş kimlikleri, kısa ömürlü sunucu günlükleri ve Google, Apple veya GitHub bağlarsanız o e-posta. “Basit ve pratik olsun” modunda kurtarma ifadeniz de sunucumuzda saklanır ve notlarınızı açar. Ayarlar > Hesap > Anahtar saklama sizi kendi saklama moduna geçirir. [PrivacyNotes neleri görebilir](/tr/help/what-can-you-see) daha fazlasını listeler."
       ]
@@ -199,7 +199,7 @@
       "a": [
         "Evet, standart BIP-39 İngilizce kelime listesi: 2048 kelime, Bitcoin cüzdanlarının kullandığı listenin aynısı. İfadeleri denetimden geçmiş, açık kaynaklı [@scure/bip39](https://github.com/paulmillr/scure-bip39) kütüphanesiyle üretiyoruz. Özel kelime listesi yok, ev yapımı kriptografi yok.",
         "Liste elle yazmaya göre tasarlanmıştır: her kelimenin ilk dört harfi benzersizdir, yani lekelenmiş ya da kısaltılmış bir kelime bile belirsiz kalmaz ve birbirine benzeyen kelimeler bilerek dışarıda bırakılmıştır.",
-        "Standart liste olduğu için ifadenizi herkese açık herhangi bir BIP-39 kaynağıyla doğrulayabilirsiniz; şifreleme kodumuz da [açık kaynak](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) olduğu için uygulamayı kendiniz inceleyebilirsiniz."
+        "Standart liste olduğu için ifadenizi herkese açık herhangi bir BIP-39 kaynağıyla doğrulayabilirsiniz; şifreleme kodumuz da [açık kaynak](https://github.com/uri-travoski/my-notes) olduğu için uygulamayı kendiniz inceleyebilirsiniz."
       ]
     },
     "search-local": {
@@ -230,8 +230,8 @@
         "Temel önce geldi ve yapay zekâ kodlama araçları buna güvenilecek kadar iyi olmadan önce elle, insanlar tarafından yazıldı. Şifreleme çekirdeği, eşitleme protokolü ve giriş akışı, uygulamanın daha adı yokken, günlük işlerin yanında geliştirildi. 2026 baharında bu temel sağlamlaşınca, sabit bir protokol altında yapay zekâ araçlarını kullanmaya başladık: önce [çeviriler](/tr/help/translation-quality) için, sonra yardım makaleleri, sonra arayüz özellikleri ve hata düzeltmeleri için.",
         "Yapay zekâyı, küçük bir ekibin insanların isteklerine yetişebilmesini sağladığı için kullanıyoruz. Bir kişinin bildirdiği hata çoğu zaman bir sonraki sürümde düzeliyor, çünkü işin yavaş kısımları hızlanıyor: elle haftalar alacak nadir bir hatanın nedenini bulmak, arayüz parçaları geliştirmek ve her dili güncel tutmak. Geliştirdiğimiz şey yine bir aracın önerdiklerinden değil, bize gönderilen isteklerden çıkıyor.",
         "Her değişiklik aynı yoldan geçer. Bir kişi okur ve onaylar. Ardından otomatik denetimler çalışır: tür denetimleri, testler ve kendi koyduğumuz kurallara ilişkin kapılar; uygulamanın kullandığı sözcüklerden başlangıçta ne kadar kod yüklendiğine kadar. Bu denetimlerin çoğunu yazarken yapay zekâ yardım etti ve bunlar, değişikliği kim yazmış olursa olsun, her değişikliği tek bir standarda bağlar. Yapay zekâ ayrıca her değişikliği ikinci kez okur ve yorgun bir gözden geçirenin kaçırabileceği uç durumları gösterir. Bu ikinci okuma insan incelemesine eklenir, onun yerini asla almaz.",
-        "Şifreleme, eşitleme ve girişe dokunan değişiklikler en sıkı incelemeden, satır satır geçer ve yayına çıkmadan önce aynı testleri geçmek zorundadır. Bu kodun tasarımı ve verdiği ödünler [tehdit modelimizde](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) yazılıdır; böylece yalnızca kodu değil, kararları da değerlendirebilirsiniz.",
-        "Bunların hepsini kendiniz de denetleyebilirsiniz. Uygulamanın kodu [herkese açık](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), her sürüm [Changelog](/changelog) içinde tarihlidir ve [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md) ana güvenlik iddiamızı kendi tarayıcınızda nasıl denetleyeceğinizi gösterir. Ayrıca uygulama notlarınızı asla bir yapay zekâya göndermez ([ayrıntılar](/tr/help/no-ai)). Bu soruyu sık duyuyoruz. Bu sayfa, arkasında durduğumuz yanıttır."
+        "Şifreleme, eşitleme ve girişe dokunan değişiklikler en sıkı incelemeden, satır satır geçer ve yayına çıkmadan önce aynı testleri geçmek zorundadır. Bu kodun tasarımı ve verdiği ödünler [tehdit modelimizde](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) yazılıdır; böylece yalnızca kodu değil, kararları da değerlendirebilirsiniz.",
+        "Bunların hepsini kendiniz de denetleyebilirsiniz. Uygulamanın kodu [herkese açık](https://github.com/uri-travoski/my-notes), her sürüm [Changelog](/changelog) içinde tarihlidir ve [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md) ana güvenlik iddiamızı kendi tarayıcınızda nasıl denetleyeceğinizi gösterir. Ayrıca uygulama notlarınızı asla bir yapay zekâya göndermez ([ayrıntılar](/tr/help/no-ai)). Bu soruyu sık duyuyoruz. Bu sayfa, arkasında durduğumuz yanıttır."
       ]
     },
     "burn-notes": {
@@ -244,16 +244,16 @@
     "open-source": {
       "q": "PrivacyNotes açık kaynak mı?",
       "a": [
-        "Evet. Web, masaüstü ve mobil uygulamalar [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) üzerinde yayımlanıyor; notlarınızı okunamaz hale getiren şifreleme kodu ve hangi parçanın neyi koruduğunu anlatan tehdit modeli de öyle. Sürümlerimizi derlediğimiz kodun aynısı.",
+        "Evet. Web, masaüstü ve mobil uygulamalar [GitHub](https://github.com/uri-travoski/my-notes) üzerinde yayımlanıyor; notlarınızı okunamaz hale getiren şifreleme kodu ve hangi parçanın neyi koruduğunu anlatan tehdit modeli de öyle. Sürümlerimizi derlediğimiz kodun aynısı.",
         "Bir sözü kendi gözünüzle doğrulayabileceğiniz bir şeye çeviren de budur. Şifrelemeyi tek oturuşta okuyabilir, tarayıcınızın ağ sekmesini açıp [kendi notlarınızın okunamaz metin olarak çıktığını görebilir](/tr/help/what-can-you-see) ya da uygulamayı kendiniz derleyip [dağıttığımızla karşılaştırabilirsiniz](/tr/help/verify-download). Kendi saklama modunda bunların hiçbirinde sözümüze güvenmek zorunda değilsiniz."
       ]
     },
     "report-vulnerability": {
       "q": "Bir güvenlik açığı buldum. Nasıl bildiririm?",
       "a": [
-        "Özel olarak [GitHub üzerinden](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new) bildirin. GitHub kullanamıyorsanız sec@lifetimelabs.dev adresine yazın. Bu adres kendi alan adımızdaki [security.txt](https://privacynotes.app/.well-known/security.txt) dosyamızda da yayımlanıyor, böylece yazmadan önce gerçek olduğunu doğrulayabilirsiniz.",
-        "Yanıt veriyoruz ve bir düzeltme eşgüdüm gerektiriyorsa, herhangi bir şey kamuya açılmadan önce açıklama zamanlamasını sizinle birlikte belirliyoruz. Bildirimler doğrudan kodu yazan kişilere ulaşır ve teşekkür isteyen alır. [Denemelerinizi try.privacynotes.app adresindeki tanıtım sürümünde](/tr/help/try-before-signup) veya tek kullanımlık bir hesapta yapın, asla başkasının notları üzerinde yapmayın.",
-        "Göndermeden önce güncel sürümde ve zaten bildiğimiz ve kabul ettiğimiz sınırları listeleyen [tehdit modelimizde](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) kontrol edin. Yapay zekâ araçları memnuniyetle karşılanır, ancak her iddiayı uygulamada kendiniz doğrulayın, raporun yazılmasına bir aracın yardım edip etmediğini belirtin ve doğrulanmamış bir bulguyu asla önce herkese açık yerde paylaşmayın: yanlış bir kamuya açık iddia, kimse kontrol edemeden insanları endişelendirir. Tam yönergeler [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#reporting-a-vulnerability) dosyasındadır. Uygulamanın nasıl çalıştığına dair sorular her yerde memnuniyetle karşılanır, soru olarak sorulması yeter."
+        "Özel olarak [GitHub üzerinden](https://github.com/uri-travoski/my-notes/security/advisories/new) bildirin. GitHub kullanamıyorsanız GitHub Security Advisories adresine yazın. Bu adres kendi alan adımızdaki [security.txt](http://localhost:5173/.well-known/security.txt) dosyamızda da yayımlanıyor, böylece yazmadan önce gerçek olduğunu doğrulayabilirsiniz.",
+        "Yanıt veriyoruz ve bir düzeltme eşgüdüm gerektiriyorsa, herhangi bir şey kamuya açılmadan önce açıklama zamanlamasını sizinle birlikte belirliyoruz. Bildirimler doğrudan kodu yazan kişilere ulaşır ve teşekkür isteyen alır. [Denemelerinizi localhost:5173/?demo=1 adresindeki tanıtım sürümünde](/tr/help/try-before-signup) veya tek kullanımlık bir hesapta yapın, asla başkasının notları üzerinde yapmayın.",
+        "Göndermeden önce güncel sürümde ve zaten bildiğimiz ve kabul ettiğimiz sınırları listeleyen [tehdit modelimizde](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) kontrol edin. Yapay zekâ araçları memnuniyetle karşılanır, ancak her iddiayı uygulamada kendiniz doğrulayın, raporun yazılmasına bir aracın yardım edip etmediğini belirtin ve doğrulanmamış bir bulguyu asla önce herkese açık yerde paylaşmayın: yanlış bir kamuya açık iddia, kimse kontrol edemeden insanları endişelendirir. Tam yönergeler [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#reporting-a-vulnerability) dosyasındadır. Uygulamanın nasıl çalıştığına dair sorular her yerde memnuniyetle karşılanır, soru olarak sorulması yeter."
       ]
     },
     "lost-phrase": {
@@ -289,9 +289,9 @@
     "delete-account": {
       "q": "Hesabımı nasıl silerim?",
       "a": [
-        "Hesabınızı uygulamada ya da bir tarayıcıda silebilirsiniz. Tarayıcıda [use.privacynotes.app](https://use.privacynotes.app) adresinde oturum açın. Ardından **Ayarlar > Hesap** bölümünü açın, **Hesabı ve verileri sil...** seçeneğini seçin, **Buluttaki verileri ve hesabı sil** seçeneğini işaretleyin, DELETE yazın ve **Kalıcı olarak sil** düğmesini seçin. 2FA açıksa uygulama kimlik doğrulayıcınızdan yeni bir kod ister. Silme geri alınamaz, o yüzden [saklamak istediklerinizi önce dışa aktarın](/tr/help/export) (Ayarlar > Aktarım).",
+        "Hesabınızı uygulamada ya da bir tarayıcıda silebilirsiniz. Tarayıcıda [localhost:5173](http://localhost:5173) adresinde oturum açın. Ardından **Ayarlar > Hesap** bölümünü açın, **Hesabı ve verileri sil...** seçeneğini seçin, **Buluttaki verileri ve hesabı sil** seçeneğini işaretleyin, DELETE yazın ve **Kalıcı olarak sil** düğmesini seçin. 2FA açıksa uygulama kimlik doğrulayıcınızdan yeni bir kod ister. Silme geri alınamaz, o yüzden [saklamak istediklerinizi önce dışa aktarın](/tr/help/export) (Ayarlar > Aktarım).",
         "**Silinenler:** eşitlenen notlarınız, görevleriniz, günlükleriniz, kasa kayıtlarınız, dosyalarınız ve görselleriniz, not geçmişi, ayarlarınız, cihazlarınız, bağlı girişleriniz, bir tane seçtiyseniz kurtarma ifadenizin emanet kopyası, Pro kaydınız ve hesabın kendisi. Silme işlemini yaptığınız cihazdaki yerel veriler de temizlenir. [Etkin bir depolama aboneliği önce iptal edilmelidir](/tr/help/manage-storage-addon): Ayarlar > Depolama altından; zaten iptal edilmek üzere planlanmış olan silmeyi engellemez.",
-        "**Kalanlar:** bir depolama aboneliğiniz varsa, kayıtları faturalandırma ve iadeler için saklanır. Eski oturum belirteçleri reddedilmeye devam etsin diye asgari bir hesap tanımlayıcısı da kalabilir. Hiçbirinde notlarınız ya da dosyalarınız yoktur ve hiçbiri kendiliğinden süresi dolmaz. Veritabanı barındırıcımız günlükleri ve günlük yedekleri yedi gün boyunca tutar; bu yüzden silmeden önce alınmış bir yedek şifreli verilerinizi bir haftaya kadar barındırabilir. Dosyalarınızın şifreli kopyaları dosya çöp kutumuzda ve yedeklerimizde 30 güne kadar kalabilir. Paddle, Apple ve Google kendi işlem kayıtlarını kendi politikalarına göre tutar. [Gizlilik politikası](https://lifetimelabs.dev/privacy/) ayrıntıları içerir ve saklanan kişisel verilerin silinmesini bizden nasıl isteyeceğinizi anlatır."
+        "**Kalanlar:** bir depolama aboneliğiniz varsa, kayıtları faturalandırma ve iadeler için saklanır. Eski oturum belirteçleri reddedilmeye devam etsin diye asgari bir hesap tanımlayıcısı da kalabilir. Hiçbirinde notlarınız ya da dosyalarınız yoktur ve hiçbiri kendiliğinden süresi dolmaz. Veritabanı barındırıcımız günlükleri ve günlük yedekleri yedi gün boyunca tutar; bu yüzden silmeden önce alınmış bir yedek şifreli verilerinizi bir haftaya kadar barındırabilir. Dosyalarınızın şifreli kopyaları dosya çöp kutumuzda ve yedeklerimizde 30 güne kadar kalabilir. Paddle, Apple ve Google kendi işlem kayıtlarını kendi politikalarına göre tutar. [Gizlilik politikası](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) ayrıntıları içerir ve saklanan kişisel verilerin silinmesini bizden nasıl isteyeceğinizi anlatır."
       ]
     },
     "what-syncs": {
@@ -344,7 +344,7 @@
       "q": "Uygulama notlarımı diskte nerede saklıyor?",
       "a": [
         "Kurulum başına tek bir klasörde, hesabınızın uygulama verisi alanında. Bu klasörün yeri platforma göre değişir:",
-        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, AppImage için `app.privacynotes.appimage`; AppImage kendi web motorunu taşıdığı için kendi profilini de ayrı tutar\n- **Android, iOS**: uygulamanın özel deposu, başka hiçbir uygulama açamaz\n- **Tarayıcı**: `use.privacynotes.app` altındaki tarayıcı profiliniz",
+        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, AppImage için `app.privacynotes.appimage`; AppImage kendi web motorunu taşıdığı için kendi profilini de ayrı tutar\n- **Android, iOS**: uygulamanın özel deposu, başka hiçbir uygulama açamaz\n- **Tarayıcı**: `localhost:5173` altındaki tarayıcı profiliniz",
         "Oradaki her not, başlığı, metni ve etiketleri içinde taşıyan mühürlü tek bir bloktur ve kilidi açtığınızda kurtarma ifadenizden türetilen bir anahtarla açılır. Açıkta yalnızca yerel dizinin ihtiyaç duyduğu şeyler kalır: kimlikler, zaman damgaları, öğenin türü ve sabitlenmiş ya da silinmiş gibi işaretler. Ayarlarınız da orada mühürlüdür; yalnızca kilit ekranının siz kilidi açmadan önce ihtiyaç duyduğu şeyler hariç, örneğin uygulama kilidinin açık olup olmadığı ile kullandığınız temanın renkleri ve adı. Klasör kurtarma ifadenizi de saklar; böylece uygulama sizden istemeden açılır. Biri o klasörü kopyalayabilecekse, Ayarlar > Güvenlik bölümünden uygulama kilidini açın; ifade o zaman yalnızca kilidin arkasında tutulur.",
         "Notlarınızı başka bir cihaza taşımak ya da kendinize bir kopya saklamak için **Ayarlar > Yedekleme > Manuel** altından “Her şey, şifreli (.pnbackupz)” seçeneğini seçin. Notlarınızı, dosyalarınızı ve ayarlarınızı içerir (not geçmişi ve uygulama kilidi PIN'iniz dışarıda kalır), ifade anahtarınızla şifrelenir ve [ifadenizle her cihazda geri yüklenir](/tr/help/restore-backup). [Yedekler hakkında daha fazlası](/tr/help/backup-strategy)."
       ]
@@ -375,7 +375,7 @@
       "a": [
         "Evet. Kasa; giriş bilgilerinizi, kartlarınızı ve SSH anahtarlarınızı cihazınızda şifreli olarak tutar. Ücretsiz tarayıcı uzantısı, bir giriş bilgisini yalnızca ait olduğu sitede doldurur. [Bitwarden'dan içe aktarma](/tr/help/import/bitwarden) parolalarınızı tek adımda taşır.",
         "Ana anahtar PIN'iniz değil, [kurtarma ifadenizdir](/tr/help/phrase-vs-password). PIN veya geçiş kodu, telefonunuzdaki kod gibi, zaten giriş yapmış olduğunuz bir cihazı kilitler. Uzantının kendi PIN'i veya geçiş kodu vardır ve uygulamanınkinden ayrıdır. 30 gün içinde 10 yanlış denemeden sonra uzantı o tarayıcının bağlantısını keser.",
-        "En güçlü kilit için Ayarlar > Güvenlik > PIN bölümünde 4 haneli PIN yerine bir geçiş kodu seçin, uzantı için de geçiş kodu seçin. Bilgisayarınızın disk şifrelemesini ve ekran kilidini açık tutun. Ayrıntılar [tehdit modelimizde](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "En güçlü kilit için Ayarlar > Güvenlik > PIN bölümünde 4 haneli PIN yerine bir geçiş kodu seçin, uzantı için de geçiş kodu seçin. Bilgisayarınızın disk şifrelemesini ve ekran kilidini açık tutun. Ayrıntılar [tehdit modelimizde](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "note-size-limit": {
@@ -390,7 +390,7 @@
       "q": "PrivacyNotes kapanırsa notlarıma ne olur?",
       "a": [
         "Onlar sizde kalır. Uygulama yerel öncelikli olduğu için notlarınız, görevleriniz, günlük kayıtlarınız ve kasa öğeleriniz cihazınızda durur ve [bunları Markdown, JSON veya HTML'e dışa aktarmak çevrimdışı çalışır](/tr/help/export). Bir görsel ya da dosya, onu bir cihazda eklediğiniz ya da açtığınız anda orada kalır; bu cihazın hiç açmadığı biri ise siz açtığınızda indirilir. Bu yüzden [tam bir yedek alın](/tr/help/backup-strategy): bu cihazda eksik olan her görseli ve dosyayı indirir ve indirilemeyen olursa bunu söyler.",
-        "Şifreleme kodu da [açık kaynak](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), yani sunucularımızın bir gecede yok olduğu bir dünyada bile format bağımsız olarak okunabilir kalır."
+        "Şifreleme kodu da [açık kaynak](https://github.com/uri-travoski/my-notes), yani sunucularımızın bir gecede yok olduğu bir dünyada bile format bağımsız olarak okunabilir kalır."
       ]
     },
     "free-vs-pro": {
@@ -432,7 +432,7 @@
       "q": "İade politikası nedir?",
       "a": [
         "30 gün, soru sorulmadan; kart veya mağaza satın alımları için geçerlidir. Pro size göre değilse satın alımdan sonraki 30 gün içinde tam iade isteyin, tutar asıl ödeme yöntemine geri döner. AB'deki müşteriler ayrıca yasal 14 günlük cayma hakkını korur. [Kripto ödemeleri](/tr/help/pay-with-crypto) kesindir ve iade edilmez.",
-        "Ödemeler [kayıtlı satıcımız](/tr/help/paddle-privacy) Paddle tarafından işlenir, bu yüzden iadeleri doğrudan Paddle yürütür: satın alma makbuzu e-postanızı yanıtlayın ya da [paddle.net](https://paddle.net) adresini ziyaret edin. Politikanın tamamı [hizmet şartlarında](https://lifetimelabs.dev/terms/#refunds) yer alıyor."
+        "Ödemeler [kayıtlı satıcımız](/tr/help/paddle-privacy) Paddle tarafından işlenir, bu yüzden iadeleri doğrudan Paddle yürütür: satın alma makbuzu e-postanızı yanıtlayın ya da [paddle.net](https://paddle.net) adresini ziyaret edin. Politikanın tamamı [hizmet şartlarında](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) yer alıyor."
       ]
     },
     "paddle-privacy": {
@@ -461,7 +461,7 @@
     "platforms": {
       "q": "PrivacyNotes hangi platformlarda çalışıyor?",
       "a": [
-        "Web, macOS, Windows, Linux, [iOS ve Android](/tr/help/play-vs-apk). Her uygulama aynı çekirdekten üretilir, notlarınızı cihazınızda aynı şekilde şifreler ve aynı hesap üzerinden eşitlenir. [İndirmeler bölümünde](https://privacynotes.app/tr#downloads) her zaman en güncel sürümler bulunur.",
+        "Web, macOS, Windows, Linux, [iOS ve Android](/tr/help/play-vs-apk). Her uygulama aynı çekirdekten üretilir, notlarınızı cihazınızda aynı şekilde şifreler ve aynı hesap üzerinden eşitlenir. [İndirmeler bölümünde](http://localhost:5173/tr#downloads) her zaman en güncel sürümler bulunur.",
         "Yerel uygulamalar macOS 13 veya üzeri, Windows 10 veya üzeri, iOS 17.4 veya üzeri, Android 7.0 veya üzeri ya da webkit2gtk 4.1 içeren bir Linux sürümü (Ubuntu 22.04+, Debian 12+ veya eşdeğeri) gerektirir. Bu sürümlerin altında uygulama kurulmaz ya da açılmaz, o yüzden web uygulamasını kullanın.",
         "Web uygulaması bir yedek çözüm değil, tam donanımlı bir uygulamadır: notlarınızı cihazınızda tutar ve [çevrimdışı çalışır](/tr/help/offline), yani modern her tarayıcı her zaman bir giriş yoludur."
       ]
@@ -471,7 +471,7 @@
       "a": [
         "Çoğu zaman birkaç gün. Küçük istekler ve hata bildirimleri genellikle bir sonraki sürüme giriyor ve sürümler yılda birkaç kez değil, neredeyse her hafta çıkıyor. [Changelog](/changelog) bunun kaydıdır: her madde tarihlidir, sade bir dille yazılmıştır ve neyin değiştiğini söyler. Bir aylık kısmını okuyun, uygulamaya bir şey emanet etmeden önce bizden ne bekleyeceğinizi tam olarak bilirsiniz.",
         "Bu hız, işin nasıl bölündüğünden geliyor. Şifreleme çekirdeği, eşitleme protokolü ve giriş akışı, uygulamanın daha adı yokken, insanlar tarafından günlük işlerinin yanında yazıldı. O temel 2026 baharında sağlamlaşınca, sabit bir protokol altında yapay zekâ kodlama araçlarını kullanmaya başladık ([nasıl kullandığımız](/tr/help/vibe-coded)): önce [çeviriler](/tr/help/translation-quality) için, sonra yardım makaleleri, sonra arayüz özellikleri ve kritik olmayan hata düzeltmeleri için; bu araçlar, aksi halde haftalar alacak nadir uç durumları saptamakta ve birden fazla geliştiriciyi tek bir standartta tutan test betiklerini yazmakta iyi. Bu yüzden, tek bir kişinin isteğini bile listenin üst sıralarındaki isteklerin arkasında bekletmek yerine hayata geçirmeye değer buluyoruz.",
-        "Yayına çıkmadan önce her satırı bir kişi okur ve onaylar; şifreleme, eşitleme veya girişe dokunan değişiklikler en sıkı incelemeden geçer. Bu kod [herkese açık](https://github.com/LifetimeLabsHQ/PrivacyNotes.app); bize inanmak yerine kendiniz okuyabilirsiniz. Ekip ve nasıl çalıştığımız hakkında daha fazlası [hakkımızda sayfasında](https://lifetimelabs.dev/about).",
+        "Yayına çıkmadan önce her satırı bir kişi okur ve onaylar; şifreleme, eşitleme veya girişe dokunan değişiklikler en sıkı incelemeden geçer. Bu kod [herkese açık](https://github.com/uri-travoski/my-notes); bize inanmak yerine kendiniz okuyabilirsiniz. Ekip ve nasıl çalıştığımız hakkında daha fazlası [hakkımızda sayfasında](https://github.com/uri-travoski/my-notes).",
         "Uygulamanın kendisi notlarınızı asla bir yapay zekâya vermez ve sahip olduğu tek yapay zekâ özelliği, açarsanız yalnızca cihazınızda çalışır ([ayrıntılar](/tr/help/no-ai)). Bu söz ayrı durur ve değişmez."
       ]
     },
@@ -486,9 +486,9 @@
       "q": "Android uygulamasını Obtainium ile nasıl kurarım?",
       "a": [
         "Obtainium, başka uygulamaları doğrudan sürüm sayfalarından kuran ücretsiz ve açık kaynaklı bir Android uygulamasıdır. Kendini güncel tutan tek yol olduğu için, PrivacyNotes'u Android'e kurmanın artık önerdiğimiz yolu budur. Zaten kurulu mu? Rozete dokunun, PrivacyNotes'u sizin için ekler.",
-        "[![Obtainium'da Edin](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.privacynotes%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FLifetimeLabsHQ%2FPrivacyNotes.app%22%2C%22author%22%3A%22LifetimeLabsDev%22%2C%22name%22%3A%22PrivacyNotes%22%7D)",
+        "[![Obtainium'da Edin](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.mynotes.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Furi-travoski%2Fmy-notes%22%2C%22author%22%3A%22uri-travoski%22%2C%22name%22%3A%22My%20Notes%22%7D)",
         "Henüz kurulu değil mi? Önce [Obtainium](https://obtainium.imranr.dev/) uygulamasını kurun, bir uygulama ekleyin ve şunu yapıştırın:",
-        "`https://github.com/LifetimeLabsHQ/PrivacyNotes.app`",
+        "`https://github.com/uri-travoski/my-notes`",
         "Obtainium sürümlerimizi okur, APK dosyasını seçer ve her yeni sürümü çıktığı anda kurar. Hiçbir aşamada Google hesabı devreye girmez.",
         "Obtainium bizim uygulamamız değil ve Android her kurulumu onaylamanızı istemeye devam ediyor, dolayısıyla güncelleme sessizce değil, bir bildirim ve tek dokunuşla geliyor. APK, indirme sayfamızın sunduğu derlemenin aynısıdır ve [aynı anahtarla imzalanmıştır](/tr/help/verify-download), dolayısıyla uygulamayı daha önce elle kurduysanız Obtainium o kurulumu devralır: kaldıracak bir şey yok, yeniden giriş yapmanız da gerekmiyor. Obtainium olmadan uygulama size yeni bir sürümün hazır olduğunu yalnızca [uygulama içinde bildirebilir](/tr/help/android-updates)."
       ]
@@ -497,14 +497,14 @@
       "q": "Uygulama hangi dilleri konuşuyor?",
       "a": [
         "İngilizce, Almanca, Fransızca, İtalyanca, İspanyolca, Felemenkçe, Lehçe, Çekçe, Slovakça, Katalanca, Türkçe, İsveççe, Ukraynaca, Rusça, Japonca, Korece, Geleneksel Çince, Tayca, Arapça ve hem Avrupa hem Brezilya varyantıyla Portekizce. Uygulama varsayılan olarak sistem dilinizi izler ya da her cihazda Ayarlar > Dil altında bir dili sabitleyebilirsiniz.",
-        "[Çeviriler bir Pro ayrıcalığı değil, herkes için ücretsiz](/tr/help/translation-quality). Daha fazla dil planlanıyor; sizinki eksikse [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) veya [Reddit](https://www.reddit.com/r/PrivacyNotes/) üzerinden bize söyleyin."
+        "[Çeviriler bir Pro ayrıcalığı değil, herkes için ücretsiz](/tr/help/translation-quality). Daha fazla dil planlanıyor; sizinki eksikse [GitHub](https://github.com/uri-travoski/my-notes/issues) veya [Reddit](https://github.com/uri-travoski/my-notes/discussions) üzerinden bize söyleyin."
       ]
     },
     "translation-quality": {
       "q": "Uygulamanın çevirileri nasıl yapılıyor?",
       "a": [
         "Önce İngilizceyi yazıyoruz. [Ardından bir yapay zekâ ajanı her dili](/tr/help/languages) ortak bir sözlüğe göre, o dil için belirlenmiş üslupla çeviriyor ve ikinci bir ajan her grubu yayımlanmadan önce doğruluk, terim ve üslup açısından inceliyor. Ana dili konuşanlar bir örneklemi gözden geçiriyor; önce en yeni diller ile güvenlik, giriş ve ödeme metinleri geliyor. İki otomatik denetim de herhangi bir çeviri eksik ya da güncel değilken derlemeyi durduruyor. Çeviriler her planda vardır, hiçbir zaman Pro ek özelliği değildir.",
-        "Herhangi birini iyileştirebilirsiniz. Bir cümle dilinizde kulağa ters geliyorsa [çeviriyi bildirin](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml): diliniz, cümlenin göründüğü ekran ve orada ne yazması gerektiği. Düzeltmeler bir sonraki sürümde çıkıyor."
+        "Herhangi birini iyileştirebilirsiniz. Bir cümle dilinizde kulağa ters geliyorsa [çeviriyi bildirin](https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml): diliniz, cümlenin göründüğü ekran ve orada ne yazması gerektiği. Düzeltmeler bir sonraki sürümde çıkıyor."
       ]
     },
     "markdown-syntax": {
@@ -594,14 +594,14 @@
       "q": "Komut satırı aracı veya bir yapay zekâ ajanı notlarımı okuyabilir mi?",
       "a": [
         "Hayır. `privacynotes` komutu, yalnızca not ekleyebilen bir belirteç ve yalnızca hesabınız için bir notu mühürleyebilen bir açık anahtar tutar; notlarınızı açan anahtarı asla tutmaz. Not, komutu çalıştıran bilgisayarda şifrelenir ve uygulamalarınızdan biri onu açıp Agent klasörüne koyana kadar sunucuda mühürlü bekler. Yani bir ajan ya da belirteci kopyalayan herhangi biri not ekleyebilir ama sahip olduğunuz notları açamaz, değiştiremez veya silemez.",
-        "Belirteç, yalnızca o bilgisayardaki kullanıcı hesabınızın okuyabildiği bir dosyada tutulur. Tek bir bilgisayarı hemen devre dışı bırakmak için Ayarlar > CLI'da yanındaki Kaldır'ı seçin; Kapat hepsinin bağlantısını keser. Sunucu, bir notun geldiğini, ne zaman geldiğini ve boyutunun yukarı yuvarlanmış halini görür. Ayrıntılar [tehdit modelimizde](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Belirteç, yalnızca o bilgisayardaki kullanıcı hesabınızın okuyabildiği bir dosyada tutulur. Tek bir bilgisayarı hemen devre dışı bırakmak için Ayarlar > CLI'da yanındaki Kaldır'ı seçin; Kapat hepsinin bağlantısını keser. Sunucu, bir notun geldiğini, ne zaman geldiğini ve boyutunun yukarı yuvarlanmış halini görür. Ayrıntılar [tehdit modelimizde](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "browser-extension-security": {
       "q": "Tarayıcı uzantısı notlarımı okuyabilir mi?",
       "a": [
         "Hayır. Uzantı notlarınızı açan anahtara hiçbir zaman sahip olmaz. Her kırpmayı tarayıcınızdan çıkmadan önce kilitler ve uygulamalarınızdan biri onu bir sonraki eşitlemede nota dönüştürür.",
-        "Giriş bilgilerini açarsanız uzantı giriş bilgilerinizi ve bunlarda kayıtlı geçiş anahtarlarını, kartlarınızı, SSH anahtarlarınızın herkese açık yarısını, yer imlerinizi ve kilidi açık etiket ile klasör adlarınızı (klasör adları Pro'da) görür; bir notun metnini ve bir SSH özel anahtarını asla görmez. Bunlar, uzantı için belirlediğiniz ve uygulamanınkinden ayrı olan bir PIN veya geçiş koduyla korunur. 30 gün içinde 10 yanlış denemeden sonra tarayıcının bağlantısı kesilir, böylece tarayıcınızın bir kopyası tahmin yoluyla açılamaz. Giriş bilgileri, bilgisayarda uzantıda seçtiğiniz süre boyunca klavye veya fare girişi olmadığında (değiştirmezseniz 15 dakika), en geç 7 gün sonra ve tarayıcı kapanınca her zaman kilitlenir. Ayrıntılar [tehdit modelimizde](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) yer alır."
+        "Giriş bilgilerini açarsanız uzantı giriş bilgilerinizi ve bunlarda kayıtlı geçiş anahtarlarını, kartlarınızı, SSH anahtarlarınızın herkese açık yarısını, yer imlerinizi ve kilidi açık etiket ile klasör adlarınızı (klasör adları Pro'da) görür; bir notun metnini ve bir SSH özel anahtarını asla görmez. Bunlar, uzantı için belirlediğiniz ve uygulamanınkinden ayrı olan bir PIN veya geçiş koduyla korunur. 30 gün içinde 10 yanlış denemeden sonra tarayıcının bağlantısı kesilir, böylece tarayıcınızın bir kopyası tahmin yoluyla açılamaz. Giriş bilgileri, bilgisayarda uzantıda seçtiğiniz süre boyunca klavye veya fare girişi olmadığında (değiştirmezseniz 15 dakika), en geç 7 gün sonra ve tarayıcı kapanınca her zaman kilitlenir. Ayrıntılar [tehdit modelimizde](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) yer alır."
       ]
     },
     "contacts": {
@@ -636,7 +636,7 @@
     "ask-an-ai": {
       "q": "PrivacyNotes hakkında yardım almak için kendi yapay zekâ ajanımı kullanabilir miyim?",
       "a": [
-        "Evet, yardım merkezini bunun için kurduk. Her yanıt [llms-full.txt](https://privacynotes.app/llms-full.txt) adresinde tek bir düz metin dosyası olarak yayımlanıyor, böylece bir asistan hepsini bir kerede okuyor. Herhangi bir yardım sayfasının altındaki kutu hazır bir istemi kopyalar: ChatGPT, Claude, Gemini veya zaten kullandığınız asistana yapıştırın ve kendi dilinizde sorun.",
+        "Evet, yardım merkezini bunun için kurduk. Her yanıt [llms-full.txt](http://localhost:5173/llms-full.txt) adresinde tek bir düz metin dosyası olarak yayımlanıyor, böylece bir asistan hepsini bir kerede okuyor. Herhangi bir yardım sayfasının altındaki kutu hazır bir istemi kopyalar: ChatGPT, Claude, Gemini veya zaten kullandığınız asistana yapıştırın ve kendi dilinizde sorun.",
         "Sizi zaten güvendiğiniz bir araca yönlendirmek bizi tamamen devre dışı bırakır ve ne sorduğunuzu asla öğrenmeyiz. Kendi sohbet botumuz, sorularınızın sunucularımıza düşmesi demek olurdu ve bir not uygulamasıyla ilgili sorular çoğu zaman notların içeriğini de taşır. Bu, uygulamanın kendisinden ayrı bir konu: uygulama notlarınızı asla bir yapay zekâya göndermez ([ayrıntılar](/tr/help/no-ai)).",
         "Kurtarma ifadenizi, PIN'inizi veya bir notun metnini asla bir asistana yapıştırmayın. Hiçbir yanıt bunları gerektirmez, kopyalanan istem asistana bunları reddetmesini söyler ve başkasının sohbet kutusuna yazdığınız her şey cihazınızdan çıkmış demektir."
       ]
@@ -674,8 +674,8 @@
     "passkey-sign-in": {
       "q": "PrivacyNotes'ta geçiş anahtarıyla giriş yapabilir miyim?",
       "a": [
-        "Evet. [use.privacynotes.app](https://use.privacynotes.app) adresinde, tarayıcınızda, yeni bir cihazda [kurtarma ifadenizi](/tr/help/phrase-vs-password) yazmak yerine geçiş anahtarı kullanabilirsiniz. \"İfadeyle giriş\" seçeneğini, ardından \"Geçiş anahtarıyla giriş yap\" seçeneğini seçin. Geçiş anahtarı uygulamanız parmak izinizi, yüzünüzü veya cihaz parolanızı ister; ardından giriş, yazılmış bir ifadeyle olduğu gibi sürer, dolayısıyla [iki faktörlü giriş](/tr/help/enable-2fa) yine kodunu ister.",
-        "Önce geçiş anahtarını, oturum açtığınız bir tarayıcıda ekleyin: Ayarlar > Güvenlik > 2FA / Geçiş anahtarları bölümünü açın ve \"Geçiş anahtarı ekle\" seçeneğini seçin. Belirlediyseniz PIN'inizi veya geçiş kodunuzu, 2FA açıksa güncel bir 2FA kodunu ister. Geçiş anahtarını PrivacyNotes dışında kaydedin (cihazınızda, bir güvenlik anahtarında veya başka bir geçiş anahtarı uygulamasında) - PrivacyNotes tarayıcı uzantısı use.privacynotes.app sitesini atlar, böylece giriş geçiş anahtarınızı kendi Kasanızın içinde kilitleyemezsiniz. En fazla 10 tane ekleyebilirsiniz. İfadeniz çalışmaya devam eder.",
+        "Evet. [localhost:5173](http://localhost:5173) adresinde, tarayıcınızda, yeni bir cihazda [kurtarma ifadenizi](/tr/help/phrase-vs-password) yazmak yerine geçiş anahtarı kullanabilirsiniz. \"İfadeyle giriş\" seçeneğini, ardından \"Geçiş anahtarıyla giriş yap\" seçeneğini seçin. Geçiş anahtarı uygulamanız parmak izinizi, yüzünüzü veya cihaz parolanızı ister; ardından giriş, yazılmış bir ifadeyle olduğu gibi sürer, dolayısıyla [iki faktörlü giriş](/tr/help/enable-2fa) yine kodunu ister.",
+        "Önce geçiş anahtarını, oturum açtığınız bir tarayıcıda ekleyin: Ayarlar > Güvenlik > 2FA / Geçiş anahtarları bölümünü açın ve \"Geçiş anahtarı ekle\" seçeneğini seçin. Belirlediyseniz PIN'inizi veya geçiş kodunuzu, 2FA açıksa güncel bir 2FA kodunu ister. Geçiş anahtarını PrivacyNotes dışında kaydedin (cihazınızda, bir güvenlik anahtarında veya başka bir geçiş anahtarı uygulamasında) - PrivacyNotes tarayıcı uzantısı localhost:5173 sitesini atlar, böylece giriş geçiş anahtarınızı kendi Kasanızın içinde kilitleyemezsiniz. En fazla 10 tane ekleyebilirsiniz. İfadeniz çalışmaya devam eder.",
         "WebAuthn PRF uzantısını destekleyen geçiş anahtarı uygulamaları tek tıklamayla giriş yapar. PRF desteği olmayan geçiş anahtarı uygulamaları, geçiş anahtarını eklerken bir kez geçiş anahtarı parolası belirlemenizi ister ve yeni bir cihazda geçiş anahtarınıza dokunduktan sonra bu parolayı girmenizi ister. Geçiş anahtarı parolası için sıfırlama yoktur: unutursanız kurtarma ifadenizle giriş yapın, o geçiş anahtarını kaldırın ve yenisini ekleyin.",
         "Her iki modda da ifadeniz, cihazınızda, yalnızca geçiş anahtarı uygulamanızda saklanan sırlarla (ve belirlendiyse geçiş anahtarı parolanızla) şifrelenir. Hiçbir sır cihazınızdan çıkmaz. Geçiş anahtarını ve varsa geçiş anahtarı parolasını yalnızca sizin açabileceğiniz bir yerde tutun."
       ]
@@ -891,7 +891,7 @@
       "q": "PrivacyNotes GDPR'yi ve veri haklarımı nasıl ele alıyor?",
       "a": [
         "Çoğunlukla mümkün olduğunca az şey tutarak. Bir ifadeyle kaydolun, talep edilecek bir isim, e-posta ya da kimlik dosyada olmaz: veriniz rastgele bir genel anahtar altındaki şifreli metindir ve [İsviçre'nin Zürih şehrinde ve AB'de barındırılır](/tr/help/data-location). Google, Apple veya GitHub ile giriş yaparsanız o girişin e-postası ve hesap kimliği o anahtara bağlanır. Ödeme bilgileri [Paddle](https://www.paddle.com), Apple veya Google'da kalır; biz satın alımları tanımlamak ve geri yüklemek için gereken sipariş ve abonelik kayıtlarını tutarız.",
-        "Çoğu hak kendi elinizde, talep formu gerekmez: erişim ve taşınabilirlik Ayarlar > Aktarım bölümüdür ([açık formatlarda tam dışa aktarım](/tr/help/export)), silme Ayarlar > Hesap > “Hesabı ve verileri sil...” yoludur (bazı faturalandırma ve güvenlik kayıtları kalır, [silmenin neyi kaldırdığına bakın](/tr/help/delete-account)), düzeltme ise notlarınızı düzenlemektir. Resmî sürüm, uygulamanın kendi başına yapamadığı şeyler için bize nasıl ulaşacağınız dâhil, [gizlilik politikasında](https://lifetimelabs.dev/privacy/) yer alıyor."
+        "Çoğu hak kendi elinizde, talep formu gerekmez: erişim ve taşınabilirlik Ayarlar > Aktarım bölümüdür ([açık formatlarda tam dışa aktarım](/tr/help/export)), silme Ayarlar > Hesap > “Hesabı ve verileri sil...” yoludur (bazı faturalandırma ve güvenlik kayıtları kalır, [silmenin neyi kaldırdığına bakın](/tr/help/delete-account)), düzeltme ise notlarınızı düzenlemektir. Resmî sürüm, uygulamanın kendi başına yapamadığı şeyler için bize nasıl ulaşacağınız dâhil, [gizlilik politikasında](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) yer alıyor."
       ]
     },
     "referral-links": {
@@ -906,7 +906,7 @@
       "q": "Pro için ödeme yaptım ama etkin değil. Şimdi ne olacak?",
       "a": [
         "Bir dakika verin, sonra uygulamayı yenileyin. Ödemeden sonra uygulama yaklaşık 20 saniye boyunca yoklama yapar ve kilidi kendiliğinden açar; yenileme de açılışta Pro durumunu tekrar kontrol eder. Bir [kripto ödemesi](/tr/help/pay-with-crypto) daha uzun sürer ve bir şerit ödemenin hangi aşamada olduğunu gösterir. Ödeme geçtiyse ama etkinleştirme gecikiyorsa “Ödeme alındı ama Pro'nun etkinleşmesi her zamankinden uzun sürüyor” diyen bir şerit çıkar - bu durum neredeyse her seferinde kendiliğinden düzelir. [Mağaza sürümlerinde](/tr/help/store-purchases), doğrulanamayan bir satın alım uygulamayı yeniden başlattığınızda tekrar denenir ve Android'de hiç etkinleşmeyen bir satın alım 3 gün içinde Google Play tarafından otomatik olarak iade edilir.",
-        "Hâlâ kilitli mi? Neredeyse her zaman bir hesap uyuşmazlığıdır: Pro, satın alma sırasında giriş yapılmış hesaba bağlanır, yani farklı bir ifade - ya da ifade kasanız yerine bir Google, Apple veya GitHub girişi - farklı bir hesaptır. Satın alan cihazda Ayarlar > ID & Sync altındaki Hesap kimliğini karşılaştırın. Gerçekten takıldıysa [bildirin](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) ve o Hesap kimliğini ekleyin: satın alımı tanımlar ve notlarınız hakkında hiçbir şey açığa çıkarmaz."
+        "Hâlâ kilitli mi? Neredeyse her zaman bir hesap uyuşmazlığıdır: Pro, satın alma sırasında giriş yapılmış hesaba bağlanır, yani farklı bir ifade - ya da ifade kasanız yerine bir Google, Apple veya GitHub girişi - farklı bir hesaptır. Satın alan cihazda Ayarlar > ID & Sync altındaki Hesap kimliğini karşılaştırın. Gerçekten takıldıysa [bildirin](https://github.com/uri-travoski/my-notes/issues) ve o Hesap kimliğini ekleyin: satın alımı tanımlar ve notlarınız hakkında hiçbir şey açığa çıkarmaz."
       ]
     },
     "manage-storage-addon": {
@@ -1040,7 +1040,7 @@
     "shared-computer": {
       "q": "PrivacyNotes'u paylaşılan veya herkese açık bir bilgisayarda kullanabilir miyim?",
       "a": [
-        "Evet. https://use.privacynotes.app adresindeki web uygulamasını açın, kurtarma ifadenizle giriş yapın ve devam etmeden önce **Bu cihaza güven** işaretini kaldırın. Tarayıcı bu durumda oturumu yalnızca o sekmede tutar: sekmeyi veya pencereyi kapatmak çıkış yapmanızı sağlar ve bir sonraki ziyarette ifadenizin tamamı yeniden istenir. Kurulacak bir şey yok, USB belleğe taşınacak bir şey de yok.",
+        "Evet. http://localhost:5173 adresindeki web uygulamasını açın, kurtarma ifadenizle giriş yapın ve devam etmeden önce **Bu cihaza güven** işaretini kaldırın. Tarayıcı bu durumda oturumu yalnızca o sekmede tutar: sekmeyi veya pencereyi kapatmak çıkış yapmanızı sağlar ve bir sonraki ziyarette ifadenizin tamamı yeniden istenir. Kurulacak bir şey yok, USB belleğe taşınacak bir şey de yok.",
         "Notlarınız bilgisayarda şifrelidir ve onları açan ifade sekmeyle birlikte gider. Uygulama kilidi ve biyometrik kilit açma orada kapalı kalır, çünkü ikisi de ifadenizin korumalı bir kopyasını cihazda tutar. Kutu yalnızca [kurtarma ifadenizle](/tr/help/lost-phrase) giriş yaptığınızda görünür: Google, Apple veya GitHub ile giriş her zaman cihaza güvenir. İşiniz bittiğinde çıkış yapın; bu, notlarınızın şifreli kopyasını da o tarayıcıdan siler. Kendi cihazlarınızda oturumun açık kalması için kutuyu işaretli bırakın."
       ]
     },
@@ -1084,7 +1084,7 @@
       "q": "İndirdiğim uygulamanın gerçek olduğunu nasıl doğrularım?",
       "a": [
         "Yayımladığımız her yapı imzalıdır ve işletim sisteminiz herhangi bir şeyi çalıştırmadan önce o imzayı denetler. macOS yapıları Apple tarafından imzalanır ve noterlenir. Windows yükleyicileri, Özellikler > Dijital İmzalar altında okuyabileceğiniz bir Authenticode imzası taşır. Android APK'si kendi anahtarımızla imzalanır; bu yüzden Android bizden gelmeyen her güncellemeyi reddeder. iPhone ve iPad uygulaması Apple tarafından imzalanır ve yalnızca App Store üzerinden kurulur. [Masaüstü uygulamaları da anahtarımızla imzalanmamış bir güncellemeyi geri çevirir](/tr/help/desktop-updates).",
-        "Yalnızca PrivacyNotes.app adresinden ya da her sürümün bulunduğu [GitHub sürümlerimizden](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases) indirin. Asıl denetim imzadır ve onu sisteminiz sizin için yapar: imza, sitemizde hiçbir yerde bulunmayan bir anahtara karşı doğrulanır, yani değiştirilmiş bir dosya, yanındaki sayfa ne yazarsa yazsın bu denetimden geçemez."
+        "Yalnızca PrivacyNotes.app adresinden ya da her sürümün bulunduğu [GitHub sürümlerimizden](https://github.com/uri-travoski/my-notes/releases) indirin. Asıl denetim imzadır ve onu sisteminiz sizin için yapar: imza, sitemizde hiçbir yerde bulunmayan bir anahtara karşı doğrulanır, yani değiştirilmiş bir dosya, yanındaki sayfa ne yazarsa yazsın bu denetimden geçemez."
       ]
     },
     "family-sharing": {
@@ -1173,7 +1173,7 @@
       "q": "Kendi renk temamı oluşturabilir miyim?",
       "a": [
         "Evet, Pro ile. Ayarlar > Görünüm bölümünü açın ve **Yeni tema** seçeneğini seçin. Altı renk seçin (Arka plan, Kenar çubuğu, Kenarlık, Metin, Soluk metin ve Vurgu), gerisini uygulama önerir; bu sırada panelin arkasındaki uygulama temanızı siz ilerledikçe gösterir. Kontrast denetimi okunması zor her metni işaretler ve **Tümünü düzelt** önerir. Tüm denetimler geçtiğinde Kaydet kullanılabilir hale gelir.",
-        "Her tema kartındaki menüde **Kodu kopyala** bulunur; temayı herkese gönderebileceğiniz kısa bir metin kodu olarak kopyalar. **Tema kodunu yapıştır** ise size gönderilen bir kodu ekler. [Açık mod için bir tema, koyu mod için bir tema seçersiniz](/tr/help/appearance); bir kartın menüsündeki **Favori**, her moddan en fazla üç temayı alt bilgideki **Görünüm** düğmesine koyar ve oluşturduğunuz temalar tüm cihazlarınıza eşitlenir. Daha fazlasını, kendi temanızı da gönderebileceğiniz [temalar sayfasında](https://privacynotes.app/themes) bulabilirsiniz. Bir temaya geçmek için [Ninja](/tr/help/ninja) içinde adını, örneğin `frost`, yazın; hepsini görmek için `tema` yazın. Varsayılan tema ücretsizdir, diğer tüm temalar Pro gerektirir."
+        "Her tema kartındaki menüde **Kodu kopyala** bulunur; temayı herkese gönderebileceğiniz kısa bir metin kodu olarak kopyalar. **Tema kodunu yapıştır** ise size gönderilen bir kodu ekler. [Açık mod için bir tema, koyu mod için bir tema seçersiniz](/tr/help/appearance); bir kartın menüsündeki **Favori**, her moddan en fazla üç temayı alt bilgideki **Görünüm** düğmesine koyar ve oluşturduğunuz temalar tüm cihazlarınıza eşitlenir. Daha fazlasını, kendi temanızı da gönderebileceğiniz [temalar sayfasında](http://localhost:5173/themes) bulabilirsiniz. Bir temaya geçmek için [Ninja](/tr/help/ninja) içinde adını, örneğin `frost`, yazın; hepsini görmek için `tema` yazın. Varsayılan tema ücretsizdir, diğer tüm temalar Pro gerektirir."
       ]
     },
     "note-font": {
@@ -1232,7 +1232,7 @@
       "q": "Zen modu nedir?",
       "a": [
         "Zen modu, yazdığınız not dışındaki her şeyi gizler: kenar çubuğu, liste ve alt bilgi; araç çubuğu da gizli başlar. Açık sekmeler üstte kalır. Mac'te Cmd+Shift+F, Windows ve Linux'ta Ctrl+Shift+F tuşlarına basın, alt bilgideki **Zen** düğmesine tıklayın ya da boş bir alana sağ tıklayıp **Zen modu** seçeneğini seçin.",
-        "Geri dönmek için Esc'ye, aynı tuşlara ya da notun üstündeki **Zen'den çık** düğmesine basın. **Biçimlendirme araç çubuğunu göster**, Zen modunda kalırken araç çubuğunu geri getirir. Zen modu Pro'nun bir parçasıdır ve [demo](https://try.privacynotes.app) hesap olmadan denemenizi sağlar."
+        "Geri dönmek için Esc'ye, aynı tuşlara ya da notun üstündeki **Zen'den çık** düğmesine basın. **Biçimlendirme araç çubuğunu göster**, Zen modunda kalırken araç çubuğunu geri getirir. Zen modu Pro'nun bir parçasıdır ve [demo](http://localhost:5173/?demo=1) hesap olmadan denemenizi sağlar."
       ]
     },
     "date-format": {
@@ -1478,7 +1478,7 @@
       "q": "Masaüstü uygulamasını nasıl güncellerim?",
       "a": [
         "Bunu yapmanız gerekmez. Mac ve Windows uygulamaları ile Linux AppImage, açıldıklarında, açık kaldıkları sürece her 4 saatte bir ve tekrar çevrimiçi olduğunuzda ya da pencereye geri döndüğünüzde güncelleme arar ve arka planda indirir. Ardından bir bildirim **Güncelleme mevcut** der; bitirmek için **Yeniden başlat**, yenilikleri görmek için **Changelog** sunar. Ayrıca Ayarlar > Hakkında bölümünden **Güncellemeleri denetle** ile hemen denetleyebilirsiniz.",
-        "Linux .deb paketi yeni bir indirmeyle güncellenir: bildirimi, [indirme bölümünü](https://privacynotes.app/tr#downloads) açan **İndir** seçeneğini sunar ve yeni paketi eskisinin üzerine kurarsınız. Güvenli eşitleme için fazla eski bir .deb, siz bunu yapana kadar eşitlemeyi duraklatır. Windows'ta Scoop ile kurduysanız winget'e geçmenizi öneririz, çünkü uygulama o zaman kendini günceller. Bildirimde `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes` için **Komutu kopyala** vardır: uygulamayı kapatın ve komutu PowerShell'e yapıştırın. Notlarınız ve ayarlarınız cihazda kalır. Mac'te Homebrew bir yükseltme komutu gerektirmez, çünkü uygulama kendini günceller."
+        "Linux .deb paketi yeni bir indirmeyle güncellenir: bildirimi, [indirme bölümünü](http://localhost:5173/tr#downloads) açan **İndir** seçeneğini sunar ve yeni paketi eskisinin üzerine kurarsınız. Güvenli eşitleme için fazla eski bir .deb, siz bunu yapana kadar eşitlemeyi duraklatır. Windows'ta Scoop ile kurduysanız winget'e geçmenizi öneririz, çünkü uygulama o zaman kendini günceller. Bildirimde `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes` için **Komutu kopyala** vardır: uygulamayı kapatın ve komutu PowerShell'e yapıştırın. Notlarınız ve ayarlarınız cihazda kalır. Mac'te Homebrew bir yükseltme komutu gerektirmez, çünkü uygulama kendini günceller."
       ]
     }
   }

@@ -438,7 +438,7 @@
     "errorOff": "이 휴대폰의 위치 서비스가 꺼져 있어요. 설정에서 켜거나 좌표를 붙여 넣어 주세요.",
     "errorTimeout": "위치를 가져오지 못했어요. 실외에서 다시 시도하거나 좌표를 붙여 넣어 주세요.",
     "saveFailed": "위치를 저장하지 못했어요. 다시 시도해 주세요.",
-    "mapNotice": "개인정보 보호를 위해 저희 서버에서 제공하는 지도예요: maps.privacynotes.app",
+    "mapNotice": "개인정보 보호를 위해 저희 서버에서 제공하는 지도예요: localhost:8080",
     "mapLoading": "지도를 불러오는 중",
     "mapLabel": "{{place}} 지도",
     "mapFailed": "여기서는 지도를 표시할 수 없어요. 대신 OpenStreetMap에서 열어 보세요.",

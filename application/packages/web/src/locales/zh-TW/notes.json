@@ -438,7 +438,7 @@
     "errorOff": "這支手機的定位服務已關閉。請在「設定」中開啟，或貼上座標。",
     "errorTimeout": "無法取得你的位置。請到戶外再試一次，或貼上座標。",
     "saveFailed": "地點未儲存。請再試一次。",
-    "mapNotice": "地圖來自我們自己的伺服器，保護你的隱私：maps.privacynotes.app",
+    "mapNotice": "地圖來自我們自己的伺服器，保護你的隱私：localhost:8080",
     "mapLoading": "正在載入地圖",
     "mapLabel": "{{place}}的地圖",
     "mapFailed": "地圖無法在此顯示。請改在 OpenStreetMap 中開啟。",

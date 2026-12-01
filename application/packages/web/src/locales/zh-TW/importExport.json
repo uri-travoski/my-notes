@@ -94,7 +94,7 @@
     "appleNotes": "用免費的 Exporter 應用程式匯出為 Markdown，然後把 .zip 拖進來。",
     "appleJournal": "從 Mac 或 iPhone 的日誌匯出，把 AppleJournalEntries 資料夾壓縮起來，再把 .zip 拖進來。項目會連同相片、影片、語音備忘錄與位置資訊一起匯入為日誌項目。",
     "dayOne": "在 Day One 網頁版中選擇 Edit Journal > Journal Settings > Export Journal > Export journal JSON file (with media)，或在 Mac 與 iOS 上選擇 File > Export > JSON。將 .zip 或 .json 拖到這裡。項目會保留日期、標籤、星號、地點、天氣與媒體。",
-    "microsoftToDo": "請使用我們在 todo.privacynotes.app 提供的免費純瀏覽器工具匯出你的 Microsoft To Do 帳號，再把 .zip 或 .json 拖到這裡。每個清單都會變成一份任務清單，連同已完成任務、子任務、優先順序、到期日、重複設定、類別、附註與附件。",
+    "microsoftToDo": "請使用我們在 localhost:5173 提供的免費純瀏覽器工具匯出你的 Microsoft To Do 帳號，再把 .zip 或 .json 拖到這裡。每個清單都會變成一份任務清單，連同已完成任務、子任務、優先順序、到期日、重複設定、類別、附註與附件。",
     "todoist": "在 Todoist 中從 Settings > Backups (Pro) 下載備份 .zip，或開啟專案並選擇 ... > Import & export > Export as CSV。每個專案都會變成一份任務清單，連同區段、子任務、優先順序、到期日、標籤、描述與留言。",
     "daylio": "在 Daylio 中選擇 More > Backup & Restore > Advanced Options > Export，關閉 Daylio，再把 .daylio 檔案拖進來。每則項目都會變成一則日誌紀錄，連同心情、活動、量表、照片與語音備忘錄。從 More > Export Entries 匯出的 CSV 也可以，只是沒有照片。",
     "diaro": "在 Diaro 中選擇 Settings > Data > Backup & restore，點一下 +，保持關閉加密並開啟附件，再把 .zip 備份拖到這裡。單獨的 DiaroBackup.xml 也可以，只是沒有照片。項目會保留日期、資料夾、標籤、心情、地點、天氣與照片。",

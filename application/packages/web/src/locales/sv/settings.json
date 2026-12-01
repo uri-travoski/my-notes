@@ -786,7 +786,7 @@
     "add": "Lägg till på den här enheten",
     "storage": "På den här enheten: {{size}}",
     "engine": "Pluginmotor",
-    "footer": "Vi väljer ut och testar varje plugin, och vi lagrar varje fil på vår egen server, plugins.privacynotes.app. Det första plugin som behöver den laddar också ner pluginmotorn ({{size}}) en gång, och senare plugins delar på den.",
+    "footer": "Vi väljer ut och testar varje plugin, och vi lagrar varje fil på vår egen server, localhost:8080. Det första plugin som behöver den laddar också ner pluginmotorn ({{size}}) en gång, och senare plugins delar på den.",
     "removeAllConfirm": "Ta bort alla plugins från den här enheten? Du kan ladda ner dem igen när som helst.",
     "stopJobConfirm": "Det här stoppar arbetet som fortfarande pågår.",
     "builtIn": "Inbyggt i den här enheten",

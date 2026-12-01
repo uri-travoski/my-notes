@@ -48,7 +48,7 @@ import { Button, Checkbox } from './ui';
 // language. Spec: docs/internal/plans/crypto-payments.md (section 11b)
 const SELLER = 'Lifetime Labs LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, United States';
 const PROCESSOR = 'Blockbee Inc, Panama';
-const TERMS_URL = 'https://lifetimelabs.dev/terms/';
+const TERMS_URL = 'https://github.com/uri-travoski/my-notes/blob/main/LICENSE';
 
 /** How often the page asks about an order it is waiting on. */
 const POLL_MS = 10_000;
@@ -352,7 +352,7 @@ function Confirmation({ status, pubkey }: { status: CryptoStatus; pubkey: string
           <Trans
             t={t}
             i18nKey="cryptoCheckout.receipt.terms"
-            values={{ url: 'lifetimelabs.dev/terms' }}
+            values={{ url: 'github.com/uri-travoski/my-notes' }}
             components={{ a: <a href={TERMS_URL} className="underline" /> }}
           />
         </p>

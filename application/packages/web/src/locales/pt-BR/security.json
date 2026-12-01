@@ -247,7 +247,7 @@
     "retired": "Criada antes de a sua frase mudar. Remova-a e adicione-a de novo.",
     "tooMany": "Você tem {{count}} passkeys para entrar. Remova uma para adicionar outra.",
     "failed": "Não foi possível adicionar a passkey. Verifique sua conexão e tente novamente.",
-    "appsOnly": "Adicione passkeys no seu navegador em use.privacynotes.app. Entrar com elas nos apps virá depois.",
+    "appsOnly": "Adicione passkeys no seu navegador em localhost:5173. Entrar com elas nos apps virá depois.",
     "empty": "Nenhuma passkey ainda.",
     "loadFailed": "Não foi possível carregar suas passkeys. Verifique sua conexão e tente novamente.",
     "removeFailed": "Não foi possível remover a passkey. Verifique sua conexão e tente novamente.",

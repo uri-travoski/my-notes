@@ -190,8 +190,8 @@ Lägg in en plats i en anteckning med **Infoga** > **Plats**. Kartan kommer frå
 
 Det finns två sorter, och de ser olika ut med flit.
 
-- En webblänk öppnar en sida: [privacynotes.app](https://privacynotes.app/sv)
-- En webblänk kan ha text vid hovring. Peka på [den här](https://privacynotes.app/sv/help "Våra hjälpsidor") och vänta.
+- En webblänk öppnar en sida: [localhost:5173](http://localhost:5173/sv)
+- En webblänk kan ha text vid hovring. Peka på [den här](http://localhost:5173/sv/help "Våra hjälpsidor") och vänta.
 - En anteckningslänk öppnar en annan av dina anteckningar: [[Hur dina anteckningar skyddas]]
 
 Båda har en knapp i verktygsfältet. Kedjan gör en webblänk. Hakparenteserna gör en anteckningslänk: de listar dina anteckningar, och du väljer den du menar. Att skriva `[[` gör samma sak.

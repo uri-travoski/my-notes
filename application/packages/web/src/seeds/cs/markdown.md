@@ -190,8 +190,8 @@ Místo dáš do poznámky přes **Vložit** > **Poloha**. Mapa pochází z naše
 
 Jsou dva druhy a schválně vypadají jinak.
 
-- Webový odkaz otevře stránku: [privacynotes.app](https://privacynotes.app/cs)
-- Webový odkaz může mít text při najetí. Najeď ukazatelem na [tenhle](https://privacynotes.app/cs/help "Naše stránky nápovědy") a chvilku počkej.
+- Webový odkaz otevře stránku: [localhost:5173](http://localhost:5173/cs)
+- Webový odkaz může mít text při najetí. Najeď ukazatelem na [tenhle](http://localhost:5173/cs/help "Naše stránky nápovědy") a chvilku počkej.
 - Odkaz na poznámku otevře jinou tvoji poznámku: [[Jak jsou tvoje poznámky chráněné]]
 
 Oba mají tlačítko na liště. Řetěz udělá webový odkaz. Hranaté závorky udělají odkaz na poznámku: vypíšou tvoje poznámky a ty si vybereš tu, kterou myslíš. Napsat `[[` udělá totéž.

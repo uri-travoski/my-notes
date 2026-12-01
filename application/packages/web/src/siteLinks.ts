@@ -2,7 +2,7 @@ import { activeLocale } from './languages';
 import { LOCALE_TO_SLUG } from './localeRoutes';
 import { detectPlatform } from './devices';
 import { isDemoMode } from './demo';
-import { BETA_DEMO_URL, isAppHost, isBetaHost } from './hosts';
+import { APEX_ORIGIN, BETA_DEMO_URL, isAppHost, isBetaHost } from './hosts';
 import { DEMO_HREF } from './footerData';
 
 // In-app links to the public marketing site. The native (Tauri) webview can't
@@ -23,9 +23,8 @@ import { DEMO_HREF } from './footerData';
  * and on the dedicated app host; relative on web on the apex.
  */
 export function siteHref(path: string): string {
-  // Spec: docs/contrib/gotchas.md (canonical no-www domain)
   return detectPlatform() !== 'web' || isDemoMode() || isAppHost()
-    ? `https://privacynotes.app${path}`
+    ? `${APEX_ORIGIN}${path}`
     : path;
 }
 

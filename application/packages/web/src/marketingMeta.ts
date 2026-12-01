@@ -16,7 +16,7 @@
 // tsconfig sets `allowImportingTsExtensions` for this single import.
 import { LOCALE_TO_SLUG } from './localeRoutes.ts';
 
-export const ORIGIN = 'https://privacynotes.app';
+export const ORIGIN = 'http://localhost:5173';
 
 export const HREFLANG: Record<string, string> = {
   en: 'en',

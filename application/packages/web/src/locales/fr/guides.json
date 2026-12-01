@@ -580,7 +580,7 @@
           "h": "Où vont tes lieux",
           "p": [
             "Journal enregistre où une entrée a eu lieu. Un lieu enregistré avec des coordonnées devient une carte dans une partie \"Places\" à la fin de l'entrée, et le premier est aussi le lieu de l'entrée elle-même, sur sa puce de lieu.",
-            "Un lieu que Journal a seulement nommé n'a rien à épingler, donc il devient un lien qui cherche ce nom sur OpenStreetMap. Les cartes se chargent depuis notre propre serveur, maps.privacynotes.app, quand tu ouvres l'entrée. Un lien de recherche n'envoie rien tant que tu ne cliques pas dessus."
+            "Un lieu que Journal a seulement nommé n'a rien à épingler, donc il devient un lien qui cherche ce nom sur OpenStreetMap. Les cartes se chargent depuis notre propre serveur, localhost:8080, quand tu ouvres l'entrée. Un lien de recherche n'envoie rien tant que tu ne cliques pas dessus."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Exporter tes tâches Microsoft To Do en trois étapes",
           "p": [
-            "Microsoft To Do n'a pas encore de bouton d'export intégré, nous avons donc conçu un [exportateur Microsoft To Do](https://todo.privacynotes.app) gratuit et open source qui fonctionne directement dans ton navigateur sur Windows, Mac, Linux et mobile."
+            "Microsoft To Do n'a pas encore de bouton d'export intégré, nous avons donc conçu un [exportateur Microsoft To Do](http://localhost:5173) gratuit et open source qui fonctionne directement dans ton navigateur sur Windows, Mac, Linux et mobile."
           ],
           "steps": [
-            "Ouvre [todo.privacynotes.app](https://todo.privacynotes.app) et clique sur **Sign in with Microsoft**.",
+            "Ouvre [localhost:5173](http://localhost:5173) et clique sur **Sign in with Microsoft**.",
             "Autorise l'accès en lecture seule (`Tasks.Read`) afin que ton navigateur puisse lire tes listes sans rien modifier ni supprimer.",
             "Clique sur **Fetch my Microsoft To Do data**, puis sur **Download ZIP (recommended)** pour enregistrer tes listes, tâches, sous-tâches, notes et pièces jointes en local."
           ]

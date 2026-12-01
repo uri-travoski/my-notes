@@ -181,12 +181,11 @@ const isNinjaWindow =
   new URLSearchParams(window.location.search).has('ninja-window') &&
   detectPlatform() === 'desktop';
 
-// Privacy policy and ToS live on lifetimelabs.dev - redirect legacy routes
 if (pathname === '/privacy') {
-  window.location.replace('https://lifetimelabs.dev/privacy/');
+  window.location.replace('https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md');
 }
 if (pathname === '/terms') {
-  window.location.replace('https://lifetimelabs.dev/terms/');
+  window.location.replace('https://github.com/uri-travoski/my-notes/blob/main/LICENSE');
 }
 
 // ── The screen a failed render leaves behind ──────────────────────
@@ -213,12 +212,12 @@ if (pathname === '/terms') {
 // `pnpm check:house` enforces it. Nothing between here and the end
 // marker below may call a translator.
 // Spec: docs/contrib/i18n-spec.md (the boot error screen)
-const ISSUES_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues';
+const ISSUES_URL = 'https://github.com/uri-travoski/my-notes/issues';
 
 /** Everything a reporter should hand over, in one selectable block. */
 function bootErrorReport(error: Error): string {
   return [
-    `PrivacyNotes ${VERSION}`,
+    `My Notes ${VERSION}`,
     navigator.userAgent,
     `${error.name}: ${error.message}`,
     error.stack ?? '(no stack)',

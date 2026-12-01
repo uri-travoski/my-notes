@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "このブラウザを接続",
-    "step1": "このコンピューターで PrivacyNotes を開くか、use.privacynotes.app を開きます。",
+    "step1": "このコンピューターで PrivacyNotes を開くか、localhost:5173 を開きます。",
     "step2": "設定 > 拡張機能 を開き、「コードを作成」を選びます。",
     "step3": "ここにコードを貼り付けます。",
     "codeLabel": "アプリのコード",

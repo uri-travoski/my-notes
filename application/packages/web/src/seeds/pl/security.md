@@ -36,17 +36,17 @@ Logujesz się przez Google, Apple albo GitHub? Między dwiema pierwszymi opcjami
 
 ## Sprawdź to sam
 
-[Szczegółowa instrukcja weryfikacji na GitHubie](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Szczegółowa instrukcja weryfikacji na GitHubie](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Otwórz w przeglądarce kartę Sieć, a potem zmień notatkę. Zobacz, co do nas dociera: blok nieczytelnego tekstu.
 - [ ] Przeczytaj kod szyfrowania. Jest publiczny i dość krótki, żeby przeczytać go za jednym razem.
 
 | Co | Gdzie |
 | --- | --- |
-| Samo szyfrowanie | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Co dostaje nasz serwer | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Co napastnik może, a czego nie | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Jak zgłosić lukę | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Samo szyfrowanie | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Co dostaje nasz serwer | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Co napastnik może, a czego nie | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Jak zgłosić lukę | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Jeden zamek obejmuje wszystko
 > Notatki, wpisy w dzienniku, zakładki, wpisy sejfu i załączniki są szyfrowane tak samo. [[Przeprowadzka]] pokazuje, jak przenieść każde z nich.

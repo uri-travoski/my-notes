@@ -23,8 +23,8 @@ import { brandMark, CHROME_CSS, GITHUB_ICON, OG_IMAGE_TAGS, ogLocaleTag, SITE_FO
 // Spec: docs/internal/specs/third-party-notices.md
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ORIGIN = 'https://privacynotes.app';
-const REPO_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
+const ORIGIN = 'http://localhost:5173';
+const REPO_URL = 'https://github.com/uri-travoski/my-notes';
 const CARGO_LOCK = path.resolve(__dirname, '../desktop/src-tauri/Cargo.lock');
 /** The license of the word lists the browser extension's fill script takes from Chromium. */
 const CHROMIUM_WORDS_LICENSE = path.resolve(__dirname, '../extension/src/fill/LICENSE-chromium.txt');

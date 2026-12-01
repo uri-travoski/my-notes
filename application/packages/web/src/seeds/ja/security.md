@@ -36,17 +36,17 @@ Google、Apple、GitHubでサインインした場合は、上の2つを後か�
 
 ## 自分で確かめる
 
-[GitHubの詳しい検証手順](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[GitHubの詳しい検証手順](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] ブラウザのネットワークタブを開いてから、ノートを編集します。私たちに届くものを見てください。読めない文字列の塊です。
 - [ ] 暗号化のコードを読んでください。公開されていますし、一度で読み切れる長さです。
 
 | 何を | どこで |
 | --- | --- |
-| 暗号化そのもの | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| 私たちのサーバーが受け取るもの | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| 攻撃者にできること、できないこと | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| 穴を報告する方法 | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| 暗号化そのもの | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| 私たちのサーバーが受け取るもの | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| 攻撃者にできること、できないこと | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| 穴を報告する方法 | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] 1つの錠がすべてを覆います
 > ノート、ジャーナルの記録、ブックマーク、保管庫の項目、添付ファイルは同じように暗号化されます。[[引っ越し]]に、それぞれの持ち込み方があります。

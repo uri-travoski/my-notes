@@ -7,7 +7,7 @@
     "conflict": "Jedna z Twoich notatek ma konflikt synchronizacji, który wymaga Twojej decyzji. Rozwiąż go w oknie, a potem spróbuj ponownie."
   },
   "moveScreen": {
-    "title": "Aplikacja przeniosła się na use.privacynotes.app",
+    "title": "Aplikacja przeniosła się na localhost:5173",
     "bodySignIn": "Zaloguj się tam swoją frazą odzyskiwania albo przez „{{scanQr}}”. To urządzenie najpierw synchronizuje, więc wszystkie Twoje notatki tam na Ciebie czekają, a tutaj nic nie jest usuwane.",
     "openNotes": "Otwórz tu raz swoje notatki, aby to naprawić",
     "showPhrase": "Pokaż moją frazę odzyskiwania",

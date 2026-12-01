@@ -193,8 +193,8 @@ Put a place in a note with **Insert** > **Location**. The map comes from our own
 
 There are two kinds, and they look different on purpose.
 
-- A web link opens a site: [privacynotes.app](https://privacynotes.app/en)
-- A web link can carry hover text. Point at [this one](https://privacynotes.app/help "Our help pages") and wait.
+- A web link opens a site: [localhost:5173](http://localhost:5173/en)
+- A web link can carry hover text. Point at [this one](http://localhost:5173/help "Our help pages") and wait.
 - A note-link opens another of your notes: [[How your notes are protected]]
 
 Both have a toolbar button. The chain makes a web link. The brackets make a note-link: they list your notes, and you pick the one you mean. Typing `[[` does the same thing.

@@ -15,8 +15,8 @@ const PhraseLength = lazy(() => import('./PhraseLength').then((m) => ({ default:
 
 // The thread's own title, shown untranslated: the thread is written in English.
 const PHRASE_MEGATHREAD = {
-  href: 'https://www.reddit.com/r/PrivacyNotes/comments/1wsy3ky/megathread_your_12word_phrase_explained_privacy/',
-  title: 'Megathread: Your 12-word phrase explained, privacy, security and recovery',
+  href: 'https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md',
+  title: 'Security documentation: Recovery phrase, cryptography and self-custody',
 };
 
 /** Phrase reveal and backup stay separate from account custody changes. */

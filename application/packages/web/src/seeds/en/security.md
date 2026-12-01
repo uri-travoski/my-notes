@@ -39,17 +39,17 @@ Signed in with Google, Apple or GitHub? You can switch between the first two lat
 
 ## Check it yourself
 
-[Detailed verification instructions on GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Detailed verification instructions on GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Open your browser's Network tab, then edit a note. Watch what we receive: one block of unreadable text.
 - [ ] Read the encryption code. It is public, and short enough to finish in one sitting.
 
 | What | Where |
 | --- | --- |
-| The encryption itself | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| What our server receives | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| What an attacker can and cannot do | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| How to report a hole | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| The encryption itself | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| What our server receives | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| What an attacker can and cannot do | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| How to report a hole | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] One lock covers all of it
 > Notes, journal entries, bookmarks, Vault items and file attachments are encrypted the same way. [[Moving in]] shows how to bring each of them across.

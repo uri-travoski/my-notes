@@ -249,7 +249,7 @@
     "retired": "Utworzony przed zmianą frazy. Usuń go i dodaj ponownie.",
     "tooMany": "Masz {{count}} passkey do logowania. Usuń jeden, aby dodać kolejny.",
     "failed": "Nie udało się dodać passkey. Sprawdź połączenie i spróbuj ponownie.",
-    "appsOnly": "Dodawaj passkey w przeglądarce na use.privacynotes.app. Logowanie nimi w aplikacjach pojawi się później.",
+    "appsOnly": "Dodawaj passkey w przeglądarce na localhost:5173. Logowanie nimi w aplikacjach pojawi się później.",
     "empty": "Nie masz jeszcze żadnego passkey.",
     "loadFailed": "Nie udało się wczytać twoich passkey. Sprawdź połączenie i spróbuj ponownie.",
     "removeFailed": "Nie udało się usunąć passkey. Sprawdź połączenie i spróbuj ponownie.",

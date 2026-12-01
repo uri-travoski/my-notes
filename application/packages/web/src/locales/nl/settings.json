@@ -786,7 +786,7 @@
     "add": "Toevoegen aan dit apparaat",
     "storage": "Op dit apparaat: {{size}}",
     "engine": "Plug-in-engine",
-    "footer": "We kiezen en testen elke plug-in zelf, en we hosten elk bestand op onze eigen server, plugins.privacynotes.app. De eerste plug-in die hem nodig heeft, downloadt ook eenmalig de plug-in-engine ({{size}}), en latere plug-ins delen die.",
+    "footer": "We kiezen en testen elke plug-in zelf, en we hosten elk bestand op onze eigen server, localhost:8080. De eerste plug-in die hem nodig heeft, downloadt ook eenmalig de plug-in-engine ({{size}}), en latere plug-ins delen die.",
     "removeAllConfirm": "Alle plug-ins van dit apparaat verwijderen? Je kunt ze op elk moment opnieuw downloaden.",
     "stopJobConfirm": "Hiermee stop je het werk dat nog bezig is.",
     "builtIn": "Ingebouwd in dit apparaat",

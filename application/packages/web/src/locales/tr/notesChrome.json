@@ -7,7 +7,7 @@
     "conflict": "Notlarınızdan birinde kararınızı bekleyen bir eşitleme çakışması var. İletişim kutusunda çözün, sonra tekrar deneyin."
   },
   "moveScreen": {
-    "title": "Uygulama use.privacynotes.app adresine taşındı",
+    "title": "Uygulama localhost:5173 adresine taşındı",
     "bodySignIn": "Orada kurtarma ifadenizle ya da “{{scanQr}}” ile giriş yapın. Bu cihaz önce eşitlenir, böylece tüm notlarınız sizi orada bekler ve buradan hiçbir şey silinmez.",
     "openNotes": "Bunu düzeltmek için notlarınızı burada bir kez açın",
     "showPhrase": "Kurtarma ifademi göster",

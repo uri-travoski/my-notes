@@ -36,17 +36,17 @@ Has iniciat la sessió amb Google, Apple o GitHub? Més endavant pots canviar en
 
 ## Comprova-ho tu mateix
 
-[Instruccions detallades de verificació a GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Instruccions detallades de verificació a GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Obre la pestanya de xarxa del navegador i després edita una nota. Mira què ens arriba: un bloc de text illegible.
 - [ ] Llegeix el codi del xifratge. És públic i prou curt per acabar-lo d'una tirada.
 
 | Què | On |
 | --- | --- |
-| El xifratge mateix | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Què rep el nostre servidor | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Què pot i què no pot fer un atacant | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Com informar d'un forat | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| El xifratge mateix | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Què rep el nostre servidor | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Què pot i què no pot fer un atacant | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Com informar d'un forat | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Un sol pany ho cobreix tot
 > Notes, entrades de diari, marcadors, elements de la caixa forta i adjunts es xifren igual. [[La mudança]] mostra com portar-hi cadascun.

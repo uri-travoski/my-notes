@@ -247,7 +247,7 @@
     "retired": "Gemaakt voordat je herstelzin wijzigde. Verwijder hem en voeg hem opnieuw toe.",
     "tooMany": "Je hebt {{count}} passkeys om je aan te melden. Verwijder er een om een andere toe te voegen.",
     "failed": "De passkey kon niet worden toegevoegd. Controleer je verbinding en probeer het opnieuw.",
-    "appsOnly": "Voeg passkeys toe in je browser op use.privacynotes.app. Je ermee aanmelden in de apps komt later.",
+    "appsOnly": "Voeg passkeys toe in je browser op localhost:5173. Je ermee aanmelden in de apps komt later.",
     "empty": "Nog geen passkeys.",
     "loadFailed": "Je passkeys konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
     "removeFailed": "De passkey kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.",

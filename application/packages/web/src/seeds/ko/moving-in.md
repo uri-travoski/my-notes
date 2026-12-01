@@ -24,7 +24,7 @@ title: 이사
 - [ ] 이 창 아무 데나 파일을 놓으세요
 - [ ] 아끼는 노트 다섯 개를 열어 확인하세요
 
-가져오기 안내서는 여기 있어요: [privacynotes.app/ko/help](https://privacynotes.app/ko/help)
+가져오기 안내서는 여기 있어요: [privacynotes.app/ko/help](http://localhost:5173/ko/help)
 
 > [!tip] 예전 내보내기 파일은 한 달만 두세요
 > 가져오고, 몇 주 앱을 써 보고, 그다음에 파일을 지우세요. 서두를 일 없고, 시도해서 잃을 것도 없어요.
@@ -43,14 +43,14 @@ title: 이사
 - [ ] 브라우저 북마크를 `.html` 파일로 내보내세요
 - [ ] 그 파일을 가져오세요: **설정 > 옮기기 > 가져오기 > 브라우저 북마크**
 
-빈 노트에 링크를 붙여 넣어도 돼요. 제목과 사이트 아이콘은 알아서 따라와요: [privacynotes.app/ko/help/import/browser-bookmarks](https://privacynotes.app/ko/help/import/browser-bookmarks)
+빈 노트에 링크를 붙여 넣어도 돼요. 제목과 사이트 아이콘은 알아서 따라와요: [privacynotes.app/ko/help/import/browser-bookmarks](http://localhost:5173/ko/help/import/browser-bookmarks)
 
 ## 비밀번호
 
 - [ ] Bitwarden `.json` 파일이나 브라우저의 비밀번호 `.csv`를 가져오세요
 - [ ] **그 파일은 바로 지우세요**
 
-브라우저 비밀번호를 가져오는 방법: [privacynotes.app/ko/help/import/browser-passwords](https://privacynotes.app/ko/help/import/browser-passwords)
+브라우저 비밀번호를 가져오는 방법: [privacynotes.app/ko/help/import/browser-passwords](http://localhost:5173/ko/help/import/browser-passwords)
 
 > [!warning] 비밀번호 내보내기 파일은 평문이에요
 > 그 파일을 여는 사람은 안에 있는 비밀번호를 전부 읽어요. 가져온 다음 **보관함**을 확인하고, 파일을 지우고 휴지통도 비우세요.

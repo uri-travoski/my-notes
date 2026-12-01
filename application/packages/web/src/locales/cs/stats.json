@@ -176,7 +176,7 @@
       "question4": "Navrhni dvě nebo tři malé změny, které můžu dva týdny zkoušet, a co sledovat, podle čeho poznám, jestli fungují.",
       "question5": "Upozorni na cokoli, co stojí za to probrat s lékařem. Nestanovuj diagnózu.",
       "question6": "Pokud ti data nestačí, polož mi nejdřív až tři otázky.",
-      "footer": "Vytvořeno v PrivacyNotes (privacynotes.app)",
+      "footer": "Vytvořeno v PrivacyNotes (localhost:5173)",
       "period": "Období: {{from}} až {{to}}",
       "trackerLine": "{{name}}: průměr {{avg}}, min. {{low}}, max. {{high}}, {{count}} dní",
       "trackerYesLine": "{{name}}: ano v {{yes}} z {{count}} dní",

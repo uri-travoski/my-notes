@@ -1,13 +1,13 @@
 name: Question
-description: Ask us anything about how PrivacyNotes works
+description: Ask anything about how My Notes works
 title: "[Question]: "
 labels: [question]
 body:
   - type: markdown
     attributes:
       value: |
-        Ask away, you are not bothering us. Good questions usually end up on our
-        [help pages](https://privacynotes.app/help), so you are doing the next person a favour.
+        Ask away! Good questions help improve our local
+        [help pages](http://localhost:5173/help) and documentation on [GitHub](https://github.com/uri-travoski/my-notes).
 
         This page is public, so never post your recovery phrase here. Nobody honest will ever
         ask you for it, us included.

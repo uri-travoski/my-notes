@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Collega questo browser",
-    "step1": "Apri PrivacyNotes su questo computer o use.privacynotes.app.",
+    "step1": "Apri PrivacyNotes su questo computer o localhost:5173.",
     "step2": "Apri Impostazioni > Estensione e scegli Crea un codice.",
     "step3": "Incolla qui il codice.",
     "codeLabel": "Codice dall'app",

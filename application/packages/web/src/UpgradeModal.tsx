@@ -248,11 +248,11 @@ export function UpgradeModal({ onClose, pubkey, onCheckoutComplete, onGraduateLo
               a store build has its own. */}
           <p className="text-meta text-pn-muted text-center leading-relaxed">
             {showCardMethods && <>{showCrypto ? t('upgrade.refundNoteBoth') : t('upgrade.refundNoteCard')}{' · '}</>}
-            <a href="https://lifetimelabs.dev/terms/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+            <a href="https://github.com/uri-travoski/my-notes/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
               {t('landing:about.termsOfService')}
             </a>
             {' · '}
-            <a href="https://lifetimelabs.dev/privacy/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+            <a href="https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
               {t('landing:about.privacyPolicy')}
             </a>
           </p>

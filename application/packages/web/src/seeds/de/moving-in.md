@@ -24,7 +24,7 @@ Alle beginnen an derselben Stelle: **Einstellungen > Transfer**.
 - [ ] Zieh die Datei irgendwo in dieses Fenster
 - [ ] Öffne fünf Notizen, die dir wichtig sind, und sieh sie dir an
 
-Unsere Import-Anleitungen findest du hier: [privacynotes.app/de/help](https://privacynotes.app/de/help)
+Unsere Import-Anleitungen findest du hier: [privacynotes.app/de/help](http://localhost:5173/de/help)
 
 > [!tip] Behalte den alten Export einen Monat lang
 > Importier ihn, nutz die App ein paar Wochen und lösch die Datei dann. Es eilt nicht, und du kannst dabei nichts verlieren.
@@ -43,14 +43,14 @@ Ein Tagebucheintrag hält mehr als Text. Über dem Schreibfeld sitzen die Tracke
 - [ ] Exportier die Lesezeichen deines Browsers als `.html`-Datei
 - [ ] Importier diese Datei: **Einstellungen > Transfer > Import > Browser-Lesezeichen**
 
-Du kannst auch einen Link in eine leere Notiz einfügen. Titel und Website-Symbol kommen von allein: [privacynotes.app/de/help/import/browser-bookmarks](https://privacynotes.app/de/help/import/browser-bookmarks)
+Du kannst auch einen Link in eine leere Notiz einfügen. Titel und Website-Symbol kommen von allein: [privacynotes.app/de/help/import/browser-bookmarks](http://localhost:5173/de/help/import/browser-bookmarks)
 
 ## Passwörter
 
 - [ ] Importier eine Bitwarden-`.json`-Datei oder die Passwort-`.csv` deines Browsers
 - [ ] **Lösch diese Datei direkt danach**
 
-So importierst du Browser-Passwörter: [privacynotes.app/de/help/import/browser-passwords](https://privacynotes.app/de/help/import/browser-passwords)
+So importierst du Browser-Passwörter: [privacynotes.app/de/help/import/browser-passwords](http://localhost:5173/de/help/import/browser-passwords)
 
 > [!warning] Ein Passwort-Export ist Klartext
 > Wer diese Datei öffnet, liest jedes Passwort darin. Importier sie, sieh im **Tresor** nach, lösch dann die Datei und leer den Papierkorb.

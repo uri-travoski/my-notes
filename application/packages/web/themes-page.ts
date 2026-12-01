@@ -43,13 +43,13 @@ import { THEME_SHOT_DIR, themeShotFile } from './themeShotName.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(__dirname, 'src');
-const CANONICAL = 'https://privacynotes.app/themes';
+const CANONICAL = 'http://localhost:5173/themes';
 const TITLE = 'Themes - PrivacyNotes';
 const DESC =
   'Color themes for PrivacyNotes. Find one you like and pick it in Settings, Design.';
 /** The theme form: a new discussion in the Themes category of the public
  *  repository, where each theme keeps an open thread. */
-const SUBMIT_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/discussions/new?category=themes';
+const SUBMIT_URL = 'https://github.com/uri-travoski/my-notes/discussions/new?category=themes';
 /** Cards a list shows before its Load more button, and how many each press adds. */
 const PAGE_SIZE = 40;
 

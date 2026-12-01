@@ -1134,7 +1134,7 @@ export function SyncOptionsModal({ onClose, onOpenUpgrade, onSignOut, onSyncNow,
                               {t('storage.legalNote')}
                               {' '}
                               <a
-                                href="https://lifetimelabs.dev/terms/"
+                                href="https://github.com/uri-travoski/my-notes/blob/main/LICENSE"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-accent hover:underline"
@@ -1143,7 +1143,7 @@ export function SyncOptionsModal({ onClose, onOpenUpgrade, onSignOut, onSyncNow,
                               </a>
                               {' · '}
                               <a
-                                href="https://lifetimelabs.dev/privacy/"
+                                href="https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-accent hover:underline"

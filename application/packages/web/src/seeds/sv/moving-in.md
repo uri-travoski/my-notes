@@ -24,7 +24,7 @@ Alla börjar på samma ställe: **Inställningar > Överföring**.
 - [ ] Släpp filen var som helst i det här fönstret
 - [ ] Öppna fem anteckningar du bryr dig om och kolla dem
 
-Våra importguider finns här: [privacynotes.app/sv/help](https://privacynotes.app/sv/help)
+Våra importguider finns här: [privacynotes.app/sv/help](http://localhost:5173/sv/help)
 
 > [!tip] Spara den gamla exporten en månad
 > Importera den, använd appen några veckor och radera sedan filen. Det är ingen brådska, och du kan inte förlora något på att försöka.
@@ -43,14 +43,14 @@ Ett dagboksinlägg rymmer mer än text. Ovanför skrivytan sitter mätvärdena: 
 - [ ] Exportera din webbläsares bokmärken som en `.html`-fil
 - [ ] Importera den filen: **Inställningar > Överföring > Importera > Webbläsarbokmärken**
 
-Du kan också klistra in en länk i en tom anteckning. Titeln och webbplatsikonen kommer av sig själva: [privacynotes.app/sv/help/import/browser-bookmarks](https://privacynotes.app/sv/help/import/browser-bookmarks)
+Du kan också klistra in en länk i en tom anteckning. Titeln och webbplatsikonen kommer av sig själva: [privacynotes.app/sv/help/import/browser-bookmarks](http://localhost:5173/sv/help/import/browser-bookmarks)
 
 ## Lösenord
 
 - [ ] Importera en `.json` från Bitwarden, eller din webbläsares lösenords-`.csv`
 - [ ] **Radera den filen direkt efteråt**
 
-Så importerar du webbläsarens lösenord: [privacynotes.app/sv/help/import/browser-passwords](https://privacynotes.app/sv/help/import/browser-passwords)
+Så importerar du webbläsarens lösenord: [privacynotes.app/sv/help/import/browser-passwords](http://localhost:5173/sv/help/import/browser-passwords)
 
 > [!warning] En lösenordsexport är ren text
 > Den som öppnar filen läser varenda lösenord i den. Importera den, kolla **Valv**, radera sedan filen och töm papperskorgen.

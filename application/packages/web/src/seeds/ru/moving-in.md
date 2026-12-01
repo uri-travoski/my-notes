@@ -24,7 +24,7 @@ title: Переезд
 - [ ] Перетащите файл в любое место этого окна
 - [ ] Откройте пять важных для вас заметок и проверьте их
 
-Наши руководства по импорту здесь: [privacynotes.app/ru/help](https://privacynotes.app/ru/help)
+Наши руководства по импорту здесь: [privacynotes.app/ru/help](http://localhost:5173/ru/help)
 
 > [!tip] Храните старый экспорт месяц
 > Импортируйте его, поработайте в приложении несколько недель, а потом удалите файл. Спешить некуда, и пробами оригинал не потерять.
@@ -43,14 +43,14 @@ title: Переезд
 - [ ] Экспортируйте закладки браузера в файл `.html`
 - [ ] Импортируйте этот файл: **Настройки > Перенос > Импорт > Закладки браузера**
 
-Вы также можете вставить ссылку в пустую заметку. Название и значок сайта появятся сами: [privacynotes.app/ru/help/import/browser-bookmarks](https://privacynotes.app/ru/help/import/browser-bookmarks)
+Вы также можете вставить ссылку в пустую заметку. Название и значок сайта появятся сами: [privacynotes.app/ru/help/import/browser-bookmarks](http://localhost:5173/ru/help/import/browser-bookmarks)
 
 ## Пароли
 
 - [ ] Импортируйте файл `.json` из Bitwarden или файл паролей `.csv` из своего браузера
 - [ ] **Сразу после этого удалите этот файл**
 
-Как импортировать пароли из браузера: [privacynotes.app/ru/help/import/browser-passwords](https://privacynotes.app/ru/help/import/browser-passwords)
+Как импортировать пароли из браузера: [privacynotes.app/ru/help/import/browser-passwords](http://localhost:5173/ru/help/import/browser-passwords)
 
 > [!warning] Экспорт паролей является обычным текстом
 > Любой, кто откроет этот файл, прочитает каждый пароль в нём. Импортируйте его, проверьте **Сейф**, затем удалите файл и очистите корзину.

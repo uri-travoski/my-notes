@@ -167,7 +167,7 @@
       "question4": "Propose deux ou trois petits changements que je peux essayer pendant deux semaines, et ce qu'il faut suivre pour voir s'ils marchent.",
       "question5": "Relève tout ce qui mérite d'être évoqué avec un médecin. Ne pose pas de diagnostic.",
       "question6": "Si les données te laissent dans le doute, pose-moi d'abord jusqu'à trois questions.",
-      "footer": "Généré par PrivacyNotes (privacynotes.app)",
+      "footer": "Généré par PrivacyNotes (localhost:5173)",
       "period": "Période : du {{from}} au {{to}}",
       "trackerLine": "{{name}} : moyenne {{avg}}, min {{low}}, max {{high}}, {{count}} jours",
       "trackerYesLine": "{{name}} : oui {{yes}} jours sur {{count}}",

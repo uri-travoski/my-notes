@@ -50,86 +50,35 @@ const IS_DESKTOP = detectPlatform() !== 'web';
  * never goes stale. Universal .dmg (Intel + Apple Silicon).
  * // Spec: docs/internal/macos-ios-setup.md (publish to R2 - stable latest/ alias)
  */
-const MAC_DMG_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_universal.dmg';
+const MAC_DMG_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
 
 /** All-platform release archive on the public GitHub repo, one page per version, signed builds. */
-const GITHUB_RELEASES_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases';
+const GITHUB_RELEASES_URL = 'https://github.com/uri-travoski/my-notes/releases';
 
-/**
- * The public repository, and the documents that answer "prove it".
- *
- * Every URL below is written out in full rather than built from the repo
- * root, because `pnpm check:docs` finds these links by scanning for the
- * literal `/blob/main/` prefix. It then reads the private source of each
- * document and fails when a heading we link no longer exists. A composed
- * URL would be invisible to it, and a renamed heading is invisible to
- * everyone else: GitHub serves a stale anchor as the top of the page.
- */
-const GITHUB_REPO_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
-const VERIFY_DOC_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md';
-const THREAT_MODEL_DOC_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md';
-const SECURITY_DOC_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md';
-const CRYPTO_SRC_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts';
+const GITHUB_REPO_URL = 'https://github.com/uri-travoski/my-notes';
+const VERIFY_DOC_URL = 'https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md';
+const THREAT_MODEL_DOC_URL = 'https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md';
+const SECURITY_DOC_URL = 'https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md';
+const CRYPTO_SRC_URL = 'https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts';
 
-/**
- * The Zapstore listing, and the store itself for a reader who has never heard of it.
- *
- * Zapstore carries the same direct APK the row below links, taken from the GitHub release,
- * so there is no separate build and no second signing key. What it adds over a raw download
- * is verification a person cannot do by hand on a phone: it checks the file hash and the
- * signing certificate against the ones recorded when we published, and refuses the install
- * on a mismatch. The listing id is the Android package id.
- * Spec: docs/internal/android-setup.md (Zapstore listing)
- */
-const ZAPSTORE_LISTING_URL = 'https://zapstore.dev/apps/app.privacynotes';
+const ZAPSTORE_LISTING_URL = 'https://github.com/uri-travoski/my-notes/releases';
 const ZAPSTORE_SITE_URL = 'https://zapstore.dev';
 
-/**
- * Repo root, which is what Obtainium's GitHub source wants pasted in - NOT the /releases
- * page and NOT a direct asset link. Obtainium then reads the release feed itself, picks the
- * one .apk asset per tag, and installs each new version. That is the whole integration: no
- * manifest to publish, no account, no review queue, and nothing for us to keep in sync,
- * because it reads the same releases the workflows already push.
- */
-const OBTAINIUM_SOURCE_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
+const OBTAINIUM_SOURCE_URL = 'https://github.com/uri-travoski/my-notes';
 
 /** Obtainium's own homepage, linked from the row so people who have never heard of it can find out what it is. */
 const OBTAINIUM_SITE_URL = 'https://obtainium.imranr.dev/';
 
-/**
- * The one-tap route: Obtainium registers the `obtainium://` scheme, so this hands the phone a
- * ready-made app entry instead of a URL to paste. The payload is built here rather than pasted
- * as one long encoded string, so the repo URL stays single-sourced and the shape stays readable;
- * it is the same four fields as our merged listing in docs/internal/packaging/obtainium/app.privacynotes.json,
- * and Obtainium fills every other field with its GitHub-source defaults on import.
- * The redirect page in the middle is Obtainium's own and is what makes the link degrade instead
- * of dead-ending: it validates the payload, then falls back to "get Obtainium" when no handler
- * answers, which is every desktop visitor and everyone who does not have it yet.
- * // Spec: docs/internal/packaging/obtainium/README.md (the one-tap add link)
- */
 const OBTAINIUM_ADD_URL = `https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/${encodeURIComponent(
-  JSON.stringify({ id: 'app.privacynotes', url: OBTAINIUM_SOURCE_URL, author: 'LifetimeLabsDev', name: 'PrivacyNotes' }),
+  JSON.stringify({ id: 'com.mynotes.app', url: OBTAINIUM_SOURCE_URL, author: 'uri-travoski', name: 'My Notes' }),
 )}`;
 
-/**
- * Stable "latest Linux build" link (AppImage, x86_64). Same pattern as MAC_DMG_URL: the
- * release workflow overwrites this object every release, so the link never goes stale.
- * // Spec: docs/internal/linux-release.md (publish to R2 - stable latest/ alias)
- */
-const LINUX_APPIMAGE_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_x86_64.AppImage';
-
-/**
- * Stable "latest Linux .deb" link (amd64), the native Debian/Ubuntu install: no chmod, a
- * desktop entry, an app-menu icon. Same overwrite-every-release pattern as the AppImage, but
- * unlike the AppImage it cannot self-update (a deb lives in root-owned /usr), so it is offered
- * alongside the AppImage, not instead of it.
- * // Spec: docs/internal/linux-release.md (publish to R2 - stable latest/ alias)
- */
-const LINUX_DEB_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_amd64.deb';
+const LINUX_APPIMAGE_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
+const LINUX_DEB_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
 
 /** ARM64 (aarch64) Linux builds: Raspberry Pi, Ampere/Graviton, ARM laptops, ARM Linux VMs. */
-const LINUX_APPIMAGE_ARM64_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_aarch64.AppImage';
-const LINUX_DEB_ARM64_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_arm64.deb';
+const LINUX_APPIMAGE_ARM64_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
+const LINUX_DEB_ARM64_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
 
 /** The two CPU families the Linux release matrix publishes for. */
 type LinuxArch = 'x86_64' | 'aarch64';
@@ -343,40 +292,11 @@ function PkgCmd({ icon, name, tool, selfUpdates, desc, cmd, divider }: {
  * release, so the link never goes stale.
  * // Spec: docs/internal/windows-release.md (publish to R2 - stable latest/ alias)
  */
-const WINDOWS_SETUP_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes_x64-setup.exe';
+const WINDOWS_SETUP_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
 
-/**
- * Stable "latest Android direct APK" link (the sideload channel; Google Play is a
- * separate store build). Same pattern as MAC_DMG_URL: publishing a release overwrites this object
- * every release, so the link never goes stale. Installed APKs nudge themselves onto
- * newer versions via AndroidUpdateToast.tsx.
- *
- * The URL is versionless but the DOWNLOAD is not: publishing sets Content-Disposition
- * on this object to the release filename, so it saves as PrivacyNotes-<ver>.apk. That
- * matters more on Android than anywhere else, because a sideloaded APK updates by
- * manual re-download and the copies otherwise pile up as PrivacyNotes-1.apk, -2.apk
- * with no way to tell them apart. Do NOT "fix" this by pointing the href at the
- * versioned key: that needs the manifest fetch below to have resolved, so it would
- * break the tile with JS off, on a failed fetch, and on first paint.
- * // Spec: docs/internal/android-setup.md (publish to R2 - stable latest/ alias)
- */
-const ANDROID_APK_URL = 'https://releases.privacynotes.app/latest/PrivacyNotes.apk';
+const ANDROID_APK_URL = 'https://github.com/uri-travoski/my-notes/releases/latest';
 
-/**
- * Per-platform "latest release" manifests, rendered as small version tags on
- * the download tiles. Desktop entries are the Tauri per-target updater
- * manifests each release pipeline keeps fresh; Android is the direct-APK
- * manifest AndroidUpdateToast polls. Platform versions drift on purpose (a
- * macOS-only fix bumps only darwin), so every tile fetches its own manifest.
- * A failed fetch just renders no tag.
- * // Spec: docs/internal/macos-ios-setup.md, docs/internal/linux-release.md, docs/internal/windows-release.md (per-target updater manifests)
- */
-const VERSION_MANIFEST_URLS = {
-  macOS: 'https://releases.privacynotes.app/u/darwin-aarch64/latest.json',
-  Windows: 'https://releases.privacynotes.app/u/windows-x86_64/latest.json',
-  Linux: 'https://releases.privacynotes.app/u/linux-x86_64/latest.json',
-  Android: 'https://releases.privacynotes.app/android/latest.json',
-} as const;
+const VERSION_MANIFEST_URLS: Partial<Record<'macOS' | 'Windows' | 'Linux' | 'Android', string>> = {};
 
 type VersionPlatform = keyof typeof VERSION_MANIFEST_URLS;
 
@@ -1550,7 +1470,7 @@ export function LandingPage({
         </svg>
         <div className="max-w-3xl">
           <a
-            href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app"
+            href="https://github.com/uri-travoski/my-notes"
             target="_blank"
             rel="noopener noreferrer"
             className="pn-fx-track inline-flex items-center gap-2 rounded-full border border-[var(--wl-emerald)]/40 bg-[var(--wl-tint-green)] px-3 py-1 text-meta font-bold text-[var(--wl-emerald)] uppercase tracking-[0.08em] hover:bg-[var(--wl-emerald)]/15 transition mb-6"
@@ -1720,7 +1640,7 @@ export function LandingPage({
             it stays single-origin. The badge is a fixed brand asset;
             its light artwork sits on its own card in both modes. */}
         <div className="mb-14 sm:mb-20 flex flex-col items-center">
-          <a href="https://privacytools.io/app/privacynotes" target="_blank" rel="noopener">
+          <a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer">
             <img
               src="/badge/privacytools.svg"
               alt={t('badges.privacyToolsAlt')}
@@ -2889,19 +2809,11 @@ export function LandingPage({
         <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 border-y border-[var(--wl-line)] py-6">
           <Kicker className="!mb-0 shrink-0 text-[var(--wl-muted)]">{t('badges.asSeenOn')}</Kicker>
           <div className="flex flex-1 flex-wrap items-center justify-center sm:justify-around gap-x-9 gap-y-4">
-            <a href="https://privacytools.io/app/privacynotes" target="_blank" rel="noopener noreferrer" className="pn-seen">
-              {/* PrivacyTools' own colour logos (privacytools.io/brand): the
-                  light-background file on cream, the dark one on sumi ink. */}
+            <a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer" className="pn-seen">
               <img src="/marketing/privacytools-light.svg" alt={t('badges.privacyToolsAlt')} width="141" height="28" loading="lazy" className="block h-7 w-auto dark:hidden" />
               <img src="/marketing/privacytools-dark.svg" alt={t('badges.privacyToolsAlt')} width="141" height="28" loading="lazy" className="hidden h-7 w-auto dark:block" />
             </a>
-            <a href="https://alternativeto.net/software/privacynotes/about/" target="_blank" rel="noopener noreferrer" className="pn-seen">
-              {/* Painted through a mask rather than drawn as an image: the
-                  lockup is one flat colour, and the page ink is two
-                  different colours by mode. A mask takes the ink token
-                  itself, so there is one file instead of a light and a
-                  dark copy that have to be kept identical by hand.
-                  Spec: docs/internal/design/ui-patterns.md (section 93, one-colour partner logo) */}
+            <a href="https://github.com/uri-travoski/my-notes/releases" target="_blank" rel="noopener noreferrer" className="pn-seen">
               <span
                 role="img"
                 aria-label={t('badges.alternativeToAlt')}
@@ -2918,11 +2830,8 @@ export function LandingPage({
                 }}
               />
             </a>
-            {/* nosubscription.org has no logo, so the domain is set as one:
-                the name in page ink, the TLD in accent blue. The accent is too
-                dark to read on sumi ink, hence the lighter blue in dark. */}
             <a
-              href="https://nosubscription.org/software/privacynotes"
+              href="http://localhost:5173"
               target="_blank"
               rel="noopener noreferrer"
               className="pn-seen text-heading font-bold tracking-tight text-[var(--wl-ink)]"

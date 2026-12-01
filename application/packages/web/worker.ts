@@ -133,12 +133,12 @@ const BADGE_MAX_BYTES = 64 * 1024;
 // src/hosts.ts by hand - keep them in sync (tests/payHost.test.ts holds
 // the checkout one).
 // Spec: docs/internal/domain-split.md
-const APEX_HOST = 'privacynotes.app';
-const APP_HOST = 'use.privacynotes.app';
-const DEMO_HOST = 'try.privacynotes.app';
-const APEX_ORIGIN = 'https://privacynotes.app';
-const PAY_HOST = 'pay.privacynotes.app';
-const PAY_ORIGIN = 'https://pay.privacynotes.app';
+const APEX_HOST = 'localhost';
+const APP_HOST = 'localhost';
+const DEMO_HOST = 'demo.localhost';
+const APEX_ORIGIN = 'http://localhost:5173';
+const PAY_HOST = 'localhost';
+const PAY_ORIGIN = 'http://localhost:5173';
 
 /**
  * CSP as response header so Cloudflare can modify for managed challenges.
@@ -161,8 +161,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   // data: and blob: read bytes already on the device (a picture inside a
   // paste) and can send nothing out. Spec: docs/internal/specs/paste-pictures.md (section 2)
-  "connect-src 'self' data: blob: https://sync.privacynotes.app https://files.privacynotes.app https://releases.privacynotes.app https://maps.privacynotes.app https://plugins.privacynotes.app https://challenges.cloudflare.com",
-  "img-src 'self' data: blob: https://sync.privacynotes.app",
+  "connect-src 'self' data: blob: http://localhost:8080 http://localhost:8787 http://127.0.0.1:8080 http://127.0.0.1:8787 https://github.com https://challenges.cloudflare.com",
+  "img-src 'self' data: blob: http://localhost:8080 http://localhost:8787",
   "frame-src https://challenges.cloudflare.com",
   "font-src 'self' data:",
   "media-src 'self' blob:",
@@ -230,7 +230,7 @@ const CSP_CRYPTO_CHECKOUT = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "connect-src 'self' https://sync.privacynotes.app",
+  "connect-src 'self' http://localhost:8080 http://localhost:8787",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "worker-src 'self' blob:",
@@ -420,7 +420,7 @@ const ROBOTS_APEX = `User-agent: *
 Disallow: /burn
 Disallow: /checkout
 ${CRYPTO_CHECKOUT_RELEASED ? `Disallow: ${CRYPTO_CHECKOUT_PATH}\n` : ''}
-Sitemap: https://privacynotes.app/sitemap.xml
+Sitemap: http://localhost:5173/sitemap.xml
 `;
 
 const ROBOTS_BLOCKED = `User-agent: *
@@ -927,7 +927,7 @@ async function handleBadge(request: Request, url: URL, ctx: ExecutionContext): P
  * wrong one.
  * Spec: docs/internal/plans/partner-attribution.md (section 3b)
  */
-const SOURCES_URL = 'https://sync.privacynotes.app/functions/v1/campaign-sources';
+const SOURCES_URL = 'http://localhost:8080/functions/v1/campaign-sources';
 
 interface SourceRow {
   slug: string;
@@ -1021,15 +1021,12 @@ function resolveReferrer(referer: string, rows: SourceRow[]): string | null {
  * the marketing home, like an unresolved /go link.
  */
 const DOWNLOAD_TARGETS: Record<string, string> = {
-  mac: 'https://releases.privacynotes.app/latest/mac',
-  windows: 'https://releases.privacynotes.app/latest/windows',
-  linux: 'https://releases.privacynotes.app/latest/linux',
-  apk: 'https://releases.privacynotes.app/latest/apk',
-  play: 'https://play.google.com/store/apps/details?id=app.privacynotes',
-  // APP_STORE_URL in src/hosts.ts, copied because that module reads `window`
-  // and this file is type-checked without it. tests/appStoreId.test.ts holds
-  // the two equal.
-  appstore: 'https://apps.apple.com/app/id6785958812',
+  mac: 'https://github.com/uri-travoski/my-notes/releases/latest',
+  windows: 'https://github.com/uri-travoski/my-notes/releases/latest',
+  linux: 'https://github.com/uri-travoski/my-notes/releases/latest',
+  apk: 'https://github.com/uri-travoski/my-notes/releases/latest',
+  play: 'https://github.com/uri-travoski/my-notes/releases/latest',
+  appstore: 'https://github.com/uri-travoski/my-notes/releases/latest',
 };
 
 /** Shape only. Membership is decided against the fetched list. */

@@ -55,7 +55,7 @@ export type DrawingScene = {
  *  the background is the note's colour, which shows through the canvas. */
 const SCENE_APP_STATE_KEYS = ['gridSize', 'gridStep', 'gridModeEnabled'] as const;
 
-const SCENE_SOURCE = 'https://privacynotes.app';
+const SCENE_SOURCE = 'https://github.com/uri-travoski/my-notes';
 
 export function emptyScene(): DrawingScene {
   return { type: 'excalidraw', version: 2, source: SCENE_SOURCE, elements: [], appState: {}, files: {} };

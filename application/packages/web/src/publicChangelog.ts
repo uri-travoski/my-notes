@@ -575,7 +575,7 @@ export const PUBLIC_CHANGELOG: ChangelogRelease[] = [
     date: '2026-11-14',
     title: 'Fixes, security upkeep and more crypto coins',
     items: [
-      { type: 'new', text: 'A credits wall on GitHub thanks everyone whose reports and ideas shipped.', link: { phrase: 'credits wall', href: 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app#credits' } },
+      { type: 'new', text: 'A credits wall on GitHub thanks everyone whose reports and ideas shipped.', link: { phrase: 'credits wall', href: 'https://github.com/uri-travoski/my-notes#credits' } },
       { type: 'new', text: 'Pay for Pro with Litecoin, Bitcoin Cash, Dogecoin or TON too.' },
       { type: 'improved', text: 'The editor, the map and other parts run on updated libraries, after a fresh code scan.' },
       { type: 'fixed', text: 'A note you closed no longer opens again when the app starts.', issues: [770] },

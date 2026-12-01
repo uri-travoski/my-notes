@@ -36,17 +36,17 @@ Aangemeld met Google, Apple of GitHub? Dan kun je later wisselen tussen de eerst
 
 ## Controleer het zelf
 
-[Uitgebreide controle-instructies op GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Uitgebreide controle-instructies op GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Open het netwerktabblad van je browser en pas dan een notitie aan. Kijk wat wij binnenkrijgen: één blok onleesbare tekst.
 - [ ] Lees de versleutelingscode. Hij is openbaar, en kort genoeg om in één keer uit te lezen.
 
 | Wat | Waar |
 | --- | --- |
-| De versleuteling zelf | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Wat onze server ontvangt | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Wat een aanvaller wel en niet kan | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Hoe je een lek meldt | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| De versleuteling zelf | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Wat onze server ontvangt | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Wat een aanvaller wel en niet kan | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Hoe je een lek meldt | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Eén slot dekt alles
 > Notities, dagboeknotities, bladwijzers, kluisitems en bijlagen worden op dezelfde manier versleuteld. [[De verhuizing]] laat zien hoe je ze stuk voor stuk hierheen haalt.

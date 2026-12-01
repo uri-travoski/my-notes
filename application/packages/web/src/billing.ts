@@ -642,7 +642,7 @@ export async function openNativeSubscriptionManagement(
     return;
   }
   await openExternalAsync(
-    `https://play.google.com/store/account/subscriptions?sku=${encodeURIComponent(productId)}&package=app.privacynotes`,
+    `https://play.google.com/store/account/subscriptions?sku=${encodeURIComponent(productId)}&package=com.mynotes.app`,
     { browser: true },
   );
 }

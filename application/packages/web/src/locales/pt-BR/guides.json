@@ -580,7 +580,7 @@
           "h": "Para onde vão suas localizações",
           "p": [
             "O Diário registra onde aconteceu uma entrada. Um local registrado com coordenadas vira um mapa numa parte Places no final da entrada, e o primeiro é também o local da própria entrada, no chip de localização.",
-            "Um local que o Diário só nomeou não tem o que marcar, então vira um link que busca esse nome no OpenStreetMap. Os mapas carregam do nosso próprio servidor, maps.privacynotes.app, quando você abre a entrada. Um link de busca não envia nada até você clicar nele."
+            "Um local que o Diário só nomeou não tem o que marcar, então vira um link que busca esse nome no OpenStreetMap. Os mapas carregam do nosso próprio servidor, localhost:8080, quando você abre a entrada. Um link de busca não envia nada até você clicar nele."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Exporte suas tarefas do Microsoft To Do em três passos",
           "p": [
-            "O Microsoft To Do ainda não tem um botão de exportação integrado, por isso criamos um [exportador do Microsoft To Do](https://todo.privacynotes.app) gratuito e open source que roda diretamente no seu navegador no Windows, Mac, Linux e celular."
+            "O Microsoft To Do ainda não tem um botão de exportação integrado, por isso criamos um [exportador do Microsoft To Do](http://localhost:5173) gratuito e open source que roda diretamente no seu navegador no Windows, Mac, Linux e celular."
           ],
           "steps": [
-            "Abra [todo.privacynotes.app](https://todo.privacynotes.app) e clique em **Sign in with Microsoft**.",
+            "Abra [localhost:5173](http://localhost:5173) e clique em **Sign in with Microsoft**.",
             "Permita o acesso somente leitura (`Tasks.Read`) para que seu navegador possa ler suas listas sem alterar nem excluir nada.",
             "Clique em **Fetch my Microsoft To Do data** e depois clique em **Download ZIP (recommended)** para salvar suas listas, tarefas, subtarefas, notas e anexos localmente."
           ]

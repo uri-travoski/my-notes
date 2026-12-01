@@ -74,8 +74,8 @@
     "try-before-signup": {
       "q": "不建立帳號可以先試用 PrivacyNotes 嗎？",
       "a": [
-        "可以。[try.privacynotes.app](https://try.privacynotes.app) 上的示範版就是完整的應用程式，附有範例內容：不必註冊、不必留電子郵件，也不需要帳號。你輸入的任何內容都不會被送出：你擷取的網頁或訂閱的日曆，會透過我們的伺服器下載，地圖則從我們的地圖主機讀取。",
-        "你放進示範版的內容會留在這個瀏覽器裡，直到下次在這裡再開啟示範版為止；清除網站資料就能立刻移除。準備好要保留筆記時，請到 [use.privacynotes.app](https://use.privacynotes.app) 建立正式保險庫，從頭開始。想從示範版帶走的東西，請先自行複製出來。"
+        "可以。[localhost:5173/?demo=1](http://localhost:5173/?demo=1) 上的示範版就是完整的應用程式，附有範例內容：不必註冊、不必留電子郵件，也不需要帳號。你輸入的任何內容都不會被送出：你擷取的網頁或訂閱的日曆，會透過我們的伺服器下載，地圖則從我們的地圖主機讀取。",
+        "你放進示範版的內容會留在這個瀏覽器裡，直到下次在這裡再開啟示範版為止；清除網站資料就能立刻移除。準備好要保留筆記時，請到 [localhost:5173](http://localhost:5173) 建立正式保險庫，從頭開始。想從示範版帶走的東西，請先自行複製出來。"
       ]
     },
     "need-email": {
@@ -117,13 +117,13 @@
       "q": "PrivacyNotes 能看到我筆記的哪些內容？",
       "a": [
         "筆記、標題、標籤和附件始終保持加密，無論是在你的裝置上，還是傳送到伺服器的途中。用助憶詞註冊的帳號一開始都[採用自我保管](/tw/help/threat-model-levels)，這種方式下，我們這裡沒有解密金鑰。透過 Google、Apple 或 GitHub 註冊時，會詢問金鑰的保管位置，預設選擇「保持簡單方便」。這個選項會使用我們持有的金鑰加密你的助憶詞，並儲存在我們的伺服器上。在這種模式下，我們的伺服器可以解密助憶詞，因此也可以解密你的筆記。設定 > 帳號 > 金鑰保管會顯示目前的模式，並讓你切換。",
-        "我們能看到的是營運服務所需的資訊：你的助憶詞產生的公開金鑰、你持有多少項目和多少加密儲存空間、連結了幾台裝置、每台裝置的類型、App 版本和上次上線的時間、你購買的訂單編號，以及同步時間。[SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) 列出了全部內容。我們的速率限制機制也會看到每個請求的 IP 位址，但我們不會把它寫進你的帳號。如果你只使用助憶詞，並[未連結 Google、Apple 或 GitHub 帳號](/tw/help/connected-logins)，我們就不知道你的電子郵件地址。"
+        "我們能看到的是營運服務所需的資訊：你的助憶詞產生的公開金鑰、你持有多少項目和多少加密儲存空間、連結了幾台裝置、每台裝置的類型、App 版本和上次上線的時間、你購買的訂單編號，以及同步時間。[SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) 列出了全部內容。我們的速率限制機制也會看到每個請求的 IP 位址，但我們不會把它寫進你的帳號。如果你只使用助憶詞，並[未連結 Google、Apple 或 GitHub 帳號](/tw/help/connected-logins)，我們就不知道你的電子郵件地址。"
       ]
     },
     "us-company": {
       "q": "PrivacyNotes 由一間美國公司營運，這會讓我的筆記有風險嗎？",
       "a": [
-        "你的筆記在你的裝置上加密，採用[自我保管](/tw/help/threat-model-levels)時，伺服器上沒有任何東西能打開它們。你寫的內容只會以密文的形式送到伺服器，所以不論公司註冊在哪裡，任何國家的法律命令都只能拿到密文。你可以自己驗證：程式碼在 GitHub 上是[開放原始碼](https://github.com/LifetimeLabsHQ/PrivacyNotes.app)，而瀏覽器的網路分頁會顯示你的文字離開裝置時只是密文。",
+        "你的筆記在你的裝置上加密，採用[自我保管](/tw/help/threat-model-levels)時，伺服器上沒有任何東西能打開它們。你寫的內容只會以密文的形式送到伺服器，所以不論公司註冊在哪裡，任何國家的法律命令都只能拿到密文。你可以自己驗證：程式碼在 GitHub 上是[開放原始碼](https://github.com/uri-travoski/my-notes)，而瀏覽器的網路分頁會顯示你的文字離開裝置時只是密文。",
         "Lifetime Labs LLC 是美國公司，因為那是把我們的專案集中在同一個名稱下最快的方式。團隊裡沒有人住在美國，你同步的筆記存放在瑞士蘇黎世。",
         "法律能觸及的是服務運作所需的資料：你的公開金鑰、同步時間戳記、儲存空間大小、每台裝置的類型、App 版本和上次上線的時間、你購買的訂單編號、短期保留的伺服器紀錄，以及如果你連結 Google、Apple 或 GitHub，該電子郵件地址。選用「保持簡單方便」時，你的復原助憶詞也會存放在我們的伺服器上，而它能打開你的筆記。設定 > 帳號 > 金鑰保管可以切換成自我保管。[PrivacyNotes 能看到什麼](/tw/help/what-can-you-see)有更多說明。"
       ]
@@ -199,7 +199,7 @@
       "a": [
         "一樣，就是標準的 BIP-39 英文單字清單：2048 個單字，和 Bitcoin 錢包用的一模一樣。我們以 [@scure/bip39](https://github.com/paulmillr/scure-bip39) 產生助憶詞，這是一個經過稽核的開放原始碼函式庫。沒有自訂單字清單，也沒有自製的密碼學。",
         "這份清單是為了手抄而設計的：每個單字的前四個字母都獨一無二，所以就算字跡糊掉或只寫縮寫，仍能明確辨認；外觀相似的單字也被刻意排除在外。",
-        "因為用的是標準清單，你可以拿任何公開的 BIP-39 參考資料核對你的助憶詞；我們的加密程式碼也是[開放原始碼](https://github.com/LifetimeLabsHQ/PrivacyNotes.app)，你可以親自檢驗實作。"
+        "因為用的是標準清單，你可以拿任何公開的 BIP-39 參考資料核對你的助憶詞；我們的加密程式碼也是[開放原始碼](https://github.com/uri-travoski/my-notes)，你可以親自檢驗實作。"
       ]
     },
     "search-local": {
@@ -230,8 +230,8 @@
         "基礎先完成，而且是人親手寫的，那時 AI 寫程式工具還沒好到可以放心交付這種工作。加密核心、同步協定和登入流程，是在正職之餘打造的，早在 App 還沒有名字之前。2026 年春天，基礎穩固之後，我們才在固定的規範下開始使用 AI 工具：先是[翻譯](/tw/help/translation-quality)，接著是說明文章，然後是介面功能和 bug 修正。",
         "我們用 AI，是因為它讓小團隊跟得上大家提出的需求。有人回報的 bug，常常下一個版本就修好了，因為工作中耗時的部分變快了：找出手動排查要花上好幾週的罕見 bug 的原因、建立介面元件，以及讓每種語言都保持最新。我們做什麼，仍然取決於大家寄來的需求，而不是工具的建議。",
         "每一項變更都走同一條路。先由人讀過並核可，接著執行自動化檢查：型別檢查、測試，還有我們自訂規則的關卡，從 App 使用的用字，到啟動時載入多少程式碼。這些檢查有許多是 AI 協助寫的，不論變更是誰寫的，它們都用同一套標準來要求。AI 也會把每項變更再讀一遍，指出疲憊的審查者可能漏掉的邊角案例。這第二次閱讀是對人工審查的補充，絕不取代它。",
-        "加密、同步和登入的變更會受到最嚴格的審查，逐行檢視，而且發佈前必須通過同樣的測試。那些程式碼的設計，以及它所做的取捨，都寫在我們的[威脅模型](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)裡，所以你可以評斷這些決定，而不只是程式碼。",
-        "這一切你都可以自己檢查。App 的程式碼是[公開的](https://github.com/LifetimeLabsHQ/PrivacyNotes.app)，每個版本都標有日期，記在 [Changelog](/changelog) 裡，而 [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md) 說明如何在你自己的瀏覽器裡檢查我們最主要的安全承諾。另外，App 絕不會把你的筆記送給 AI（[詳情](/tw/help/no-ai)）。這個問題我們常被問到。這個頁面就是我們願意負責的答案。"
+        "加密、同步和登入的變更會受到最嚴格的審查，逐行檢視，而且發佈前必須通過同樣的測試。那些程式碼的設計，以及它所做的取捨，都寫在我們的[威脅模型](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)裡，所以你可以評斷這些決定，而不只是程式碼。",
+        "這一切你都可以自己檢查。App 的程式碼是[公開的](https://github.com/uri-travoski/my-notes)，每個版本都標有日期，記在 [Changelog](/changelog) 裡，而 [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md) 說明如何在你自己的瀏覽器裡檢查我們最主要的安全承諾。另外，App 絕不會把你的筆記送給 AI（[詳情](/tw/help/no-ai)）。這個問題我們常被問到。這個頁面就是我們願意負責的答案。"
       ]
     },
     "burn-notes": {
@@ -244,16 +244,16 @@
     "open-source": {
       "q": "PrivacyNotes 是開放原始碼的嗎？",
       "a": [
-        "是的。網頁版、桌面版與行動版應用程式都公開在 [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) 上，一併公開的還有把你的筆記變成無法閱讀的加密程式碼，以及說明每個部分各自保護什麼的威脅模型。這就是我們拿來建置每個發行版本的同一份程式碼。",
+        "是的。網頁版、桌面版與行動版應用程式都公開在 [GitHub](https://github.com/uri-travoski/my-notes) 上，一併公開的還有把你的筆記變成無法閱讀的加密程式碼，以及說明每個部分各自保護什麼的威脅模型。這就是我們拿來建置每個發行版本的同一份程式碼。",
         "這正是把承諾變成你可以親自查證的東西。加密的部分一次就能讀完；打開瀏覽器的網路分頁，就能[看見自己的筆記以無法閱讀的文字送出去](/tw/help/what-can-you-see)；你也可以自己建置這個應用程式，[拿來和我們發佈的版本比對](/tw/help/verify-download)。採用自我保管時，你不需要相信我們說的任何一句話。"
       ]
     },
     "report-vulnerability": {
       "q": "我發現了一個資安漏洞，要向誰回報？",
       "a": [
-        "請私下透過 [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new) 回報。如果無法使用 GitHub，請寄信到 sec@lifetimelabs.dev。這個地址也公開在我們自己網域上的 [security.txt](https://privacynotes.app/.well-known/security.txt) 裡，你可以在寄信前確認它是真的。",
-        "我們一定會回覆。若修正需要協調，我們會先和你談好公開的時間，再對外揭露。回報會直接送到寫這段程式碼的人手上，想要署名致謝的人也都會得到。[請對 try.privacynotes.app 上的展示版進行測試](/tw/help/try-before-signup)或用完即丟的帳號，絕對不要拿別人的筆記來試。",
-        "送出前，請先對照目前的發行版本，以及我們的[威脅模型](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)確認，裡面列出了我們已經知道並接受的限制。歡迎使用 AI 工具，但每一項說法都要自己在應用程式上確認，若報告有工具協助撰寫也請說明，並且絕對不要先公開張貼未經確認的發現：公開的錯誤說法會讓人擔心，而在那之前沒有人能查證。完整的指引在 [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#reporting-a-vulnerability)。關於應用程式如何運作的問題，在任何地方提問都歡迎，只要以提問的方式發問。"
+        "請私下透過 [GitHub](https://github.com/uri-travoski/my-notes/security/advisories/new) 回報。如果無法使用 GitHub，請寄信到 GitHub Security Advisories。這個地址也公開在我們自己網域上的 [security.txt](http://localhost:5173/.well-known/security.txt) 裡，你可以在寄信前確認它是真的。",
+        "我們一定會回覆。若修正需要協調，我們會先和你談好公開的時間，再對外揭露。回報會直接送到寫這段程式碼的人手上，想要署名致謝的人也都會得到。[請對 localhost:5173/?demo=1 上的展示版進行測試](/tw/help/try-before-signup)或用完即丟的帳號，絕對不要拿別人的筆記來試。",
+        "送出前，請先對照目前的發行版本，以及我們的[威脅模型](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)確認，裡面列出了我們已經知道並接受的限制。歡迎使用 AI 工具，但每一項說法都要自己在應用程式上確認，若報告有工具協助撰寫也請說明，並且絕對不要先公開張貼未經確認的發現：公開的錯誤說法會讓人擔心，而在那之前沒有人能查證。完整的指引在 [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#reporting-a-vulnerability)。關於應用程式如何運作的問題，在任何地方提問都歡迎，只要以提問的方式發問。"
       ]
     },
     "lost-phrase": {
@@ -289,9 +289,9 @@
     "delete-account": {
       "q": "要怎麼刪除帳號？",
       "a": [
-        "你可以在應用程式或瀏覽器中刪除帳號。在瀏覽器中，請先登入 [use.privacynotes.app](https://use.privacynotes.app)，然後開啟 **設定 > 帳號**，選擇 **刪除帳號與資料…**，選取 **刪除雲端資料與帳號**，輸入 DELETE，再選擇 **永久刪除**。若已開啟 2FA，應用程式會要求你輸入新的驗證器代碼。刪除後無法復原，所以[想保留的內容請先匯出](/tw/help/export)（設定 > 轉移）。",
+        "你可以在應用程式或瀏覽器中刪除帳號。在瀏覽器中，請先登入 [localhost:5173](http://localhost:5173)，然後開啟 **設定 > 帳號**，選擇 **刪除帳號與資料…**，選取 **刪除雲端資料與帳號**，輸入 DELETE，再選擇 **永久刪除**。若已開啟 2FA，應用程式會要求你輸入新的驗證器代碼。刪除後無法復原，所以[想保留的內容請先匯出](/tw/help/export)（設定 > 轉移）。",
         "**會被刪除的內容：**你已同步的筆記、任務、日誌、保險庫項目、檔案與圖片、筆記歷史、設定、裝置、已連結的登入，若你選擇了託管，則包括我們代管的助憶詞副本，以及你的 Pro 紀錄和帳號本身。你執行刪除的那部裝置上的本機資料也會一併清除。[使用中的儲存空間訂閱必須先取消](/tw/help/manage-storage-addon)，位置在「設定 > 儲存空間」；已排定取消的訂閱不會擋住刪除。",
-        "**會保留的內容：**若你有儲存空間訂閱，其紀錄會為了帳務與退款而保留。也可能保留一個最精簡的帳號識別碼，好讓舊的登入權杖持續被拒絕。兩者都不含你的筆記或檔案，也都不會自動到期。我們的資料庫代管服務會把日誌與每日備份保留七天，因此刪除前建立的備份最多可能在一週內仍含有你的加密資料。你檔案的加密副本可能會在我們的檔案垃圾桶和備份中保留最多 30 天。Paddle、Apple 與 Google 會依各自的政策保存自己的交易紀錄。[隱私政策](https://lifetimelabs.dev/privacy/)有詳細說明，也說明如何請我們刪除仍保留的個人資料。"
+        "**會保留的內容：**若你有儲存空間訂閱，其紀錄會為了帳務與退款而保留。也可能保留一個最精簡的帳號識別碼，好讓舊的登入權杖持續被拒絕。兩者都不含你的筆記或檔案，也都不會自動到期。我們的資料庫代管服務會把日誌與每日備份保留七天，因此刪除前建立的備份最多可能在一週內仍含有你的加密資料。你檔案的加密副本可能會在我們的檔案垃圾桶和備份中保留最多 30 天。Paddle、Apple 與 Google 會依各自的政策保存自己的交易紀錄。[隱私政策](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md)有詳細說明，也說明如何請我們刪除仍保留的個人資料。"
       ]
     },
     "what-syncs": {
@@ -344,7 +344,7 @@
       "q": "app 把我的筆記存在磁碟的哪裡？",
       "a": [
         "每個安裝各有一個資料夾，放在你帳號的 app 資料區裡。確切位置看平台：",
-        "- **macOS**：`~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**：`%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**：`~/.local/share/app.privacynotes`，AppImage 則是 `app.privacynotes.appimage`，因為它自帶網頁引擎，所以也自帶一份設定檔\n- **Android、iOS**：app 的私有儲存空間，其他 app 打不開\n- **瀏覽器**：`use.privacynotes.app` 底下的瀏覽器設定檔",
+        "- **macOS**：`~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**：`%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**：`~/.local/share/app.privacynotes`，AppImage 則是 `app.privacynotes.appimage`，因為它自帶網頁引擎，所以也自帶一份設定檔\n- **Android、iOS**：app 的私有儲存空間，其他 app 打不開\n- **瀏覽器**：`localhost:5173` 底下的瀏覽器設定檔",
         "每則筆記在那裡都是一個封存的區塊，標題、內文和標籤都在裡面，解鎖時用從復原助憶詞導出的金鑰打開。留在明文的只有本機索引需要的東西：ID、時間戳記、項目類型，還有釘選或已刪除這類標記。你的設定在那裡也是封存的，只有鎖定畫面在你解鎖前需要的東西例外，例如應用程式鎖定的開關，以及你使用的主題的顏色和名稱。這個資料夾也會存放你的復原助憶詞，所以 app 開啟時不會要你輸入。如果有人可能複製到這個資料夾，請到 設定 > 安全性 開啟應用程式鎖定，這樣助憶詞就只會留在鎖定之後。",
         "要把筆記搬到別的裝置，或自己留一份，就到**設定 > 備份 > 手動**選「全部內容，已加密（.pnbackupz）」。它包含你的筆記、檔案與設定（筆記歷史與應用程式鎖定的 PIN 碼不在其中），用你的助憶詞金鑰加密，[只要有助憶詞，在任何裝置上都還原得回來](/tw/help/restore-backup)。[更多備份說明](/tw/help/backup-strategy)。"
       ]
@@ -375,7 +375,7 @@
       "a": [
         "可以。保險庫存放你的登入資訊、信用卡和 SSH 金鑰，並在你的裝置上加密。免費的瀏覽器擴充功能只會在登入資訊所屬的網站上填入。[匯入 Bitwarden](/tw/help/import/bitwarden) 一個步驟就能把你的密碼搬過來。",
         "你的[復原助憶詞](/tw/help/phrase-vs-password)才是主金鑰，不是 PIN 碼。PIN 碼或通行碼是鎖住你已經登入的裝置，就像手機上的解鎖碼。擴充功能有自己的 PIN 碼或通行碼，和 App 的分開。30 天內輸錯 10 次之後，擴充功能會中斷那個瀏覽器的連結。",
-        "想要最強的鎖定，請在「設定 > 安全性 > PIN 碼」選擇通行碼，而不是 4 位數的 PIN 碼，擴充功能也請選擇通行碼。請保持電腦的磁碟加密和螢幕鎖定開啟。細節請見我們的[威脅模型](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)。"
+        "想要最強的鎖定，請在「設定 > 安全性 > PIN 碼」選擇通行碼，而不是 4 位數的 PIN 碼，擴充功能也請選擇通行碼。請保持電腦的磁碟加密和螢幕鎖定開啟。細節請見我們的[威脅模型](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)。"
       ]
     },
     "note-size-limit": {
@@ -390,7 +390,7 @@
       "q": "如果 PrivacyNotes 有一天收掉，我的筆記會怎樣？",
       "a": [
         "它們都還在你手上。因為應用程式是本機優先，你的筆記、任務、日誌紀錄與保險庫項目本來就在你的裝置上；[把它們匯出成 Markdown、JSON 或 HTML 也可以離線進行](/tw/help/export)。圖片或檔案一旦在某台裝置上加入或開啟過，就會留在那台裝置上；這台裝置從未開啟過的，則會在你開啟時才抓取，所以請[留一份完整備份](/tw/help/backup-strategy)：它會抓取這台裝置缺少的每張圖片與每個檔案，有抓不到的也會告訴你。",
-        "加密程式碼同樣是[開放原始碼](https://github.com/LifetimeLabsHQ/PrivacyNotes.app)，就算哪天我們的伺服器一夜消失，這個格式依然能被獨立解讀。"
+        "加密程式碼同樣是[開放原始碼](https://github.com/uri-travoski/my-notes)，就算哪天我們的伺服器一夜消失，這個格式依然能被獨立解讀。"
       ]
     },
     "free-vs-pro": {
@@ -432,7 +432,7 @@
       "q": "退款政策是什麼？",
       "a": [
         "30 天內，不問理由，適用於信用卡或應用程式商店的購買。如果 Pro 不適合你，在購買後 30 天內申請即可全額退款，款項退回原付款方式。歐盟顧客另外保有法定的 14 天撤回權。[加密貨幣付款](/tw/help/pay-with-crypto)一經完成即不可退款。",
-        "付款是由[我們的登記商家（merchant of record）](/tw/help/paddle-privacy)Paddle 處理的，所以退款也由 Paddle 直接受理：回覆你的購買收據電子郵件，或前往 [paddle.net](https://paddle.net)。完整政策請見[服務條款](https://lifetimelabs.dev/terms/#refunds)。"
+        "付款是由[我們的登記商家（merchant of record）](/tw/help/paddle-privacy)Paddle 處理的，所以退款也由 Paddle 直接受理：回覆你的購買收據電子郵件，或前往 [paddle.net](https://paddle.net)。完整政策請見[服務條款](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)。"
       ]
     },
     "paddle-privacy": {
@@ -461,7 +461,7 @@
     "platforms": {
       "q": "PrivacyNotes 支援哪些平台？",
       "a": [
-        "有網頁版、macOS、Windows、Linux、[iOS 和 Android](/tw/help/play-vs-apk)。每個應用程式都出自同一套核心、以同樣的方式在你的裝置上加密筆記，並透過同一個帳號同步。[下載區](https://privacynotes.app/tw#downloads)隨時提供最新版本。",
+        "有網頁版、macOS、Windows、Linux、[iOS 和 Android](/tw/help/play-vs-apk)。每個應用程式都出自同一套核心、以同樣的方式在你的裝置上加密筆記，並透過同一個帳號同步。[下載區](http://localhost:5173/tw#downloads)隨時提供最新版本。",
         "原生應用程式需要 macOS 13 以上、Windows 10 以上、iOS 17.4 以上、Android 7.0 以上，或是具備 webkit2gtk 4.1 的 Linux 發行版（Ubuntu 22.04 以上、Debian 12 以上或同等版本）。低於這些版本就無法安裝或啟動，請改用網頁版。",
         "網頁版是正規成員，不是備胎：它把你的筆記保存在你的裝置上，[離線也能運作](/tw/help/offline)，所以任何現代瀏覽器永遠是一條進得去的路。"
       ]
@@ -471,7 +471,7 @@
       "a": [
         "常常只要幾天。小的需求和 bug 回報通常會進到下一個版本，而我們幾乎每週都發佈新版本，而不是一年幾次。[Changelog](/changelog) 就是證據：每一則都有日期，用白話寫成，說明改了什麼。讀一個月份的內容，你就會清楚知道在把任何東西交給這個 App 之前，可以對我們有什麼期待。",
         "這個速度來自工作的分配方式。加密核心、同步協定和登入流程，早在 App 還沒有名字之前，就是由人在正職之餘寫出來的。那個基礎在 2026 年春天穩固之後，我們才在固定的規範下開始使用 AI 寫程式工具（[我們如何使用](/tw/help/vibe-coded)）：先是[翻譯](/tw/help/translation-quality)，接著是說明文章，然後是介面功能和非關鍵的 bug 修正，它們擅長揪出原本要花上好幾週的罕見邊角案例，也擅長寫出讓多位開發者遵守同一套標準的測試指令碼。所以就算只有一個人提的需求，也值得做，而不是排在清單最上面那幾項後面等。",
-        "每一行在發佈前都由人讀過並核可，而碰到加密、同步或登入的變更會受到最嚴格的審查。那些程式碼是[公開的](https://github.com/LifetimeLabsHQ/PrivacyNotes.app)，你可以自己讀，不必只是相信我們。關於團隊和我們的工作方式，[關於我們](https://lifetimelabs.dev/about)頁面有更多說明。",
+        "每一行在發佈前都由人讀過並核可，而碰到加密、同步或登入的變更會受到最嚴格的審查。那些程式碼是[公開的](https://github.com/uri-travoski/my-notes)，你可以自己讀，不必只是相信我們。關於團隊和我們的工作方式，[關於我們](https://github.com/uri-travoski/my-notes)頁面有更多說明。",
         "App 本身絕不會把你的筆記交給 AI，而它唯一的 AI 功能只會在你開啟後於你的裝置上執行（[詳情](/tw/help/no-ai)）。這個承諾獨立成立，而且不會改變。"
       ]
     },
@@ -486,9 +486,9 @@
       "q": "如何用 Obtainium 安裝 Android 應用程式？",
       "a": [
         "Obtainium 是一款免費的開放原始碼 Android 應用程式，直接從各應用程式的發行頁面安裝它們。它是唯一能自行保持最新的途徑，因此現在是我們建議在 Android 上安裝 PrivacyNotes 的方式。已經有了嗎？點一下徽章，它就會幫你加入 PrivacyNotes。",
-        "[![在 Obtainium 取得](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.privacynotes%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FLifetimeLabsHQ%2FPrivacyNotes.app%22%2C%22author%22%3A%22LifetimeLabsDev%22%2C%22name%22%3A%22PrivacyNotes%22%7D)",
+        "[![在 Obtainium 取得](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.mynotes.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Furi-travoski%2Fmy-notes%22%2C%22author%22%3A%22uri-travoski%22%2C%22name%22%3A%22My%20Notes%22%7D)",
         "還沒有嗎？先安裝 [Obtainium](https://obtainium.imranr.dev/)，新增一個應用程式，然後貼上這段網址：",
-        "`https://github.com/LifetimeLabsHQ/PrivacyNotes.app`",
+        "`https://github.com/uri-travoski/my-notes`",
         "Obtainium 會讀取我們的發行版本，挑出 APK，並在每個新版本推出時安裝。全程都不需要 Google 帳號。",
         "Obtainium 不是我們的應用程式，而且 Android 仍會要求你確認每一次安裝，所以更新是一則通知加上一次點按，不會無聲進行。它給你的 APK 與我們下載頁面提供的是同一個組建，[以同一把金鑰簽署](/tw/help/verify-download)，所以如果你先前已自行側載安裝，Obtainium 會直接接手那個安裝：不必解除安裝，也不必重新登入。少了它，應用程式只能[在程式內告訴你](/tw/help/android-updates)有新版本可用。"
       ]
@@ -497,14 +497,14 @@
       "q": "應用程式支援哪些語言？",
       "a": [
         "英文、德文、法文、義大利文、西班牙文、荷蘭文、波蘭文、捷克文、斯洛伐克文、加泰隆尼亞文、土耳其文、瑞典文、烏克蘭文、俄文、日文、韓文、繁體中文、泰文、阿拉伯文，以及歐洲與巴西兩種變體的葡萄牙文。應用程式預設跟隨系統語言，也可以在各裝置的「設定 > 語言」裡明確指定一種。",
-        "[翻譯對所有人免費](/tw/help/translation-quality)，不是 Pro 專屬福利。更多語言已在規劃中；如果還沒有你的語言，請到 [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) 或 [Reddit](https://www.reddit.com/r/PrivacyNotes/) 告訴我們。"
+        "[翻譯對所有人免費](/tw/help/translation-quality)，不是 Pro 專屬福利。更多語言已在規劃中；如果還沒有你的語言，請到 [GitHub](https://github.com/uri-travoski/my-notes/issues) 或 [Reddit](https://github.com/uri-travoski/my-notes/discussions) 告訴我們。"
       ]
     },
     "translation-quality": {
       "q": "這個 app 的翻譯是怎麼做的？",
       "a": [
         "我們先寫英文。接著由[一個 AI 代理依照共用的詞彙表、以為該語言訂定的語氣翻譯每一種語言](/tw/help/languages)，再由第二個代理在發布前逐批檢查準確度、用語與語氣。母語人士會抽樣審閱，從最新加入的語言，以及安全性、登入與帳務相關的文字開始；另有兩項自動檢查，只要有任何翻譯缺漏或過時，建置就會失敗。翻譯每個方案都有，從來不是 Pro 才有的加值。",
-        "任何一種語言你都能幫忙改得更好。如果某個句子在你的語言裡讀起來彆扭，請[回報翻譯](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml)：你的語言、出現的畫面，以及原本應該怎麼寫。修正會在下一個版本推出。"
+        "任何一種語言你都能幫忙改得更好。如果某個句子在你的語言裡讀起來彆扭，請[回報翻譯](https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml)：你的語言、出現的畫面，以及原本應該怎麼寫。修正會在下一個版本推出。"
       ]
     },
     "markdown-syntax": {
@@ -594,14 +594,14 @@
       "q": "命令列工具或 AI 代理程式能讀取我的筆記嗎？",
       "a": [
         "不能。`privacynotes` 指令持有的權杖只能新增筆記，公開金鑰也只能為你的帳號密封一則筆記，絕不是開啟你筆記的金鑰。筆記會在執行它的電腦上加密，並以加密密封的狀態待在伺服器上，直到你的某個 App 開啟它並歸檔到「Agent」資料夾。所以代理程式，或任何複製了權杖的人，都能新增筆記，卻無法開啟、變更或刪除你現有的筆記。",
-        "權杖存放在一個只有你在那台電腦上的使用者帳號才能讀取的檔案裡。若要立即切斷某一台電腦，請在設定 > CLI 中選擇它旁邊的移除；選擇關閉則會中斷所有電腦。伺服器看得到有筆記送達、送達的時間，以及進位後的大小。細節請見我們的[威脅模型](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)。"
+        "權杖存放在一個只有你在那台電腦上的使用者帳號才能讀取的檔案裡。若要立即切斷某一台電腦，請在設定 > CLI 中選擇它旁邊的移除；選擇關閉則會中斷所有電腦。伺服器看得到有筆記送達、送達的時間，以及進位後的大小。細節請見我們的[威脅模型](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)。"
       ]
     },
     "browser-extension-security": {
       "q": "瀏覽器擴充功能能讀取我的筆記嗎？",
       "a": [
         "不能。擴充功能從不持有開啟你筆記的金鑰。它會在每則擷取內容離開你的瀏覽器之前先加以鎖上，再由你的某個 App 在下次同步時把它變成筆記。",
-        "如果你開啟登入資訊功能，擴充功能能看到你的登入資訊和其中儲存的密碼金鑰、卡片、SSH 金鑰的公開部分、書籤，以及你已解鎖的標籤和資料夾名稱（資料夾名稱為 Pro 功能），但絕不會看到筆記的文字，也絕不會看到 SSH 私密金鑰。這些資料由你為擴充功能另外設定的 PIN 碼或通行碼保護，與 App 的分開。30 天內輸入錯誤 10 次後，瀏覽器就會被中斷連線，所以無法靠猜測打開你瀏覽器的副本。登入資訊會在電腦沒有任何鍵盤或滑鼠輸入，且達到你在擴充功能中選擇的時間後鎖定（若不更改，則為 15 分鐘），最晚 7 天後鎖定，且瀏覽器關閉時一律鎖定。詳情請見我們的[威脅模型](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)。"
+        "如果你開啟登入資訊功能，擴充功能能看到你的登入資訊和其中儲存的密碼金鑰、卡片、SSH 金鑰的公開部分、書籤，以及你已解鎖的標籤和資料夾名稱（資料夾名稱為 Pro 功能），但絕不會看到筆記的文字，也絕不會看到 SSH 私密金鑰。這些資料由你為擴充功能另外設定的 PIN 碼或通行碼保護，與 App 的分開。30 天內輸入錯誤 10 次後，瀏覽器就會被中斷連線，所以無法靠猜測打開你瀏覽器的副本。登入資訊會在電腦沒有任何鍵盤或滑鼠輸入，且達到你在擴充功能中選擇的時間後鎖定（若不更改，則為 15 分鐘），最晚 7 天後鎖定，且瀏覽器關閉時一律鎖定。詳情請見我們的[威脅模型](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)。"
       ]
     },
     "contacts": {
@@ -636,7 +636,7 @@
     "ask-an-ai": {
       "q": "我可以用自己的 AI 代理來取得 PrivacyNotes 的協助嗎？",
       "a": [
-        "可以，說明中心就是為此而做的。每一則解答都發布在 [llms-full.txt](https://privacynotes.app/llms-full.txt) 這一個純文字檔裡，助理一次就能讀完。任何說明頁面底部的方塊都能複製一段現成的提示詞：貼到 ChatGPT、Claude、Gemini 或你原本就在用的助理，再用你自己的語言發問。",
+        "可以，說明中心就是為此而做的。每一則解答都發布在 [llms-full.txt](http://localhost:5173/llms-full.txt) 這一個純文字檔裡，助理一次就能讀完。任何說明頁面底部的方塊都能複製一段現成的提示詞：貼到 ChatGPT、Claude、Gemini 或你原本就在用的助理，再用你自己的語言發問。",
         "把你導向你本來就信任的工具，我們就完全不會涉入，也永遠不會知道你問了什麼。若我們自己做聊天機器人，你的問題就會落在我們的伺服器上，而關於筆記軟體的問題往往夾帶著筆記內容。這和 App 本身是兩回事，App 絕不會把你的筆記送給 AI（[詳情](/tw/help/no-ai)）。",
         "絕對不要把復原助憶詞、PIN 碼或筆記內文貼給助理。任何解答都不需要這些，複製的提示詞也會要求助理拒絕，而你在別人聊天框裡輸入的東西，就已經離開你的裝置了。"
       ]
@@ -674,8 +674,8 @@
     "passkey-sign-in": {
       "q": "我可以用密碼金鑰登入 PrivacyNotes 嗎？",
       "a": [
-        "可以。在瀏覽器中開啟 [use.privacynotes.app](https://use.privacynotes.app)，密碼金鑰可以取代在新裝置上輸入[復原助憶詞](/tw/help/phrase-vs-password)。請選擇「助憶詞登入」，再選擇「使用密碼金鑰登入」。你的密碼金鑰應用程式會要求你驗證指紋、臉部或裝置密碼，接著登入流程就和輸入助憶詞一樣繼續，所以[雙因素登入](/tw/help/enable-2fa)仍然會要求輸入代碼。",
-        "請先在你已登入的瀏覽器中新增密碼金鑰：前往「設定 > 安全性 > 2FA / 密碼金鑰」，選擇「新增密碼金鑰」。如果你設定了 PIN 碼或通行碼，會要求你輸入；如果已開啟 2FA，還需要目前的 2FA 代碼。請把它存放在 PrivacyNotes 之外（你的裝置、安全金鑰或另一個密碼金鑰應用程式）- PrivacyNotes 瀏覽器擴充功能會略過 use.privacynotes.app，所以你不會把登入用的密碼金鑰鎖在自己的保險庫裡。最多可以新增 10 個。你的助憶詞仍然照常可以使用。",
+        "可以。在瀏覽器中開啟 [localhost:5173](http://localhost:5173)，密碼金鑰可以取代在新裝置上輸入[復原助憶詞](/tw/help/phrase-vs-password)。請選擇「助憶詞登入」，再選擇「使用密碼金鑰登入」。你的密碼金鑰應用程式會要求你驗證指紋、臉部或裝置密碼，接著登入流程就和輸入助憶詞一樣繼續，所以[雙因素登入](/tw/help/enable-2fa)仍然會要求輸入代碼。",
+        "請先在你已登入的瀏覽器中新增密碼金鑰：前往「設定 > 安全性 > 2FA / 密碼金鑰」，選擇「新增密碼金鑰」。如果你設定了 PIN 碼或通行碼，會要求你輸入；如果已開啟 2FA，還需要目前的 2FA 代碼。請把它存放在 PrivacyNotes 之外（你的裝置、安全金鑰或另一個密碼金鑰應用程式）- PrivacyNotes 瀏覽器擴充功能會略過 localhost:5173，所以你不會把登入用的密碼金鑰鎖在自己的保險庫裡。最多可以新增 10 個。你的助憶詞仍然照常可以使用。",
         "支援 WebAuthn PRF 擴充功能的密碼金鑰應用程式，只要點一下就能登入。不支援 PRF 的密碼金鑰應用程式，會要求你在新增密碼金鑰時設定一次密碼金鑰密碼，並在新裝置上觸碰密碼金鑰之後輸入。密碼金鑰密碼無法重設：如果忘記，請用復原助憶詞登入、移除那個密碼金鑰，再新增一個。",
         "在兩種模式下，你的助憶詞都是在你的裝置上，以只存放於你的密碼金鑰應用程式中的祕密（設定後還包括你的密碼金鑰密碼）加密。這兩種祕密都不會離開你的裝置。請把密碼金鑰和任何密碼金鑰密碼放在只有你能開啟的地方。"
       ]
@@ -891,7 +891,7 @@
       "q": "PrivacyNotes 如何處理 GDPR 與我的資料權利？",
       "a": [
         "主要是靠盡量少握有東西。用助憶詞註冊，檔案上就沒有姓名、電子郵件或身分可供索取：你的資料是一組隨機公鑰底下的密文，[存放在瑞士蘇黎世與歐盟](/tw/help/data-location)。用 Google、Apple 或 GitHub 登入，則該登入的電子郵件與帳號 ID 會與那把金鑰相連。付款資料留在 [Paddle](https://www.paddle.com)、Apple 或 Google 那裡；我們只保留授予與還原購買所需的訂單與訂閱紀錄。",
-        "多數權利都能自助完成，不需要填任何申請表：查閱與可攜性是「設定 > 轉移」（[以開放格式完整匯出](/tw/help/export)），刪除是「設定 > 帳號 > 刪除帳號與資料…」（部分帳務與安全紀錄會保留，[看看刪除會移除什麼](/tw/help/delete-account)），更正則是編輯你的筆記。正式版本，包括任何應用程式本身做不到的事該如何聯絡我們，都寫在[隱私政策](https://lifetimelabs.dev/privacy/)裡。"
+        "多數權利都能自助完成，不需要填任何申請表：查閱與可攜性是「設定 > 轉移」（[以開放格式完整匯出](/tw/help/export)），刪除是「設定 > 帳號 > 刪除帳號與資料…」（部分帳務與安全紀錄會保留，[看看刪除會移除什麼](/tw/help/delete-account)），更正則是編輯你的筆記。正式版本，包括任何應用程式本身做不到的事該如何聯絡我們，都寫在[隱私政策](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md)裡。"
       ]
     },
     "referral-links": {
@@ -906,7 +906,7 @@
       "q": "我付了 Pro 的錢，卻沒有生效，該怎麼辦？",
       "a": [
         "先等一分鐘，然後重新載入應用程式。結帳後應用程式會輪詢約 20 秒並自行解鎖，而重新載入會在啟動時重新檢查 Pro 狀態。[加密貨幣付款](/tw/help/pay-with-crypto)需要更久，橫幅會顯示進度。如果款項已經入帳、開通卻慢了半拍，就會出現橫幅寫著「已收到款項，但 Pro 開通比平常慢」，這個狀態幾乎在所有情況下都會自行化解。[在商店版本裡](/tw/help/store-purchases)，驗證失敗的購買會在你重新啟動應用程式時重試，而在 Android 上，始終無法開通的購買，Google Play 會在 3 天內自動退款。",
-        "還是鎖著？這幾乎永遠是帳號不符：Pro 附著在購買當下登入的那個帳號上，所以換一組助憶詞，或用 Google、Apple 或 GitHub 登入而不是你的助憶詞保險庫，都是不同的帳號。在當初購買的那部裝置上，比對「設定 > ID & Sync」裡的帳號 ID。如果真的卡住了，請[回報](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues)，並附上那組帳號 ID：它能辨識這筆購買，卻不會透露你筆記的任何內容。"
+        "還是鎖著？這幾乎永遠是帳號不符：Pro 附著在購買當下登入的那個帳號上，所以換一組助憶詞，或用 Google、Apple 或 GitHub 登入而不是你的助憶詞保險庫，都是不同的帳號。在當初購買的那部裝置上，比對「設定 > ID & Sync」裡的帳號 ID。如果真的卡住了，請[回報](https://github.com/uri-travoski/my-notes/issues)，並附上那組帳號 ID：它能辨識這筆購買，卻不會透露你筆記的任何內容。"
       ]
     },
     "manage-storage-addon": {
@@ -1040,7 +1040,7 @@
     "shared-computer": {
       "q": "我可以在共用或公用電腦上使用 PrivacyNotes 嗎？",
       "a": [
-        "可以。開啟網頁版 App https://use.privacynotes.app，用你的復原助憶詞登入，並在繼續之前取消勾選 **信任此裝置**。瀏覽器就只會在該分頁保留登入狀態：關閉分頁或視窗就會登出，下次造訪時會再次要求完整的助憶詞。不需要安裝任何東西，也不必隨身帶 USB 隨身碟。",
+        "可以。開啟網頁版 App http://localhost:5173，用你的復原助憶詞登入，並在繼續之前取消勾選 **信任此裝置**。瀏覽器就只會在該分頁保留登入狀態：關閉分頁或視窗就會登出，下次造訪時會再次要求完整的助憶詞。不需要安裝任何東西，也不必隨身帶 USB 隨身碟。",
         "你的筆記在這台電腦上是加密的，而能打開它們的助憶詞會隨分頁一起消失。應用程式鎖定和生物辨識解鎖在那裡維持關閉，因為兩者都會在裝置上保留一份受保護的助憶詞副本。這個核取方塊只在你用[復原助憶詞](/tw/help/lost-phrase)登入時才會出現：用 Google、Apple 或 GitHub 登入一律會信任該裝置。用完後請登出，這也會清除該瀏覽器上筆記的加密副本。在你自己的裝置上，保持勾選就能維持登入。"
       ]
     },
@@ -1084,7 +1084,7 @@
       "q": "我要怎麼確認下載到的 app 是正版？",
       "a": [
         "我們釋出的每一個組建都有簽章，而你的作業系統在執行任何東西之前都會檢查那個簽章。macOS 組建由 Apple 簽章並公證。Windows 安裝檔帶著 Authenticode 簽章，你可以在內容 > 數位簽章裡讀到。Android 的 APK 用我們自己的金鑰簽章，所以 Android 會拒絕任何不是來自我們的更新。iPhone 和 iPad 版由 Apple 簽章，也只能透過 App Store 安裝。[桌面版 app 同樣會擋掉更新](/tw/help/desktop-updates)，只要它沒有用我們的金鑰簽章。",
-        "只從 PrivacyNotes.app，或從列有每個版本的 [GitHub 發行頁](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases)下載。真正算數的檢查是簽章，而且由你的系統代勞：簽章是拿一把根本不在我們網站上的金鑰去核對的，所以被換掉的檔案過不了那一關，不管旁邊的網頁寫了什麼。"
+        "只從 PrivacyNotes.app，或從列有每個版本的 [GitHub 發行頁](https://github.com/uri-travoski/my-notes/releases)下載。真正算數的檢查是簽章，而且由你的系統代勞：簽章是拿一把根本不在我們網站上的金鑰去核對的，所以被換掉的檔案過不了那一關，不管旁邊的網頁寫了什麼。"
       ]
     },
     "family-sharing": {
@@ -1173,7 +1173,7 @@
       "q": "可以自己做佈景主題嗎？",
       "a": [
         "可以，需要 Pro。打開設定 > 外觀，選擇 **新增佈景主題**。挑好六種顏色（背景、側邊欄、邊框、文字、淡化文字和強調色），其餘的由應用程式建議，面板後方的應用程式會即時顯示你的佈景主題。對比檢查會標出難以閱讀的文字，並提供 **全部修正**。所有檢查都通過後，就能儲存。",
-        "每張佈景主題卡片的選單都有 **複製代碼**，可以把佈景主題複製成一段簡短的文字代碼，傳給任何人；**貼上佈景主題代碼** 則能加入你收到的代碼。[你可以為淺色模式和深色模式各選一個佈景主題](/tw/help/appearance)；用卡片選單中的 **加入最愛**，每種模式最多可把三個佈景主題放進頁尾的 **設計** 按鈕；你做的佈景主題會同步到你所有的裝置。在[佈景主題頁面](https://privacynotes.app/themes)可以找到更多，也能在那裡提交你自己的作品。在 [Ninja](/tw/help/ninja) 輸入佈景主題的名稱，例如 `frost`，就能切換過去；輸入 `佈景主題` 則能看到全部。「Default」佈景主題是免費的，其他佈景主題都需要 Pro。"
+        "每張佈景主題卡片的選單都有 **複製代碼**，可以把佈景主題複製成一段簡短的文字代碼，傳給任何人；**貼上佈景主題代碼** 則能加入你收到的代碼。[你可以為淺色模式和深色模式各選一個佈景主題](/tw/help/appearance)；用卡片選單中的 **加入最愛**，每種模式最多可把三個佈景主題放進頁尾的 **設計** 按鈕；你做的佈景主題會同步到你所有的裝置。在[佈景主題頁面](http://localhost:5173/themes)可以找到更多，也能在那裡提交你自己的作品。在 [Ninja](/tw/help/ninja) 輸入佈景主題的名稱，例如 `frost`，就能切換過去；輸入 `佈景主題` 則能看到全部。「Default」佈景主題是免費的，其他佈景主題都需要 Pro。"
       ]
     },
     "note-font": {
@@ -1232,7 +1232,7 @@
       "q": "什麼是 Zen 模式？",
       "a": [
         "Zen 模式會隱藏你正在寫的筆記以外的一切：側邊欄、清單和頁尾，工具列一開始也會隱藏。已開啟的分頁會留在上方。在 Mac 上按 Cmd+Shift+F，在 Windows 和 Linux 上按 Ctrl+Shift+F，或點一下頁尾的 **Zen 模式**，也可以在空白處按右鍵並選擇 **Zen 模式**。",
-        "按 Esc、再按一次同樣的按鍵，或點筆記上方的 **離開 Zen**，就能回來。**顯示格式工具列** 可以讓你留在 Zen 模式中，同時叫回工具列。Zen 模式是 Pro 功能，[示範版](https://try.privacynotes.app)讓你不用帳號就能試用。"
+        "按 Esc、再按一次同樣的按鍵，或點筆記上方的 **離開 Zen**，就能回來。**顯示格式工具列** 可以讓你留在 Zen 模式中，同時叫回工具列。Zen 模式是 Pro 功能，[示範版](http://localhost:5173/?demo=1)讓你不用帳號就能試用。"
       ]
     },
     "date-format": {
@@ -1478,7 +1478,7 @@
       "q": "怎麼更新桌面應用程式？",
       "a": [
         "你不需要動手。Mac 和 Windows 的應用程式以及 Linux AppImage，會在啟動時、開啟期間每 4 小時一次，以及你重新上線或回到視窗時檢查更新，並在背景下載。接著會出現 **有可用更新** 的通知，點 **重新啟動** 完成更新，點 **Changelog** 查看新內容。你也可以在「設定 > 關於」中點 **檢查更新** 立即檢查。",
-        "Linux 的 .deb 套件要透過重新下載來更新：它的通知會提供 **下載**，開啟[下載區](https://privacynotes.app/tw#downloads)，你再把新套件安裝在舊套件之上。版本太舊、無法安全同步的 .deb 會暫停同步，直到你更新為止。如果你在 Windows 上用 Scoop 安裝，我們建議改用 winget，因為這樣應用程式會自行更新。通知中有 **複製指令** 可以複製 `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`：請關閉應用程式，再把指令貼到 PowerShell。你的筆記和設定會留在裝置上。在 Mac 上，Homebrew 不需要執行升級指令，因為應用程式會自行更新。"
+        "Linux 的 .deb 套件要透過重新下載來更新：它的通知會提供 **下載**，開啟[下載區](http://localhost:5173/tw#downloads)，你再把新套件安裝在舊套件之上。版本太舊、無法安全同步的 .deb 會暫停同步，直到你更新為止。如果你在 Windows 上用 Scoop 安裝，我們建議改用 winget，因為這樣應用程式會自行更新。通知中有 **複製指令** 可以複製 `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`：請關閉應用程式，再把指令貼到 PowerShell。你的筆記和設定會留在裝置上。在 Mac 上，Homebrew 不需要執行升級指令，因為應用程式會自行更新。"
       ]
     }
   }

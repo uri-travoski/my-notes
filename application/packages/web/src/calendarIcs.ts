@@ -111,7 +111,7 @@ function eventOf(n: LocalNote, usedUids: Set<string>, now: Date): string | null 
 
   const source = n.trackers?.[SOURCE_IDENTITY_KEY] as { uid?: unknown; rid?: unknown } | undefined;
   let uid = typeof source?.uid === 'string' && source.uid && source.rid === undefined ? source.uid : '';
-  if (!uid || usedUids.has(uid)) uid = `${n.id}@privacynotes.app`;
+  if (!uid || usedUids.has(uid)) uid = `${n.id}@mynotes.local`;
   usedUids.add(uid);
 
   const summary = hidden ? i18n.t('importExport:export.calendarPrivate') : deriveDisplayTitle(n);

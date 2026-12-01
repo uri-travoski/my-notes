@@ -190,8 +190,8 @@ Pon un lugar en una nota con **Insertar** > **Ubicación**. El mapa viene de nue
 
 Hay dos tipos, y se ven distintos a propósito.
 
-- Un enlace web abre un sitio: [privacynotes.app](https://privacynotes.app/es)
-- Un enlace web puede llevar texto emergente. Pasa el puntero sobre [este](https://privacynotes.app/es/help "Nuestras páginas de ayuda") y espera.
+- Un enlace web abre un sitio: [localhost:5173](http://localhost:5173/es)
+- Un enlace web puede llevar texto emergente. Pasa el puntero sobre [este](http://localhost:5173/es/help "Nuestras páginas de ayuda") y espera.
 - Un enlace de nota abre otra de tus notas: [[Cómo se protegen tus notas]]
 
 Los dos tienen botón en la barra. La cadena hace un enlace web. Los corchetes hacen un enlace de nota: listan tus notas y eliges la que quieres. Escribir `[[` hace lo mismo.

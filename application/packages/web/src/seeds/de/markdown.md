@@ -190,8 +190,8 @@ Setz einen Ort in eine Notiz mit **Einfügen** > **Standort**. Die Karte kommt v
 
 Es gibt zwei Arten, und sie sehen absichtlich verschieden aus.
 
-- Ein Web-Link öffnet eine Seite: [privacynotes.app](https://privacynotes.app/de)
-- Ein Web-Link kann einen Tooltip-Text tragen. Zeig auf [diesen hier](https://privacynotes.app/de/help "Unsere Hilfeseiten") und warte kurz.
+- Ein Web-Link öffnet eine Seite: [localhost:5173](http://localhost:5173/de)
+- Ein Web-Link kann einen Tooltip-Text tragen. Zeig auf [diesen hier](http://localhost:5173/de/help "Unsere Hilfeseiten") und warte kurz.
 - Ein Notiz-Link öffnet eine andere deiner Notizen: [[Wie deine Notizen geschützt sind]]
 
 Beide haben einen Knopf in der Leiste. Die Kette macht einen Web-Link. Die Klammern machen einen Notiz-Link: Sie listen deine Notizen auf, und du wählst die gemeinte aus. `[[` zu tippen macht dasselbe.

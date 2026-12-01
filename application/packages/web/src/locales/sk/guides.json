@@ -580,7 +580,7 @@
           "h": "Umiestnenie údajov o polohe",
           "p": [
             "Denník zaznamenáva, kde sa záznam odohral. Miesto zaznamenané so súradnicami sa na konci záznamu v časti Places zmení na mapu a to prvé je aj vlastným miestom záznamu, na jeho čipe polohy.",
-            "Miesto, ktoré Denník iba pomenoval, nemá čo pripnúť, a preto sa zmení na odkaz, ktorý hľadá tento názov na OpenStreetMap. Mapy sa načítajú z nášho vlastného servera maps.privacynotes.app, keď záznam otvoríš. Odkaz na vyhľadávanie nič neodošle, kým naň neklikneš."
+            "Miesto, ktoré Denník iba pomenoval, nemá čo pripnúť, a preto sa zmení na odkaz, ktorý hľadá tento názov na OpenStreetMap. Mapy sa načítajú z nášho vlastného servera localhost:8080, keď záznam otvoríš. Odkaz na vyhľadávanie nič neodošle, kým naň neklikneš."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Export úloh z Microsoft To Do v troch krokoch",
           "p": [
-            "Microsoft To Do zatiaľ nemá vstavané tlačidlo na export, preto sme vytvorili bezplatný open source [exportér pre Microsoft To Do](https://todo.privacynotes.app), ktorý beží priamo v tvojom prehliadači vo Windowse, na Macu, v Linuxe aj v mobile."
+            "Microsoft To Do zatiaľ nemá vstavané tlačidlo na export, preto sme vytvorili bezplatný open source [exportér pre Microsoft To Do](http://localhost:5173), ktorý beží priamo v tvojom prehliadači vo Windowse, na Macu, v Linuxe aj v mobile."
           ],
           "steps": [
-            "Otvor [todo.privacynotes.app](https://todo.privacynotes.app) a klikni na **Sign in with Microsoft**.",
+            "Otvor [localhost:5173](http://localhost:5173) a klikni na **Sign in with Microsoft**.",
             "Povoľ prístup iba na čítanie (`Tasks.Read`), aby tvoj prehliadač mohol prečítať tvoje zoznamy bez toho, aby čokoľvek zmenil alebo odstránil.",
             "Klikni na **Fetch my Microsoft To Do data** a potom na **Download ZIP (recommended)**, čím uložíš svoje zoznamy, úlohy, podúlohy, poznámky a prílohy lokálne."
           ]

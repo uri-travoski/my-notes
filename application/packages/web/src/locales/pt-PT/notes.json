@@ -466,7 +466,7 @@
     "errorOff": "Os serviços de localização estão desativados neste telemóvel. Ativa-os nas Definições ou cola coordenadas.",
     "errorTimeout": "Não foi possível obter a tua localização. Tenta de novo ao ar livre ou cola coordenadas.",
     "saveFailed": "O local não foi guardado. Tenta de novo.",
-    "mapNotice": "Mapa do nosso próprio servidor, pela tua privacidade: maps.privacynotes.app",
+    "mapNotice": "Mapa do nosso próprio servidor, pela tua privacidade: localhost:8080",
     "mapLoading": "A carregar o mapa",
     "mapLabel": "Mapa de {{place}}",
     "mapFailed": "O mapa não pode ser mostrado aqui. Abre-o no OpenStreetMap.",

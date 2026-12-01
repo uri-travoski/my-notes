@@ -190,8 +190,8 @@ Bir nota **Ekle** > **Konum** ile bir yer koyun. Harita kendi sunucumuzdan gelir
 
 İki tür var ve bilerek farklı görünürler.
 
-- Web bağlantısı bir siteyi açar: [privacynotes.app](https://privacynotes.app/tr)
-- Web bağlantısı bir ipucu metni taşıyabilir. [Bunun](https://privacynotes.app/tr/help "Yardım sayfalarımız") üzerine gelin ve bekleyin.
+- Web bağlantısı bir siteyi açar: [localhost:5173](http://localhost:5173/tr)
+- Web bağlantısı bir ipucu metni taşıyabilir. [Bunun](http://localhost:5173/tr/help "Yardım sayfalarımız") üzerine gelin ve bekleyin.
 - Not bağlantısı başka bir notunuzu açar: [[Notlarınız nasıl korunuyor]]
 
 İkisinin de çubukta düğmesi var. Zincir web bağlantısı yapar. Köşeli parantezler not bağlantısı yapar: notlarınızı listeler, siz de kastettiğinizi seçersiniz. `[[` yazmak da aynı şeyi yapar.

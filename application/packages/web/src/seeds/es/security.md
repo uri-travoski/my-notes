@@ -36,17 +36,17 @@ Las dos últimas son de cero conocimiento: en nuestro servidor no existe ninguna
 
 ## Compruébalo tú mismo
 
-[Instrucciones detalladas de verificación en GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Instrucciones detalladas de verificación en GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Abre la pestaña de red de tu navegador y luego edita una nota. Mira lo que recibimos: un bloque de texto ilegible.
 - [ ] Lee el código de cifrado. Es público y bastante corto como para leerlo de una sentada.
 
 | Qué | Dónde |
 | --- | --- |
-| El cifrado en sí | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Qué recibe nuestro servidor | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Qué puede y qué no puede hacer un atacante | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Cómo informar de un fallo | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| El cifrado en sí | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Qué recibe nuestro servidor | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Qué puede y qué no puede hacer un atacante | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Cómo informar de un fallo | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Una sola cerradura lo cubre todo
 > Notas, entradas de diario, marcadores, elementos de la bóveda y archivos adjuntos se cifran igual. [[La mudanza]] muestra cómo traer cada uno.

@@ -580,7 +580,7 @@
           "h": "Waar je locaties belanden",
           "p": [
             "Dagboek legt vast waar een item plaatsvond. Een plek die het met coördinaten heeft vastgelegd, wordt een kaart in een onderdeel \"Places\" onderaan het item, en de eerste is ook de eigen locatie van het item, op de locatiechip.",
-            "Een plek die Dagboek alleen een naam gaf, heeft niets om vast te pinnen, dus wordt een link die op OpenStreetMap naar die naam zoekt. De kaarten laden van onze eigen server, maps.privacynotes.app, wanneer je het item opent. Een zoeklink verstuurt niets totdat je erop klikt."
+            "Een plek die Dagboek alleen een naam gaf, heeft niets om vast te pinnen, dus wordt een link die op OpenStreetMap naar die naam zoekt. De kaarten laden van onze eigen server, localhost:8080, wanneer je het item opent. Een zoeklink verstuurt niets totdat je erop klikt."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Je Microsoft To Do-taken in drie stappen exporteren",
           "p": [
-            "Microsoft To Do heeft nog geen ingebouwde exportknop, dus hebben we een gratis, open source [Microsoft To Do-exporter](https://todo.privacynotes.app) gebouwd die rechtstreeks in je browser draait op Windows, Mac, Linux en mobiel."
+            "Microsoft To Do heeft nog geen ingebouwde exportknop, dus hebben we een gratis, open source [Microsoft To Do-exporter](http://localhost:5173) gebouwd die rechtstreeks in je browser draait op Windows, Mac, Linux en mobiel."
           ],
           "steps": [
-            "Open [todo.privacynotes.app](https://todo.privacynotes.app) en klik op **Sign in with Microsoft**.",
+            "Open [localhost:5173](http://localhost:5173) en klik op **Sign in with Microsoft**.",
             "Geef alleen-lezentoegang (`Tasks.Read`) zodat je browser je lijsten kan lezen zonder iets te wijzigen of te verwijderen.",
             "Klik op **Fetch my Microsoft To Do data** en daarna op **Download ZIP (recommended)** om je lijsten, taken, subtaken, notities en bijlagen lokaal op te slaan."
           ]

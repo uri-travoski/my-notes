@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Bu tarayıcıyı bağlayın",
-    "step1": "Bu bilgisayarda PrivacyNotes'u veya use.privacynotes.app adresini açın.",
+    "step1": "Bu bilgisayarda PrivacyNotes'u veya localhost:5173 adresini açın.",
     "step2": "Ayarlar > Uzantı bölümünü açın ve Kod oluştur'u seçin.",
     "step3": "Kodu buraya yapıştırın.",
     "codeLabel": "Uygulamadan alınan kod",

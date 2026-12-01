@@ -247,7 +247,7 @@
     "retired": "İfadeniz değişmeden önce oluşturuldu. Kaldırıp yeniden ekleyin.",
     "tooMany": "Giriş için {{count}} geçiş anahtarınız var. Yenisini eklemek için birini kaldırın.",
     "failed": "Geçiş anahtarı eklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
-    "appsOnly": "Geçiş anahtarlarını tarayıcınızda use.privacynotes.app adresinden ekleyin. Uygulamalarda bunlarla giriş yapma daha sonra gelecek.",
+    "appsOnly": "Geçiş anahtarlarını tarayıcınızda localhost:5173 adresinden ekleyin. Uygulamalarda bunlarla giriş yapma daha sonra gelecek.",
     "empty": "Henüz geçiş anahtarı yok.",
     "loadFailed": "Geçiş anahtarlarınız yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "removeFailed": "Geçiş anahtarı kaldırılamadı. Bağlantınızı kontrol edip tekrar deneyin.",

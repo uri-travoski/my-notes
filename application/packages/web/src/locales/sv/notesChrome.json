@@ -7,7 +7,7 @@
     "conflict": "En av dina anteckningar har en synkkonflikt som behöver ditt beslut. Lös den i dialogrutan och försök igen."
   },
   "moveScreen": {
-    "title": "Appen har flyttat till use.privacynotes.app",
+    "title": "Appen har flyttat till localhost:5173",
     "bodySignIn": "Logga in där med din återställningsfras eller via ”{{scanQr}}”. Den här enheten synkar först, så alla dina anteckningar väntar på dig där, och inget raderas här.",
     "openNotes": "Öppna dina anteckningar här en gång för att fixa det",
     "showPhrase": "Visa min återställningsfras",

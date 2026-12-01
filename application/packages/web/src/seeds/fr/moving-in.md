@@ -24,7 +24,7 @@ Tout commence au même endroit : **Paramètres > Transfert**.
 - [ ] Dépose le fichier n'importe où dans cette fenêtre
 - [ ] Ouvre cinq notes qui comptent pour toi et vérifie-les
 
-Nos guides d'import sont ici : [privacynotes.app/fr/help](https://privacynotes.app/fr/help)
+Nos guides d'import sont ici : [privacynotes.app/fr/help](http://localhost:5173/fr/help)
 
 > [!tip] Garde l'ancien export un mois
 > Importe-le, utilise l'application quelques semaines, puis supprime le fichier. Rien ne presse, et essayer ne peut rien te faire perdre.
@@ -43,14 +43,14 @@ Une entrée de journal contient plus que du texte. Au-dessus de la zone d'écrit
 - [ ] Exporte les signets de ton navigateur dans un fichier `.html`
 - [ ] Importe ce fichier : **Paramètres > Transfert > Importer > Signets du navigateur**
 
-Tu peux aussi coller un lien dans une note vide. Le titre et l'icône du site arrivent tout seuls : [privacynotes.app/fr/help/import/browser-bookmarks](https://privacynotes.app/fr/help/import/browser-bookmarks)
+Tu peux aussi coller un lien dans une note vide. Le titre et l'icône du site arrivent tout seuls : [privacynotes.app/fr/help/import/browser-bookmarks](http://localhost:5173/fr/help/import/browser-bookmarks)
 
 ## Mots de passe
 
 - [ ] Importe un fichier `.json` Bitwarden, ou le `.csv` de mots de passe de ton navigateur
 - [ ] **Supprime ce fichier juste après**
 
-Comment importer les mots de passe du navigateur : [privacynotes.app/fr/help/import/browser-passwords](https://privacynotes.app/fr/help/import/browser-passwords)
+Comment importer les mots de passe du navigateur : [privacynotes.app/fr/help/import/browser-passwords](http://localhost:5173/fr/help/import/browser-passwords)
 
 > [!warning] Un export de mots de passe est en clair
 > Qui ouvre ce fichier lit tous les mots de passe qu'il contient. Importe-le, vérifie le **Coffre**, puis supprime le fichier et vide ta corbeille.

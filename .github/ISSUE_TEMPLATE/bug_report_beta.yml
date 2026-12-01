@@ -1,16 +1,16 @@
 name: Bug report (beta)
-description: Something is broken on beta.privacynotes.app
+description: Something is broken on your self-hosted/local build
 title: "[Beta]: "
 labels: [bug, beta]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing the beta. Quick heads up before you paste a screenshot: this is a
+        Thanks for testing! Quick heads up before you paste a screenshot: this is a
         notes app, so a screenshot usually has your notes in it. Crop or blur them. Never post
         your recovery phrase.
 
-        If the same bug also happens at [use.privacynotes.app](https://use.privacynotes.app),
+        If the same bug also happens on [localhost:5173](http://localhost:5173),
         use the normal bug report instead.
 
   - type: textarea

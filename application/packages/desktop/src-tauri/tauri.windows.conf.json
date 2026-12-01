@@ -3,7 +3,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://releases.privacynotes.app/u2/{{target}}-{{arch}}/latest.json"
+        "https://github.com/uri-travoski/my-notes/releases/latest/download/latest.json"
       ]
     }
   }

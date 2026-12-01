@@ -466,7 +466,7 @@
     "errorOff": "La localización está desactivada en este teléfono. Actívala en Ajustes, o pega coordenadas.",
     "errorTimeout": "No pudimos obtener tu ubicación. Vuelve a intentarlo al aire libre, o pega coordenadas.",
     "saveFailed": "El lugar no se guardó. Vuelve a intentarlo.",
-    "mapNotice": "Mapa de nuestro propio servidor, por tu privacidad: maps.privacynotes.app",
+    "mapNotice": "Mapa de nuestro propio servidor, por tu privacidad: localhost:8080",
     "mapLoading": "Cargando el mapa",
     "mapLabel": "Mapa de {{place}}",
     "mapFailed": "El mapa no se puede mostrar aquí. Ábrelo en OpenStreetMap.",

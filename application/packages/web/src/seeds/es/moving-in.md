@@ -24,7 +24,7 @@ Todas empiezan en el mismo sitio: **Ajustes > Transferencia**.
 - [ ] Suelta el archivo en cualquier parte de esta ventana
 - [ ] Abre cinco notas que te importen y compruébalas
 
-Nuestras guías de importación están aquí: [privacynotes.app/es/help](https://privacynotes.app/es/help)
+Nuestras guías de importación están aquí: [privacynotes.app/es/help](http://localhost:5173/es/help)
 
 > [!tip] Guarda la exportación anterior un mes
 > Impórtala, usa la aplicación unas semanas y luego borra el archivo. No hay prisa, y no puedes perder nada por intentarlo.
@@ -43,14 +43,14 @@ Una entrada de diario guarda algo más que texto. Encima del área de escritura 
 - [ ] Exporta los marcadores de tu navegador como archivo `.html`
 - [ ] Importa ese archivo: **Ajustes > Transferencia > Importar > Marcadores del navegador**
 
-También puedes pegar un enlace en una nota vacía. El título y el icono del sitio llegan solos: [privacynotes.app/es/help/import/browser-bookmarks](https://privacynotes.app/es/help/import/browser-bookmarks)
+También puedes pegar un enlace en una nota vacía. El título y el icono del sitio llegan solos: [privacynotes.app/es/help/import/browser-bookmarks](http://localhost:5173/es/help/import/browser-bookmarks)
 
 ## Contraseñas
 
 - [ ] Importa un archivo `.json` de Bitwarden, o el `.csv` de contraseñas de tu navegador
 - [ ] **Borra ese archivo justo después**
 
-Cómo importar las contraseñas del navegador: [privacynotes.app/es/help/import/browser-passwords](https://privacynotes.app/es/help/import/browser-passwords)
+Cómo importar las contraseñas del navegador: [privacynotes.app/es/help/import/browser-passwords](http://localhost:5173/es/help/import/browser-passwords)
 
 > [!warning] Una exportación de contraseñas es texto plano
 > Quien abra ese archivo lee todas las contraseñas que contiene. Impórtalo, comprueba la **Bóveda**, y luego borra el archivo y vacía la papelera.

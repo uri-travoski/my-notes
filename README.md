@@ -9,26 +9,25 @@
 **Notes, tasks, and journal, encrypted on your device.**<br>
 Your 12-word phrase is your identity and your key. With a phrase sign-up there is no email, no password and no account to leak.
 
-[**Website**](https://privacynotes.app/en) &nbsp;·&nbsp; [**Try it, no account**](https://try.privacynotes.app) &nbsp;·&nbsp; [**Verify it yourself**](VERIFY.md) &nbsp;·&nbsp; [**Security**](SECURITY.md) &nbsp;·&nbsp; [**Threat model**](THREAT_MODEL.md)
+[**Local Web App**](http://localhost:5173/en) &nbsp;·&nbsp; [**Try it, no account**](http://localhost:5173/?demo=1) &nbsp;·&nbsp; [**Verify it yourself**](VERIFY.md) &nbsp;·&nbsp; [**Security**](SECURITY.md) &nbsp;·&nbsp; [**Threat model**](THREAT_MODEL.md)
 
-Signed apps for [**macOS**](https://privacynotes.app/en#downloads), [**Windows**](https://privacynotes.app/en#downloads), [**Linux**](https://privacynotes.app/en#downloads), [**Android**](https://privacynotes.app/en#downloads) and [**iOS**](https://apps.apple.com/app/id6785958812), or run it in the browser.
+Signed & self-hosted builds for [**macOS**](https://github.com/uri-travoski/my-notes/releases), [**Windows**](https://github.com/uri-travoski/my-notes/releases), [**Linux**](https://github.com/uri-travoski/my-notes/releases), [**Android**](https://github.com/uri-travoski/my-notes/releases) and [**iOS**](https://github.com/uri-travoski/my-notes/releases), or run locally in the browser (`http://localhost:5173`).
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-1E40AF.svg)](LICENSE)
 [![Encryption](https://img.shields.io/badge/Encryption-XChaCha20--Poly1305-10B981.svg)](crypto/crypto.ts)
-[![Release](https://img.shields.io/github/v/release/LifetimeLabsHQ/PrivacyNotes.app)](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases)
-[![Stars](https://img.shields.io/github/stars/LifetimeLabsHQ/PrivacyNotes.app)](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/stargazers)
-[![GitGem](https://gitgem.org/api/badge/github/LifetimeLabsHQ/PrivacyNotes.app.svg)](https://gitgem.org/github/LifetimeLabsHQ/PrivacyNotes.app)
+[![Release](https://img.shields.io/github/v/release/uri-travoski/my-notes)](https://github.com/uri-travoski/my-notes/releases)
+[![Stars](https://img.shields.io/github/stars/uri-travoski/my-notes)](https://github.com/uri-travoski/my-notes/stargazers)
 
 <br>
 
-<a href="https://try.privacynotes.app">
+<a href="http://localhost:5173/?demo=1">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/app-dark.webp">
-  <img src="assets/app.webp" alt="The PrivacyNotes app" width="820">
+  <img src="assets/app.webp" alt="The My Notes app" width="820">
 </picture>
 </a>
 
-<em>This screenshot is a link. It opens the <a href="https://try.privacynotes.app">live demo</a> in your browser:<br>
+<em>This screenshot is a link. It opens the <a href="http://localhost:5173/?demo=1">local demo</a> in your browser:<br>
 no account and nothing synced: the real app, whose notes stay in this browser,<br>unencrypted, until the demo opens here again.</em>
 
 <br>
@@ -46,11 +45,8 @@ No title, no body, no tags. Just bytes that only your phrase opens.</em>
 
 <br>
 
-<a href="https://privacytools.io/app/privacynotes">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://privacytools.io/stats/privacynotes.dark.svg">
-    <img src="https://privacytools.io/stats/privacynotes.light.svg" alt="PrivacyNotes GitHub stats on PrivacyTools.io" width="100%">
-  </picture>
+<a href="https://github.com/uri-travoski/my-notes/releases">
+  <strong>Download Releases &amp; Installers on GitHub</strong>
 </a>
 
 </div>
@@ -170,9 +166,9 @@ A sign-up with Google, Apple or GitHub preselects custodial mode: your phrase is
 
 ## Security contact
 
-Found a flaw in the crypto, the derivation, or the client? [**Report it privately on GitHub**](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new) rather than opening a public issue, so it can be fixed before it is public. A private report there reaches us fastest and keeps the whole exchange in one place.
+Found a flaw in the crypto, the derivation, or the client? [**Report it privately on GitHub**](https://github.com/uri-travoski/my-notes/security/advisories/new) rather than opening a public issue, so it can be fixed before it is public. A private report there reaches us fastest and keeps the whole exchange in one place.
 
-If you cannot use GitHub, email **sec@lifetimelabs.dev** as a backup. That address is also published in our [security.txt](https://privacynotes.app/.well-known/security.txt) on our own domain, so you can confirm it is really us. If a fix needs coordination we will work with you on timing before disclosure. There is no paid bounty program yet.
+Details are also published in our local [security.txt](http://localhost:5173/.well-known/security.txt) (`/.well-known/security.txt`). If a fix needs coordination we will work with you on timing before disclosure.
 
 **No third-party audit has been performed yet.** The first serious spend out of revenue is one, with Cure53 as the target firm.
 
@@ -241,8 +237,8 @@ The name PrivacyNotes, the wordmark and the icon are not part of that grant. A f
 
 <img src="assets/icon.svg" alt="The PrivacyNotes app icon" width="64" height="64">
 
-Writing about PrivacyNotes? The square app icon is [`assets/icon.svg`](assets/icon.svg), and the full brand kit, with lockups and usage rules, is at [privacynotes.app/brand](https://privacynotes.app/brand). [NOTICE.md](NOTICE.md) says what the license grant does not cover.
+Writing about My Notes? The square app icon is [`assets/icon.svg`](assets/icon.svg), and the brand assets page is served locally at [localhost:5173/brand](http://localhost:5173/brand). [NOTICE.md](NOTICE.md) says what the license grant does not cover.
 
 A note on the earlier MIT releases of the encryption files is in [`crypto/README.md`](crypto/README.md).
 
-The app is built on other open source software. Every package, font and crate it includes, each with its license, is listed at [privacynotes.app/licenses](https://privacynotes.app/licenses).
+The app is built on other open source software. Every package, font and crate it includes, each with its license, is listed locally at [localhost:5173/licenses](http://localhost:5173/licenses).

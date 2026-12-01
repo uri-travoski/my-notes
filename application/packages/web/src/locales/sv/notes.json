@@ -466,7 +466,7 @@
     "errorOff": "Platstjänster är avstängda på den här telefonen. Slå på dem i Inställningar, eller klistra in koordinater.",
     "errorTimeout": "Vi kunde inte hämta din plats. Försök igen utomhus, eller klistra in koordinater.",
     "saveFailed": "Platsen sparades inte. Försök igen.",
-    "mapNotice": "Karta från vår egen server, för din integritet: maps.privacynotes.app",
+    "mapNotice": "Karta från vår egen server, för din integritet: localhost:8080",
     "mapLoading": "Läser in kartan",
     "mapLabel": "Karta över {{place}}",
     "mapFailed": "Kartan kan inte visas här. Öppna den i OpenStreetMap i stället.",

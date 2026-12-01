@@ -7,7 +7,7 @@
     "conflict": "Eine deiner Notizen hat einen Sync-Konflikt, der deine Entscheidung braucht. Löse ihn im Dialog und versuch es dann nochmal."
   },
   "moveScreen": {
-    "title": "Die App ist umgezogen auf use.privacynotes.app",
+    "title": "Die App ist umgezogen auf localhost:5173",
     "bodySignIn": "Melde dich dort mit deiner Wiederherstellungsphrase oder über \"{{scanQr}}\" an. Dieses Gerät synchronisiert zuerst, also warten alle deine Notizen dort auf dich, und hier wird nichts gelöscht.",
     "openNotes": "Öffne deine Notizen einmal hier, um das zu beheben",
     "showPhrase": "Meine Wiederherstellungsphrase anzeigen",

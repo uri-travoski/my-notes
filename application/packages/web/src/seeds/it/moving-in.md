@@ -24,7 +24,7 @@ Partono tutte dallo stesso posto: **Impostazioni > Trasferimento**.
 - [ ] Trascina il file in un punto qualsiasi di questa finestra
 - [ ] Apri cinque note a cui tieni e controllale
 
-Le nostre guide all'importazione sono qui: [privacynotes.app/it/help](https://privacynotes.app/it/help)
+Le nostre guide all'importazione sono qui: [privacynotes.app/it/help](http://localhost:5173/it/help)
 
 > [!tip] Tieni il vecchio export per un mese
 > Importalo, usa l'app per qualche settimana, poi cancella il file. Non c'è fretta, e provando non puoi perdere nulla.
@@ -43,14 +43,14 @@ Una voce di diario contiene più del testo. Sopra l'area di scrittura ci sono i 
 - [ ] Esporta i segnalibri del browser come file `.html`
 - [ ] Importa quel file: **Impostazioni > Trasferimento > Importa > Segnalibri del browser**
 
-Puoi anche incollare un link in una nota vuota. Titolo e icona del sito arrivano da soli: [privacynotes.app/it/help/import/browser-bookmarks](https://privacynotes.app/it/help/import/browser-bookmarks)
+Puoi anche incollare un link in una nota vuota. Titolo e icona del sito arrivano da soli: [privacynotes.app/it/help/import/browser-bookmarks](http://localhost:5173/it/help/import/browser-bookmarks)
 
 ## Password
 
 - [ ] Importa un file `.json` di Bitwarden, o il `.csv` delle password del browser
 - [ ] **Cancella quel file subito dopo**
 
-Come importare le password del browser: [privacynotes.app/it/help/import/browser-passwords](https://privacynotes.app/it/help/import/browser-passwords)
+Come importare le password del browser: [privacynotes.app/it/help/import/browser-passwords](http://localhost:5173/it/help/import/browser-passwords)
 
 > [!warning] Un export di password è in chiaro
 > Chi apre quel file legge ogni password che contiene. Importalo, controlla la **Cassaforte**, poi cancella il file e svuota il cestino.

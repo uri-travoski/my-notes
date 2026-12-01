@@ -247,7 +247,7 @@
     "retired": "Creada abans que canviés la teva frase. Elimina-la i torna-la a afegir.",
     "tooMany": "Tens {{count}} claus d'accés per iniciar la sessió. Elimina'n una per afegir-ne una altra.",
     "failed": "No s'ha pogut afegir la clau d'accés. Comprova la connexió i torna-ho a provar.",
-    "appsOnly": "Afegeix claus d'accés al navegador a use.privacynotes.app. Iniciar la sessió amb elles a les apps arribarà més endavant.",
+    "appsOnly": "Afegeix claus d'accés al navegador a localhost:5173. Iniciar la sessió amb elles a les apps arribarà més endavant.",
     "empty": "Encara no hi ha cap clau d'accés.",
     "loadFailed": "No s'han pogut carregar les teves claus d'accés. Comprova la connexió i torna-ho a provar.",
     "removeFailed": "No s'ha pogut eliminar la clau d'accés. Comprova la connexió i torna-ho a provar.",

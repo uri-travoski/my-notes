@@ -74,8 +74,8 @@
     "try-before-signup": {
       "q": "Posso testar o PrivacyNotes sem criar uma conta?",
       "a": [
-        "Sim. A demonstração em [try.privacynotes.app](https://try.privacynotes.app) é o app completo com conteúdo de exemplo: sem cadastro, sem e-mail e sem conta. Nada do que você digita é enviado: uma página que você recorta ou um calendário que você assina é baixado pelo nosso servidor, e um mapa é lido do nosso host de mapas.",
-        "O que você coloca na demonstração fica neste navegador até a demonstração ser aberta aqui de novo; limpe os dados do site para removê-lo na hora. Quando quiser guardar suas notas, crie um cofre de verdade em [use.privacynotes.app](https://use.privacynotes.app) e comece do zero: copie antes o que quiser levar da demonstração."
+        "Sim. A demonstração em [localhost:5173/?demo=1](http://localhost:5173/?demo=1) é o app completo com conteúdo de exemplo: sem cadastro, sem e-mail e sem conta. Nada do que você digita é enviado: uma página que você recorta ou um calendário que você assina é baixado pelo nosso servidor, e um mapa é lido do nosso host de mapas.",
+        "O que você coloca na demonstração fica neste navegador até a demonstração ser aberta aqui de novo; limpe os dados do site para removê-lo na hora. Quando quiser guardar suas notas, crie um cofre de verdade em [localhost:5173](http://localhost:5173) e comece do zero: copie antes o que quiser levar da demonstração."
       ]
     },
     "need-email": {
@@ -117,13 +117,13 @@
       "q": "O que o PrivacyNotes consegue ver das minhas notas?",
       "a": [
         "Notas, títulos, etiquetas e anexos estão sempre criptografados, no seu dispositivo e a caminho do servidor. [Na autocustódia](/br/help/threat-model-levels), que é o ponto de partida de toda conta criada com uma frase, não temos uma chave de descriptografia. Ao criar uma conta com Google, Apple ou GitHub, o app pergunta onde sua chave fica e começa com a opção \"Deixe simples e prático\", que armazena sua frase no nosso servidor, criptografada com uma chave nossa. Nesse modo, nosso servidor pode descriptografar a frase e, portanto, suas notas. Configurações > Conta > Custódia da chave mostra seu modo atual e permite alterá-lo.",
-        "Podemos ver as informações necessárias para manter o serviço funcionando: a chave pública que sua frase gera, quantos itens e quanto armazenamento criptografado você tem, quantos dispositivos estão vinculados, de cada dispositivo o tipo, a versão do app e quando ele ficou online pela última vez, os IDs dos pedidos das suas compras e os horários de sincronização. O [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) lista tudo. Nossos limites de requisições também veem o endereço IP de cada requisição, que não gravamos na sua conta. Se você usa apenas sua frase e [não conectou uma conta do Google, Apple ou GitHub](/br/help/connected-logins), não sabemos seu endereço de e-mail."
+        "Podemos ver as informações necessárias para manter o serviço funcionando: a chave pública que sua frase gera, quantos itens e quanto armazenamento criptografado você tem, quantos dispositivos estão vinculados, de cada dispositivo o tipo, a versão do app e quando ele ficou online pela última vez, os IDs dos pedidos das suas compras e os horários de sincronização. O [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) lista tudo. Nossos limites de requisições também veem o endereço IP de cada requisição, que não gravamos na sua conta. Se você usa apenas sua frase e [não conectou uma conta do Google, Apple ou GitHub](/br/help/connected-logins), não sabemos seu endereço de e-mail."
       ]
     },
     "us-company": {
       "q": "O PrivacyNotes é operado por uma empresa dos EUA. Isso coloca minhas notas em risco?",
       "a": [
-        "Suas notas são criptografadas no seu dispositivo e, com a [autocustódia](/br/help/threat-model-levels), o servidor não guarda nada que as abra. O que você escreve chega até ele apenas como dados criptografados, então uma ordem judicial em qualquer país obtém só dados criptografados, onde quer que a empresa esteja registrada. Você pode conferir: o código é [open source no GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), e a aba de rede do seu navegador mostra que suas palavras saem apenas criptografadas.",
+        "Suas notas são criptografadas no seu dispositivo e, com a [autocustódia](/br/help/threat-model-levels), o servidor não guarda nada que as abra. O que você escreve chega até ele apenas como dados criptografados, então uma ordem judicial em qualquer país obtém só dados criptografados, onde quer que a empresa esteja registrada. Você pode conferir: o código é [open source no GitHub](https://github.com/uri-travoski/my-notes), e a aba de rede do seu navegador mostra que suas palavras saem apenas criptografadas.",
         "A Lifetime Labs LLC é uma empresa dos EUA porque era o jeito mais rápido de reunir nossos projetos sob um só nome. Ninguém da equipe mora nos EUA, e suas notas sincronizadas ficam armazenadas em Zurique, na Suíça.",
         "O que a lei pode alcançar são os dados de que o serviço precisa: sua chave pública, horários de sincronização, tamanho do armazenamento, de cada dispositivo o tipo, a versão do app e quando ele ficou online pela última vez, os IDs dos pedidos das suas compras, logs de servidor de curta duração e, se você conectar Google, Apple ou GitHub, esse e-mail. Com \"Deixe simples e prático\", sua frase de recuperação também fica armazenada no nosso servidor e abre suas notas. Configurações > Conta > Custódia da chave muda você para a autocustódia. [O que o PrivacyNotes consegue ver](/br/help/what-can-you-see) lista mais."
       ]
@@ -199,7 +199,7 @@
       "a": [
         "Sim, a lista BIP-39 padrão (em inglês): 2048 palavras, exatamente a mesma lista que as carteiras Bitcoin usam. Geramos as frases com a [@scure/bip39](https://github.com/paulmillr/scure-bip39), uma biblioteca open source auditada. Nada de lista própria nem criptografia caseira.",
         "A lista foi desenhada para escrever à mão: as quatro primeiras letras de cada palavra são únicas, então uma palavra borrada ou abreviada continua inequívoca, e palavras parecidas foram excluídas de propósito.",
-        "Por ser a lista padrão, você pode conferir sua frase em qualquer referência BIP-39 pública, e nosso código de criptografia é [open source](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), então você mesmo pode revisar a implementação."
+        "Por ser a lista padrão, você pode conferir sua frase em qualquer referência BIP-39 pública, e nosso código de criptografia é [open source](https://github.com/uri-travoski/my-notes), então você mesmo pode revisar a implementação."
       ]
     },
     "search-local": {
@@ -230,8 +230,8 @@
         "A base veio primeiro, e foi escrita à mão por pessoas, antes de as ferramentas de IA para programar serem boas o bastante para confiarmos a elas essa parte. O núcleo de criptografia, o protocolo de sincronização e o login foram construídos fora do expediente, muito antes de o app ter um nome. Na primeira metade de 2026, quando essa base já estava sólida, começamos a usar ferramentas de IA sob um protocolo fixo: primeiro nas [traduções](/br/help/translation-quality), depois nos artigos de ajuda, depois em recursos de interface e correções de bugs.",
         "Usamos IA porque ela permite que um time pequeno acompanhe o que as pessoas pedem. Um bug relatado por uma pessoa costuma ser corrigido já na próxima versão, porque as partes lentas do trabalho andam mais rápido: achar a causa de um bug raro que levaria semanas à mão, construir partes da interface e manter todos os idiomas em dia. O que construímos continua vindo dos pedidos que as pessoas nos enviam, e não do que uma ferramenta sugere.",
         "Toda alteração segue o mesmo caminho. Uma pessoa a lê e a aprova. Depois rodam verificações automáticas: checagem de tipos, testes e travas para as regras que nós mesmos definimos, das palavras que o app usa até quanto código carrega na inicialização. A IA ajudou a escrever muitas dessas verificações, e elas submetem toda alteração ao mesmo padrão, seja quem for que a escreveu. A IA também lê cada alteração uma segunda vez e aponta casos extremos que um revisor cansado pode deixar passar. Essa segunda leitura soma-se à revisão humana e nunca a substitui.",
-        "Alterações em criptografia, sincronização e login recebem a revisão mais rigorosa, linha por linha, e precisam passar nos mesmos testes antes de serem lançadas. O desenho desse código, e as escolhas que ele faz, estão escritos no nosso [modelo de ameaças](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), para você poder avaliar as decisões e não só o código.",
-        "Você mesmo pode conferir tudo isso. O código do app é [público](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), cada versão tem data no [changelog](/changelog), e o [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md) mostra como conferir, no seu próprio navegador, a nossa principal afirmação de segurança. Em separado, o app nunca envia suas notas a uma IA ([detalhes](/br/help/no-ai)). Recebemos essa pergunta com frequência. Esta página é a resposta que sustentamos."
+        "Alterações em criptografia, sincronização e login recebem a revisão mais rigorosa, linha por linha, e precisam passar nos mesmos testes antes de serem lançadas. O desenho desse código, e as escolhas que ele faz, estão escritos no nosso [modelo de ameaças](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), para você poder avaliar as decisões e não só o código.",
+        "Você mesmo pode conferir tudo isso. O código do app é [público](https://github.com/uri-travoski/my-notes), cada versão tem data no [changelog](/changelog), e o [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md) mostra como conferir, no seu próprio navegador, a nossa principal afirmação de segurança. Em separado, o app nunca envia suas notas a uma IA ([detalhes](/br/help/no-ai)). Recebemos essa pergunta com frequência. Esta página é a resposta que sustentamos."
       ]
     },
     "burn-notes": {
@@ -244,16 +244,16 @@
     "open-source": {
       "q": "O PrivacyNotes é open source?",
       "a": [
-        "Sim. Os aplicativos web, de computador e de celular estão publicados no [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), junto com o código de criptografia que torna suas notas ilegíveis e o modelo de ameaças que descreve o que cada parte protege. É o mesmo código com que compilamos nossas versões.",
+        "Sim. Os aplicativos web, de computador e de celular estão publicados no [GitHub](https://github.com/uri-travoski/my-notes), junto com o código de criptografia que torna suas notas ilegíveis e o modelo de ameaças que descreve o que cada parte protege. É o mesmo código com que compilamos nossas versões.",
         "É isso que transforma uma promessa em algo que você pode conferir. Leia a criptografia numa sentada só, abra a aba de rede do navegador e [veja suas próprias notas saírem como texto ilegível](/br/help/what-can-you-see), ou compile o aplicativo você mesmo e [compare com o que distribuímos](/br/help/verify-download). Com a autocustódia, você não precisa acreditar em uma palavra nossa."
       ]
     },
     "report-vulnerability": {
       "q": "Encontrei uma vulnerabilidade de segurança. Como reporto?",
       "a": [
-        "Relate de forma privada [no GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new). Se você não puder usar o GitHub, escreva para sec@lifetimelabs.dev. Esse endereço também está publicado no nosso [security.txt](https://privacynotes.app/.well-known/security.txt) no nosso próprio domínio, então você pode confirmar que é legítimo antes de escrever.",
-        "A gente responde e, quando uma correção precisa de coordenação, combina com você o prazo de divulgação antes de qualquer coisa vir a público. Os relatos chegam direto a quem escreveu o código, e quem quiser crédito recebe. [Teste na demonstração em try.privacynotes.app](/br/help/try-before-signup) ou numa conta descartável, nunca nas notas de outra pessoa.",
-        "Antes de enviar, confira o relato com a versão atual e com o nosso [modelo de ameaças](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), que lista os limites que já conhecemos e aceitamos. Ferramentas de IA são bem-vindas, mas confirme você mesmo cada afirmação no app, diga se uma ferramenta ajudou a escrever o relato e nunca publique primeiro uma descoberta não verificada: uma afirmação pública errada preocupa as pessoas antes que alguém possa checá-la. A orientação completa está no [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#reporting-a-vulnerability). Perguntas sobre como o app funciona são bem-vindas em qualquer lugar, feitas como perguntas."
+        "Relate de forma privada [no GitHub](https://github.com/uri-travoski/my-notes/security/advisories/new). Se você não puder usar o GitHub, escreva para GitHub Security Advisories. Esse endereço também está publicado no nosso [security.txt](http://localhost:5173/.well-known/security.txt) no nosso próprio domínio, então você pode confirmar que é legítimo antes de escrever.",
+        "A gente responde e, quando uma correção precisa de coordenação, combina com você o prazo de divulgação antes de qualquer coisa vir a público. Os relatos chegam direto a quem escreveu o código, e quem quiser crédito recebe. [Teste na demonstração em localhost:5173/?demo=1](/br/help/try-before-signup) ou numa conta descartável, nunca nas notas de outra pessoa.",
+        "Antes de enviar, confira o relato com a versão atual e com o nosso [modelo de ameaças](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), que lista os limites que já conhecemos e aceitamos. Ferramentas de IA são bem-vindas, mas confirme você mesmo cada afirmação no app, diga se uma ferramenta ajudou a escrever o relato e nunca publique primeiro uma descoberta não verificada: uma afirmação pública errada preocupa as pessoas antes que alguém possa checá-la. A orientação completa está no [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#reporting-a-vulnerability). Perguntas sobre como o app funciona são bem-vindas em qualquer lugar, feitas como perguntas."
       ]
     },
     "lost-phrase": {
@@ -289,9 +289,9 @@
     "delete-account": {
       "q": "Como excluo minha conta?",
       "a": [
-        "Você pode excluir sua conta no app ou em um navegador. No navegador, entre em [use.privacynotes.app](https://use.privacynotes.app). Depois abra **Configurações > Conta**, escolha **Excluir conta e dados...**, selecione **Excluir dados na nuvem e a conta**, digite DELETE e escolha **Excluir permanentemente**. Se a 2FA estiver ativada, o app pede um código novo do autenticador. A exclusão não pode ser desfeita, então [exporte antes tudo o que quiser manter](/br/help/export) (Configurações > Transferência).",
+        "Você pode excluir sua conta no app ou em um navegador. No navegador, entre em [localhost:5173](http://localhost:5173). Depois abra **Configurações > Conta**, escolha **Excluir conta e dados...**, selecione **Excluir dados na nuvem e a conta**, digite DELETE e escolha **Excluir permanentemente**. Se a 2FA estiver ativada, o app pede um código novo do autenticador. A exclusão não pode ser desfeita, então [exporte antes tudo o que quiser manter](/br/help/export) (Configurações > Transferência).",
         "**O que é excluído:** suas notas sincronizadas, tarefas, diários, itens do cofre, arquivos e imagens, histórico das notas, configurações, dispositivos, logins conectados, a cópia da sua frase de recuperação guardada no servidor, se você escolheu essa opção, seu registro do Pro e a própria conta. Os dados locais do dispositivo em que você exclui também são apagados. [Uma assinatura de armazenamento ativa precisa ser cancelada antes](/br/help/manage-storage-addon), em Configurações > Armazenamento; uma já agendada para encerrar não bloqueia a exclusão.",
-        "**O que permanece:** se a conta tinha uma assinatura de armazenamento, os registros dela ficam para cobrança e reembolsos. Um identificador mínimo da conta também pode ficar, para que tokens de login antigos continuem sendo recusados. Nenhum dos dois contém suas notas ou arquivos, e nenhum expira automaticamente. Nosso provedor de banco de dados guarda logs e backups diários por sete dias, então um backup feito antes da exclusão pode conter seus dados criptografados por até uma semana. Cópias criptografadas dos seus arquivos podem ficar na nossa lixeira de arquivos e nos backups por até 30 dias. Paddle, Apple e Google mantêm os próprios registros de transações, segundo as próprias políticas. A [política de privacidade](https://lifetimelabs.dev/privacy/) traz os detalhes e explica como pedir que apaguemos dados pessoais retidos."
+        "**O que permanece:** se a conta tinha uma assinatura de armazenamento, os registros dela ficam para cobrança e reembolsos. Um identificador mínimo da conta também pode ficar, para que tokens de login antigos continuem sendo recusados. Nenhum dos dois contém suas notas ou arquivos, e nenhum expira automaticamente. Nosso provedor de banco de dados guarda logs e backups diários por sete dias, então um backup feito antes da exclusão pode conter seus dados criptografados por até uma semana. Cópias criptografadas dos seus arquivos podem ficar na nossa lixeira de arquivos e nos backups por até 30 dias. Paddle, Apple e Google mantêm os próprios registros de transações, segundo as próprias políticas. A [política de privacidade](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) traz os detalhes e explica como pedir que apaguemos dados pessoais retidos."
       ]
     },
     "what-syncs": {
@@ -344,7 +344,7 @@
       "q": "Onde o app guarda minhas notas no disco?",
       "a": [
         "Em uma pasta por instalação, na área de dados de apps da sua conta. Onde fica essa pasta depende da plataforma:",
-        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, ou `app.privacynotes.appimage` no AppImage, que traz o próprio motor web e por isso mantém um perfil só dele\n- **Android, iOS**: o armazenamento privado do app, que nenhum outro app consegue abrir\n- **Navegador**: o perfil do seu navegador, em `use.privacynotes.app`",
+        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, ou `app.privacynotes.appimage` no AppImage, que traz o próprio motor web e por isso mantém um perfil só dele\n- **Android, iOS**: o armazenamento privado do app, que nenhum outro app consegue abrir\n- **Navegador**: o perfil do seu navegador, em `localhost:5173`",
         "Cada nota ali é um bloco selado com o título, o texto e as etiquetas dentro, aberto por uma chave derivada da sua frase de recuperação ao desbloquear. Em claro fica só o que o índice local precisa: identificadores, datas, o tipo de item e marcações como fixada ou excluída. Suas configurações também ficam seladas ali, exceto o que a tela de bloqueio precisa antes do desbloqueio, como a chave do bloqueio do app e as cores e o nome do tema que você usa. A pasta também guarda a sua frase de recuperação, para que o app abra sem pedi-la. Se alguém puder copiar essa pasta, ative o bloqueio do app em Configurações > Segurança, que passa a manter a frase só atrás do bloqueio.",
         "Para levar suas notas para outro dispositivo, ou guardar uma cópia sua, use **Configurações > Backup > Manual** e escolha \"Tudo, criptografado (.pnbackupz)\". Ele tem suas notas, arquivos e configurações (o histórico das notas e o PIN do bloqueio do app ficam de fora), é criptografado com a chave da sua frase e [restaura com a sua frase em qualquer dispositivo](/br/help/restore-backup). [Mais sobre backups](/br/help/backup-strategy)."
       ]
@@ -375,7 +375,7 @@
       "a": [
         "Sim. O Cofre guarda seus logins, cartões e chaves SSH, criptografados no seu dispositivo. A extensão gratuita do navegador preenche um login somente no site a que ele pertence. [Uma importação do Bitwarden](/br/help/import/bitwarden) leva suas senhas para lá em um único passo.",
         "Sua [frase de recuperação](/br/help/phrase-vs-password) é a chave mestra, não o seu PIN. O PIN ou código de acesso bloqueia um dispositivo em que você já entrou, como o código do seu celular. A extensão tem o próprio PIN ou código de acesso, separado do do app. Depois de 10 tentativas erradas em 30 dias, a extensão desconecta aquele navegador.",
-        "Para o bloqueio mais forte, escolha um código de acesso em vez de um PIN de 4 dígitos em Configurações > Segurança > PIN, e escolha um código de acesso também para a extensão. Mantenha ativas a criptografia de disco e o bloqueio de tela do seu computador. Os detalhes estão no nosso [modelo de ameaças](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Para o bloqueio mais forte, escolha um código de acesso em vez de um PIN de 4 dígitos em Configurações > Segurança > PIN, e escolha um código de acesso também para a extensão. Mantenha ativas a criptografia de disco e o bloqueio de tela do seu computador. Os detalhes estão no nosso [modelo de ameaças](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "note-size-limit": {
@@ -390,7 +390,7 @@
       "q": "O que acontece com minhas notas se o PrivacyNotes fechar?",
       "a": [
         "Você fica com elas. Suas notas, tarefas, entradas de diário e itens do cofre vivem no seu dispositivo porque o app é local-first, e [exportá-los para Markdown, JSON ou HTML funciona offline](/br/help/export). Uma imagem ou um arquivo fica num dispositivo assim que você o adiciona ou abre lá, e um que este dispositivo nunca abriu é baixado quando você o abre, então [mantenha um backup completo](/br/help/backup-strategy): ele baixa todas as imagens e arquivos que faltam neste dispositivo, e avisa se algum não puder ser baixado.",
-        "O código de criptografia também é [open source](https://github.com/LifetimeLabsHQ/PrivacyNotes.app): o formato continua legível de forma independente, mesmo num mundo em que nossos servidores sumissem da noite para o dia."
+        "O código de criptografia também é [open source](https://github.com/uri-travoski/my-notes): o formato continua legível de forma independente, mesmo num mundo em que nossos servidores sumissem da noite para o dia."
       ]
     },
     "free-vs-pro": {
@@ -432,7 +432,7 @@
       "q": "Qual é a política de reembolso?",
       "a": [
         "30 dias, sem perguntas, para compras com cartão ou na loja de apps. Se o Pro não for para você, peça o reembolso integral em até 30 dias da compra e ele volta para o método de pagamento original. Clientes na UE mantêm ainda o direito legal de arrependimento de 14 dias. [Pagamentos em cripto](/br/help/pay-with-crypto) são definitivos e não têm reembolso.",
-        "Os pagamentos são processados pela Paddle, [nosso merchant of record](/br/help/paddle-privacy), então os reembolsos são tratados diretamente pela Paddle: responda ao e-mail do recibo da compra ou visite [paddle.net](https://paddle.net). A política completa está nos [termos de serviço](https://lifetimelabs.dev/terms/#refunds)."
+        "Os pagamentos são processados pela Paddle, [nosso merchant of record](/br/help/paddle-privacy), então os reembolsos são tratados diretamente pela Paddle: responda ao e-mail do recibo da compra ou visite [paddle.net](https://paddle.net). A política completa está nos [termos de serviço](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "paddle-privacy": {
@@ -461,7 +461,7 @@
     "platforms": {
       "q": "Em quais plataformas o PrivacyNotes roda?",
       "a": [
-        "Web, macOS, Windows, Linux, [iOS e Android](/br/help/play-vs-apk). Cada app nasce do mesmo núcleo, criptografa suas notas no seu dispositivo do mesmo jeito e sincroniza pela mesma conta. A [seção de downloads](https://privacynotes.app/br#downloads) tem sempre as versões mais recentes.",
+        "Web, macOS, Windows, Linux, [iOS e Android](/br/help/play-vs-apk). Cada app nasce do mesmo núcleo, criptografa suas notas no seu dispositivo do mesmo jeito e sincroniza pela mesma conta. A [seção de downloads](http://localhost:5173/br#downloads) tem sempre as versões mais recentes.",
         "Os apps nativos precisam de macOS 13 ou mais recente, Windows 10 ou mais recente, iOS 17.4 ou mais recente, Android 7.0 ou mais recente, ou uma distribuição Linux com webkit2gtk 4.1 (Ubuntu 22.04+, Debian 12+ ou equivalente). Abaixo dessas versões o app não instala nem abre, então use o app web.",
         "O app web é cidadão de primeira classe, não um plano B: mantém suas notas no seu dispositivo e [funciona offline](/br/help/offline) - qualquer navegador moderno é sempre uma porta de entrada."
       ]
@@ -471,7 +471,7 @@
       "a": [
         "Muitas vezes dias. Pedidos pequenos e relatos de bugs normalmente entram na próxima versão, e lançamos uma versão quase toda semana, e não duas ou três vezes por ano. O [changelog](/changelog) é a prova: cada entrada tem data, está escrita em linguagem simples e diz o que mudou. Leia um mês e você vai saber exatamente o que esperar de nós antes de confiar qualquer coisa ao aplicativo.",
         "Esse ritmo vem de como o trabalho é dividido. O núcleo de criptografia, o protocolo de sincronização e o login foram escritos por pessoas, fora do expediente, muito antes de o app ter um nome. Quando essa base ficou sólida, na primeira metade de 2026, começamos a usar ferramentas de IA para programar sob um protocolo fixo ([como as usamos](/br/help/vibe-coded)): primeiro nas [traduções](/br/help/translation-quality), depois nos artigos de ajuda, depois em recursos de interface e correções de bugs não críticos, onde elas são boas em cercar casos raros que de outro modo levariam semanas, e em escrever os scripts de teste que mantêm vários desenvolvedores no mesmo padrão. É por isso que vale a pena atender ao pedido de uma única pessoa em vez de deixá-lo esperando atrás dos primeiros da lista.",
-        "Uma pessoa lê e aprova cada linha antes de ela ser lançada, e alterações em criptografia, sincronização ou login recebem a revisão mais rigorosa. Esse código é [público](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) para você poder ler em vez de acreditar na nossa palavra. Mais sobre o time e como trabalhamos na nossa [página sobre nós](https://lifetimelabs.dev/about).",
+        "Uma pessoa lê e aprova cada linha antes de ela ser lançada, e alterações em criptografia, sincronização ou login recebem a revisão mais rigorosa. Esse código é [público](https://github.com/uri-travoski/my-notes) para você poder ler em vez de acreditar na nossa palavra. Mais sobre o time e como trabalhamos na nossa [página sobre nós](https://github.com/uri-travoski/my-notes).",
         "O app em si nunca entrega suas notas a uma IA, e o único recurso de IA que ele tem roda somente no seu dispositivo, se você ativar ([detalhes](/br/help/no-ai)). Essa promessa é separada, e ela não muda."
       ]
     },
@@ -486,9 +486,9 @@
       "q": "Como instalo o app Android com o Obtainium?",
       "a": [
         "O Obtainium é um app Android gratuito e open source que instala outros apps direto das páginas de versões deles. Agora é a forma que recomendamos para instalar o PrivacyNotes no Android, porque é o único caminho que se mantém atualizado sozinho. Já tem o app? Toque no selo e ele adiciona o PrivacyNotes para você.",
-        "[![Baixe no Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.privacynotes%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FLifetimeLabsHQ%2FPrivacyNotes.app%22%2C%22author%22%3A%22LifetimeLabsDev%22%2C%22name%22%3A%22PrivacyNotes%22%7D)",
+        "[![Baixe no Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.mynotes.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Furi-travoski%2Fmy-notes%22%2C%22author%22%3A%22uri-travoski%22%2C%22name%22%3A%22My%20Notes%22%7D)",
         "Ainda não tem? Instale primeiro o [Obtainium](https://obtainium.imranr.dev/), adicione um app e cole isto:",
-        "`https://github.com/LifetimeLabsHQ/PrivacyNotes.app`",
+        "`https://github.com/uri-travoski/my-notes`",
         "O Obtainium lê nossas versões, escolhe o APK e instala cada versão nova assim que ela sai. Nenhuma conta Google entra em jogo em momento algum.",
         "O Obtainium não é um app nosso, e o Android continua pedindo que você confirme cada instalação, então uma atualização chega como notificação e um toque, não em silêncio. O APK é a mesma compilação que nossa página de download serve, [assinada com a mesma chave](/br/help/verify-download), então o Obtainium adota um app que você já instalou por sideload: nada para desinstalar, nada para entrar de novo. Sem ele, o app só consegue [avisar você dentro dele](/br/help/android-updates) que uma versão está pronta."
       ]
@@ -497,14 +497,14 @@
       "q": "Quais idiomas o app fala?",
       "a": [
         "Inglês, alemão, francês, italiano, espanhol, holandês, polonês, tcheco, eslovaco, catalão, turco, sueco, ucraniano, russo, japonês, coreano, chinês tradicional, tailandês, árabe e português, nas variantes europeia e do Brasil. O app segue o idioma do sistema por padrão, ou você fixa um explicitamente em Configurações > Idioma em cada dispositivo.",
-        "[As traduções são grátis para todo mundo](/br/help/translation-quality), não uma vantagem Pro. Mais idiomas estão nos planos; se o seu está faltando, conte para a gente no [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) ou no [Reddit](https://www.reddit.com/r/PrivacyNotes/)."
+        "[As traduções são grátis para todo mundo](/br/help/translation-quality), não uma vantagem Pro. Mais idiomas estão nos planos; se o seu está faltando, conte para a gente no [GitHub](https://github.com/uri-travoski/my-notes/issues) ou no [Reddit](https://github.com/uri-travoski/my-notes/discussions)."
       ]
     },
     "translation-quality": {
       "q": "Como as traduções do app são feitas?",
       "a": [
         "Escrevemos primeiro o inglês. Depois, [um agente de IA traduz cada idioma](/br/help/languages) a partir de um glossário compartilhado, no registro definido para esse idioma, e um segundo agente revisa cada lote quanto à precisão, terminologia e registro antes da publicação. Falantes nativos revisam uma amostra, começando pelos idiomas mais novos e pelos textos de segurança, login e cobrança, e duas verificações automáticas fazem o build falhar enquanto alguma tradução estiver faltando ou desatualizada. As traduções estão em todos os planos, nunca são um extra do Pro.",
-        "Você pode melhorar qualquer uma delas. Se uma frase soar torta no seu idioma, [informe a tradução](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml): seu idioma, a tela em que ela aparece e o que deveria estar escrito. As correções saem na próxima versão."
+        "Você pode melhorar qualquer uma delas. Se uma frase soar torta no seu idioma, [informe a tradução](https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml): seu idioma, a tela em que ela aparece e o que deveria estar escrito. As correções saem na próxima versão."
       ]
     },
     "markdown-syntax": {
@@ -594,14 +594,14 @@
       "q": "A ferramenta de linha de comando ou um agente de IA pode ler minhas notas?",
       "a": [
         "Não. O comando `privacynotes` guarda um token que só pode adicionar notas e uma chave pública que só pode lacrar uma nota para a sua conta, nunca a chave que abre as suas notas. Uma nota é criptografada no computador que roda o comando e espera no servidor, lacrada, até que um dos seus apps a abra e a guarde na pasta Agent. Assim, um agente, ou qualquer pessoa que copie o token, pode adicionar notas, mas não consegue abrir, alterar nem excluir as notas que você já tem.",
-        "O token fica em um arquivo que só a sua conta de usuário nesse computador consegue ler. Para cortar um computador na hora, escolha Remover ao lado dele em Configurações > CLI; Desativar desconecta todos. O servidor vê que uma nota chegou, quando, e o tamanho dela arredondado para cima. Os detalhes estão no nosso [modelo de ameaças](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "O token fica em um arquivo que só a sua conta de usuário nesse computador consegue ler. Para cortar um computador na hora, escolha Remover ao lado dele em Configurações > CLI; Desativar desconecta todos. O servidor vê que uma nota chegou, quando, e o tamanho dela arredondado para cima. Os detalhes estão no nosso [modelo de ameaças](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "browser-extension-security": {
       "q": "A extensão do navegador consegue ler minhas notas?",
       "a": [
         "Não. A extensão nunca guarda a chave que abre suas notas. Ela tranca cada recorte antes de ele sair do seu navegador, e um dos seus apps o transforma em nota na próxima sincronização.",
-        "Se você ativar os logins, a extensão enxerga seus logins e as passkeys salvas neles, seus cartões, a metade pública das suas chaves SSH, seus marcadores e os nomes das suas etiquetas e pastas desbloqueadas (nomes de pastas no Pro), nunca o texto de uma nota e nunca uma chave privada SSH. Eles são protegidos por um PIN ou código de acesso que você define para a extensão, separado do do app. Depois de 10 tentativas erradas em 30 dias, o navegador é desconectado, então uma cópia do seu navegador não pode ser aberta por tentativa e erro. Os logins são bloqueados quando o computador fica sem entrada de teclado ou mouse pelo tempo que você escolher na extensão (15 minutos, a menos que você mude), no máximo após 7 dias, e sempre quando o navegador fecha. Os detalhes estão no nosso [modelo de ameaças](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Se você ativar os logins, a extensão enxerga seus logins e as passkeys salvas neles, seus cartões, a metade pública das suas chaves SSH, seus marcadores e os nomes das suas etiquetas e pastas desbloqueadas (nomes de pastas no Pro), nunca o texto de uma nota e nunca uma chave privada SSH. Eles são protegidos por um PIN ou código de acesso que você define para a extensão, separado do do app. Depois de 10 tentativas erradas em 30 dias, o navegador é desconectado, então uma cópia do seu navegador não pode ser aberta por tentativa e erro. Os logins são bloqueados quando o computador fica sem entrada de teclado ou mouse pelo tempo que você escolher na extensão (15 minutos, a menos que você mude), no máximo após 7 dias, e sempre quando o navegador fecha. Os detalhes estão no nosso [modelo de ameaças](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "contacts": {
@@ -636,7 +636,7 @@
     "ask-an-ai": {
       "q": "Posso usar meu próprio agente de IA para obter ajuda com o PrivacyNotes?",
       "a": [
-        "Sim, e construímos a central de ajuda pensando nisso. Cada resposta está publicada em um único arquivo de texto em [llms-full.txt](https://privacynotes.app/llms-full.txt), então um assistente lê tudo de uma vez. A caixa no fim de qualquer página de ajuda copia um prompt pronto: cole no ChatGPT, Claude, Gemini ou no assistente que você já usa, e pergunte no seu próprio idioma.",
+        "Sim, e construímos a central de ajuda pensando nisso. Cada resposta está publicada em um único arquivo de texto em [llms-full.txt](http://localhost:5173/llms-full.txt), então um assistente lê tudo de uma vez. A caixa no fim de qualquer página de ajuda copia um prompt pronto: cole no ChatGPT, Claude, Gemini ou no assistente que você já usa, e pergunte no seu próprio idioma.",
         "Mandar você para uma ferramenta em que já confia nos deixa completamente de fora, e nunca ficamos sabendo o que você perguntou. Um chatbot nosso significaria suas perguntas chegando aos nossos servidores, e perguntas sobre um app de notas costumam carregar o conteúdo das notas junto. Isso é separado do app em si, que nunca envia suas notas a uma IA ([detalhes](/br/help/no-ai)).",
         "Nunca cole sua frase de recuperação, seu PIN ou o texto de uma nota em um assistente. Nenhuma resposta precisa deles, o prompt copiado manda o assistente recusá-los, e tudo o que você digita na janela de conversa de outra pessoa já saiu do seu dispositivo."
       ]
@@ -674,8 +674,8 @@
     "passkey-sign-in": {
       "q": "Posso entrar no PrivacyNotes com uma passkey?",
       "a": [
-        "Sim. No seu navegador, em [use.privacynotes.app](https://use.privacynotes.app), uma passkey pode substituir a digitação da sua [frase de recuperação](/br/help/phrase-vs-password) em um dispositivo novo. Escolha \"Entrar com frase\" e depois \"Entrar com uma passkey\". Seu app de passkeys pede a sua impressão digital, o seu rosto ou a senha do dispositivo, e então o login segue como com uma frase digitada, de modo que o [login em duas etapas](/br/help/enable-2fa) ainda pede o código dele.",
-        "Adicione a passkey antes, em um navegador onde você já entrou: abra Configurações > Segurança > 2FA / Passkeys e escolha \"Adicionar uma passkey\". Ele pede o seu PIN ou código de acesso, se você definiu um, e um código 2FA atual, se o 2FA estiver ativado. Salve-a fora do PrivacyNotes (no seu dispositivo, em uma chave de segurança ou em outro app de passkeys) - a extensão de navegador do PrivacyNotes ignora use.privacynotes.app, para que você não prenda sua passkey de login dentro do seu próprio Cofre. Você pode adicionar até 10. Sua frase continua funcionando.",
+        "Sim. No seu navegador, em [localhost:5173](http://localhost:5173), uma passkey pode substituir a digitação da sua [frase de recuperação](/br/help/phrase-vs-password) em um dispositivo novo. Escolha \"Entrar com frase\" e depois \"Entrar com uma passkey\". Seu app de passkeys pede a sua impressão digital, o seu rosto ou a senha do dispositivo, e então o login segue como com uma frase digitada, de modo que o [login em duas etapas](/br/help/enable-2fa) ainda pede o código dele.",
+        "Adicione a passkey antes, em um navegador onde você já entrou: abra Configurações > Segurança > 2FA / Passkeys e escolha \"Adicionar uma passkey\". Ele pede o seu PIN ou código de acesso, se você definiu um, e um código 2FA atual, se o 2FA estiver ativado. Salve-a fora do PrivacyNotes (no seu dispositivo, em uma chave de segurança ou em outro app de passkeys) - a extensão de navegador do PrivacyNotes ignora localhost:5173, para que você não prenda sua passkey de login dentro do seu próprio Cofre. Você pode adicionar até 10. Sua frase continua funcionando.",
         "Apps de passkeys que oferecem suporte à extensão WebAuthn PRF entram com um clique. Apps de passkeys sem suporte a PRF pedem que você defina uma senha da passkey uma vez, ao adicionar a passkey, e que a digite depois de tocar na sua passkey em um dispositivo novo. Não há como redefinir uma senha da passkey: se você a esquecer, entre com sua frase de recuperação, remova essa passkey e adicione uma nova.",
         "Nos dois modos, sua frase é criptografada no seu dispositivo com segredos guardados apenas no seu app de passkeys (mais a senha da passkey, quando definida). Nenhum dos dois segredos sai do seu dispositivo. Guarde a passkey e qualquer senha da passkey em um lugar que só você consiga abrir."
       ]
@@ -891,7 +891,7 @@
       "q": "Como o PrivacyNotes lida com o GDPR e os meus direitos sobre os dados?",
       "a": [
         "Principalmente guardando o mínimo possível. Cadastre-se com uma frase e não há nome, e-mail nem identidade nos nossos registros para solicitar: seus dados são texto cifrado sob uma chave pública aleatória, [hospedados em Zurique, na Suíça, e na UE](/br/help/data-location). Entre com Google, Apple ou GitHub e o e-mail e o ID de conta desse login ficam ligados a essa chave. Os dados de pagamento ficam com a [Paddle](https://www.paddle.com), a Apple ou o Google; nós guardamos os registros de pedidos e assinaturas necessários para conceder e restaurar compras.",
-        "Você pode exercer a maioria dos direitos por conta própria, sem formulário de solicitação: acesso e portabilidade são Configurações > Transferência ([exportação completa em formatos abertos](/br/help/export)), apagamento é Configurações > Conta > \"Excluir conta e dados...\" (alguns registros de cobrança e segurança permanecem, [veja o que a exclusão remove](/br/help/delete-account)), e retificação é editar as suas notas. A versão formal, incluindo como falar com a gente para qualquer coisa que o app não faça sozinho, está na [política de privacidade](https://lifetimelabs.dev/privacy/)."
+        "Você pode exercer a maioria dos direitos por conta própria, sem formulário de solicitação: acesso e portabilidade são Configurações > Transferência ([exportação completa em formatos abertos](/br/help/export)), apagamento é Configurações > Conta > \"Excluir conta e dados...\" (alguns registros de cobrança e segurança permanecem, [veja o que a exclusão remove](/br/help/delete-account)), e retificação é editar as suas notas. A versão formal, incluindo como falar com a gente para qualquer coisa que o app não faça sozinho, está na [política de privacidade](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md)."
       ]
     },
     "referral-links": {
@@ -906,7 +906,7 @@
       "q": "Paguei pelo Pro, mas ele não está ativo. E agora?",
       "a": [
         "Espere um minuto, depois recarregue o app. Depois do checkout, o app verifica por cerca de 20 segundos e libera sozinho, e recarregar confere de novo o status do Pro ao abrir. Um [pagamento em cripto](/br/help/pay-with-crypto) demora mais, e uma faixa mostra em que pé ele está. Se o pagamento entrou mas a ativação atrasa, uma faixa diz \"Pagamento recebido, mas a ativação do Pro está demorando mais que o normal\" - esse estado se resolve sozinho em quase todos os casos. [Nas versões de loja](/br/help/store-purchases), uma compra que falha na validação tenta de novo quando você reinicia o app, e no Android uma compra que nunca ativa é reembolsada pelo Google Play automaticamente em até 3 dias.",
-        "Ainda travado? Quase sempre é uma conta trocada: o Pro se prende à conta que estava conectada na compra, então uma frase diferente - ou um login Google, Apple ou GitHub no lugar do seu cofre de frase - é uma conta diferente. Compare o ID da conta em Configurações > ID & Sync no dispositivo que fez a compra. Se estiver realmente emperrado, [relate o problema](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) e inclua esse ID da conta: ele identifica a compra e não revela nada sobre as suas notas."
+        "Ainda travado? Quase sempre é uma conta trocada: o Pro se prende à conta que estava conectada na compra, então uma frase diferente - ou um login Google, Apple ou GitHub no lugar do seu cofre de frase - é uma conta diferente. Compare o ID da conta em Configurações > ID & Sync no dispositivo que fez a compra. Se estiver realmente emperrado, [relate o problema](https://github.com/uri-travoski/my-notes/issues) e inclua esse ID da conta: ele identifica a compra e não revela nada sobre as suas notas."
       ]
     },
     "manage-storage-addon": {
@@ -1040,7 +1040,7 @@
     "shared-computer": {
       "q": "Posso usar o PrivacyNotes em um computador compartilhado ou público?",
       "a": [
-        "Sim. Abra o app web em https://use.privacynotes.app, entre com sua frase de recuperação e desmarque **Confiar neste dispositivo** antes de continuar. O navegador então mantém o login só nessa aba: fechar a aba ou a janela faz você sair, e na próxima visita será pedida de novo a frase completa. Não há nada para instalar e nada para carregar em um pen drive.",
+        "Sim. Abra o app web em http://localhost:5173, entre com sua frase de recuperação e desmarque **Confiar neste dispositivo** antes de continuar. O navegador então mantém o login só nessa aba: fechar a aba ou a janela faz você sair, e na próxima visita será pedida de novo a frase completa. Não há nada para instalar e nada para carregar em um pen drive.",
         "Suas notas são criptografadas no computador, e a frase que as abre vai embora com a aba. O bloqueio do app e o desbloqueio biométrico ficam desativados ali, porque os dois mantêm uma cópia protegida da sua frase no dispositivo. A caixa só aparece quando você entra com [sua frase de recuperação](/br/help/lost-phrase): um login com Google, Apple ou GitHub sempre confia no dispositivo. Quando terminar, saia, o que também apaga do navegador a cópia criptografada das suas notas. Nos seus próprios dispositivos, deixe a caixa marcada para continuar conectado."
       ]
     },
@@ -1084,7 +1084,7 @@
       "q": "Como confiro se o app que baixei é autêntico?",
       "a": [
         "Toda build que a gente publica é assinada, e o seu sistema operacional confere essa assinatura antes de executar qualquer coisa. As builds macOS são assinadas e notarizadas pela Apple. Os instaladores Windows carregam uma assinatura Authenticode que você lê em Propriedades > Assinaturas digitais. O APK Android é assinado com a nossa própria chave, e é por isso que o Android recusa qualquer atualização que não venha de nós. O app para iPhone e iPad é assinado pela Apple e só instala pela App Store. [Os apps de computador também rejeitam uma atualização que não esteja assinada com a nossa chave](/br/help/desktop-updates).",
-        "Baixe só de PrivacyNotes.app ou dos nossos [lançamentos no GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases), onde está cada versão. A assinatura é a conferência que conta, e o seu sistema faz essa conferência por você: ela é checada contra uma chave que não está em lugar nenhum do nosso site, então um arquivo trocado é reprovado nessa conferência, diga o que disser a página ao lado."
+        "Baixe só de PrivacyNotes.app ou dos nossos [lançamentos no GitHub](https://github.com/uri-travoski/my-notes/releases), onde está cada versão. A assinatura é a conferência que conta, e o seu sistema faz essa conferência por você: ela é checada contra uma chave que não está em lugar nenhum do nosso site, então um arquivo trocado é reprovado nessa conferência, diga o que disser a página ao lado."
       ]
     },
     "family-sharing": {
@@ -1173,7 +1173,7 @@
       "q": "Posso criar meu próprio tema de cores?",
       "a": [
         "Sim, com Pro. Abra Configurações > Aparência e escolha **Novo tema**. Escolha seis cores (Fundo, Barra lateral, Borda, Texto, Texto atenuado e Ênfase) e o app sugere o resto, enquanto o app atrás do painel mostra seu tema conforme você avança. Uma verificação de contraste aponta qualquer texto difícil de ler e oferece **Corrigir tudo**. O botão Salvar é liberado assim que todas as verificações passam.",
-        "O menu de cada cartão de tema tem **Copiar código**, que copia o tema como um código de texto curto que você pode mandar para qualquer pessoa, e **Colar código de tema** adiciona um que você recebeu. [Você escolhe um tema para o modo claro e outro para o escuro](/br/help/appearance), **Favorito** no menu de um cartão coloca até três temas de cada modo no botão **Aparência** no rodapé, e os temas que você cria sincronizam com todos os seus dispositivos. Encontre mais na [página de temas](https://privacynotes.app/themes), onde você também pode enviar o seu. Digite o nome de um tema, como `frost`, no [Ninja](/br/help/ninja) para trocar para ele, ou `tema` para ver todos. O tema padrão é gratuito, e todos os outros temas exigem Pro."
+        "O menu de cada cartão de tema tem **Copiar código**, que copia o tema como um código de texto curto que você pode mandar para qualquer pessoa, e **Colar código de tema** adiciona um que você recebeu. [Você escolhe um tema para o modo claro e outro para o escuro](/br/help/appearance), **Favorito** no menu de um cartão coloca até três temas de cada modo no botão **Aparência** no rodapé, e os temas que você cria sincronizam com todos os seus dispositivos. Encontre mais na [página de temas](http://localhost:5173/themes), onde você também pode enviar o seu. Digite o nome de um tema, como `frost`, no [Ninja](/br/help/ninja) para trocar para ele, ou `tema` para ver todos. O tema padrão é gratuito, e todos os outros temas exigem Pro."
       ]
     },
     "note-font": {
@@ -1232,7 +1232,7 @@
       "q": "O que é o modo Zen?",
       "a": [
         "O modo Zen esconde tudo menos a nota que você está escrevendo: a barra lateral, a lista e o rodapé, e a barra de formatação também começa escondida. As abas abertas continuam no topo. Aperte Cmd+Shift+F no Mac ou Ctrl+Shift+F no Windows e no Linux, clique em **Modo Zen** no rodapé, ou clique com o botão direito em uma área vazia e escolha **Modo Zen**.",
-        "Para voltar, aperte Esc, as mesmas teclas de novo, ou **Sair do Zen** no topo da nota. **Mostrar barra de formatação** traz a barra de formatação de volta enquanto você continua no modo Zen. O modo Zen faz parte do Pro, e a [demonstração](https://try.privacynotes.app) permite experimentar sem conta."
+        "Para voltar, aperte Esc, as mesmas teclas de novo, ou **Sair do Zen** no topo da nota. **Mostrar barra de formatação** traz a barra de formatação de volta enquanto você continua no modo Zen. O modo Zen faz parte do Pro, e a [demonstração](http://localhost:5173/?demo=1) permite experimentar sem conta."
       ]
     },
     "date-format": {
@@ -1478,7 +1478,7 @@
       "q": "Como atualizar o app de desktop?",
       "a": [
         "Você não precisa. Os apps para Mac e Windows e o AppImage para Linux procuram uma atualização quando abrem, a cada 4 horas enquanto estão abertos e quando você fica online de novo ou volta para a janela, e baixam a atualização em segundo plano. Depois, um aviso diz **Atualização disponível**, com **Reiniciar** para concluir e **Changelog** para ver as novidades. Você também pode verificar na hora em Configurações > Sobre com **Verificar atualizações**.",
-        "O pacote .deb para Linux é atualizado com um novo download: o aviso dele oferece **Baixar**, que abre a [seção de downloads](https://privacynotes.app/br#downloads), e você instala o pacote novo por cima do antigo. Um .deb antigo demais para sincronizar com segurança pausa a sincronização até você atualizar. Se você instalou pelo Scoop no Windows, recomendamos migrar para o winget, porque assim o app se atualiza sozinho. O aviso tem **Copiar comando** para `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: feche o app e cole no PowerShell. Suas notas e configurações continuam no dispositivo. No Mac, o Homebrew não precisa de comando de atualização, porque o app se atualiza sozinho."
+        "O pacote .deb para Linux é atualizado com um novo download: o aviso dele oferece **Baixar**, que abre a [seção de downloads](http://localhost:5173/br#downloads), e você instala o pacote novo por cima do antigo. Um .deb antigo demais para sincronizar com segurança pausa a sincronização até você atualizar. Se você instalou pelo Scoop no Windows, recomendamos migrar para o winget, porque assim o app se atualiza sozinho. O aviso tem **Copiar comando** para `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: feche o app e cole no PowerShell. Suas notas e configurações continuam no dispositivo. No Mac, o Homebrew não precisa de comando de atualização, porque o app se atualiza sozinho."
       ]
     }
   }

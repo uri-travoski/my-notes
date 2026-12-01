@@ -297,11 +297,11 @@ export function renderHtml(items: RoadmapItem[], labels: Record<RoadmapStatus, s
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap - PrivacyNotes</title>
 <meta name="description" content="Where PrivacyNotes is headed: native apps for every platform and an independent security audit.">
-<link rel="canonical" href="https://privacynotes.app/roadmap">
+<link rel="canonical" href="http://localhost:5173/roadmap">
 <meta property="og:title" content="Roadmap - PrivacyNotes">
 <meta property="og:description" content="Where PrivacyNotes is headed: native apps for every platform and an independent security audit.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://privacynotes.app/roadmap">
+<meta property="og:url" content="http://localhost:5173/roadmap">
 <meta property="og:site_name" content="PrivacyNotes">
 ${ogLocaleTag()}
 ${OG_IMAGE_TAGS}

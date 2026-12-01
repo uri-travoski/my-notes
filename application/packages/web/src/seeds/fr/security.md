@@ -36,17 +36,17 @@ Connecté avec Google, Apple ou GitHub ? Tu peux basculer entre les deux premiè
 
 ## Vérifie par toi-même
 
-[Instructions de vérification détaillées sur GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Instructions de vérification détaillées sur GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Ouvre l'onglet réseau de ton navigateur, puis modifie une note. Regarde ce que nous recevons : un bloc de texte illisible.
 - [ ] Lis le code de chiffrement. Il est public, et assez court pour être lu d'une traite.
 
 | Quoi | Où |
 | --- | --- |
-| Le chiffrement lui-même | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Ce que reçoit notre serveur | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Ce qu'un attaquant peut et ne peut pas faire | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Comment signaler une faille | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Le chiffrement lui-même | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Ce que reçoit notre serveur | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Ce qu'un attaquant peut et ne peut pas faire | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Comment signaler une faille | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Une seule serrure couvre tout
 > Notes, entrées de journal, signets, éléments du coffre et pièces jointes sont chiffrés de la même façon. [[L'emménagement]] montre comment faire venir chacun d'eux.

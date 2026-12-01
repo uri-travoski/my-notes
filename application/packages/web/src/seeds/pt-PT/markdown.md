@@ -190,8 +190,8 @@ Põe um local numa nota com **Inserir** > **Localização**. O mapa vem do nosso
 
 Há dois tipos, e são diferentes de propósito.
 
-- Uma ligação web abre um site: [privacynotes.app](https://privacynotes.app/pt)
-- Uma ligação web pode ter texto ao passar o rato. Aponta para [esta](https://privacynotes.app/pt/help "As nossas páginas de ajuda") e espera.
+- Uma ligação web abre um site: [localhost:5173](http://localhost:5173/pt)
+- Uma ligação web pode ter texto ao passar o rato. Aponta para [esta](http://localhost:5173/pt/help "As nossas páginas de ajuda") e espera.
 - Uma ligação entre notas abre outra nota tua: [[Como as tuas notas estão protegidas]]
 
 Os dois têm botão na barra. A corrente faz uma ligação web. Os parênteses retos fazem uma ligação entre notas: listam as tuas notas e escolhes a que queres. Escrever `[[` faz o mesmo.

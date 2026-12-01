@@ -36,17 +36,17 @@ Přihlašuješ se přes Google, Apple nebo GitHub? Mezi prvními dvěma možnost
 
 ## Ověř si to sám
 
-[Podrobný návod k ověření na GitHubu](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Podrobný návod k ověření na GitHubu](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Otevři v prohlížeči záložku Síť a pak uprav poznámku. Podívej se, co k nám dorazí: blok nečitelného textu.
 - [ ] Přečti si kód šifrování. Je veřejný a dost krátký na to, abys ho dočetl najednou.
 
 | Co | Kde |
 | --- | --- |
-| Samotné šifrování | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Co dostává náš server | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Co útočník může a nemůže | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Jak nahlásit díru | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Samotné šifrování | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Co dostává náš server | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Co útočník může a nemůže | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Jak nahlásit díru | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Jeden zámek pokrývá všechno
 > Poznámky, záznamy v deníku, záložky, položky trezoru i přílohy se šifrují stejně. [[Stěhování]] ukazuje, jak sem každou z těch věcí dostat.

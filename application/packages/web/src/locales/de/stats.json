@@ -166,7 +166,7 @@
       "question4": "Schlag zwei oder drei kleine Änderungen vor, die ich zwei Wochen lang ausprobieren kann, und was ich erfassen soll, um zu sehen, ob sie wirken.",
       "question5": "Weise auf alles hin, was ich mit einem Arzt besprechen sollte. Stelle keine Diagnose.",
       "question6": "Wenn dich die Daten unsicher lassen, stell mir zuerst bis zu drei Fragen.",
-      "footer": "Erstellt mit PrivacyNotes (privacynotes.app)",
+      "footer": "Erstellt mit PrivacyNotes (localhost:5173)",
       "period": "Zeitraum: {{from}} bis {{to}}",
       "trackerLine": "{{name}}: Schnitt {{avg}}, Tief {{low}}, Hoch {{high}}, {{count}} Tage",
       "trackerYesLine": "{{name}}: Ja an {{yes}} von {{count}} Tagen",

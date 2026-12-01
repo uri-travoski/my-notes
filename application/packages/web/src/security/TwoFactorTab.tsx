@@ -19,7 +19,7 @@ import { useAccountLogins } from '../accountLogins';
 type Factor = { id: string; status: string; factor_type: string; friendly_name?: string; created_at?: string };
 type Setup = { id: string; secret: string; uri: string; identity: string };
 
-const TOTP_ISSUER = 'PrivacyNotes.app';
+const TOTP_ISSUER = 'My Notes';
 const STEPS = ['scan', 'key', 'confirm'] as const;
 
 /** The same otpauth URI under the PrivacyNotes name and a readable account. */

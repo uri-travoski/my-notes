@@ -61,10 +61,9 @@ import { buf, keyFromPrf, prfOutput, prfResultsOf, signalUnknownCredential } fro
  * Spec: docs/contrib/passkeys.md (4.1, P15)
  */
 export const PASSKEY_SIGNIN_ORIGINS: Readonly<Record<string, string>> = Object.freeze({
-  'https://use.privacynotes.app': 'use.privacynotes.app',
-  'https://beta.privacynotes.app': 'beta.privacynotes.app',
   'http://localhost:5173': 'localhost',
   'http://localhost:5174': 'localhost',
+  'http://127.0.0.1:5173': '127.0.0.1',
 });
 
 /** The RP ID of an origin that offers passkey sign-in, or null. */

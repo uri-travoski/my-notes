@@ -62,12 +62,7 @@ function jsonLd(locale: string): string {
     url: ORIGIN,
     logo: `${ORIGIN}/marketing/brand/privacynotes-icon-color.png`,
     sameAs: [
-      'https://x.com/PrivacyNotesApp',
-      'https://mastodon.social/@privacynotes',
-      'https://www.reddit.com/r/PrivacyNotes/',
-      'https://www.youtube.com/@PrivacyNotesApp',
-      'https://www.facebook.com/PrivacyNotesApp/',
-      'https://github.com/LifetimeLabsHQ/PrivacyNotes.app',
+      'https://github.com/uri-travoski/my-notes',
     ],
   };
   const data = {
@@ -175,11 +170,11 @@ The free tier is a real tier, not a trial: 2 devices and 50 MB of storage, with 
 
 Available on the web, macOS, Windows, Linux, iOS and Android. The interface and help center are translated into ${Object.keys(LOCALE_TO_SLUG).length} languages.
 
-The app is open source: the web, desktop and mobile clients, the encryption layer and the threat model are all published. The server holds your notes only as ciphertext; [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) lists what else it keeps.
+The app is open source: the web, desktop and mobile clients, the encryption layer and the threat model are all published. The server holds your notes only as ciphertext; [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) lists what else it keeps.
 
 ## Product
 - [Homepage](${ORIGIN}/en): what it does, what it costs, and where to download it.
-- [Try it without signing up](https://try.privacynotes.app): the full app with sample content, running in the browser. Nothing you type is sent: a page you clip or a calendar you subscribe to is downloaded through our server, and a map is read from our map host.
+- [Try it without signing up](http://localhost:5173/?demo=1): the full app with sample content, running in the browser. Nothing you type is sent: a page you clip or a calendar you subscribe to is downloaded through your self-hosted server, and a map is read from it.
 - [Roadmap](${ORIGIN}/roadmap): what has shipped and what is next.
 - [Changelog](${ORIGIN}/changelog): every release, newest first.
 
@@ -189,7 +184,7 @@ The app is open source: the web, desktop and mobile clients, the encryption laye
 - [Every help answer in one file](${ORIGIN}/llms-full.txt): the same content in one fetch, about 17,700 tokens, when a second request is not possible.
 - [Every release in one file](${ORIGIN}/changelog.md): the whole changelog as plain text, newest first. Read it when the question is about what changed, what is new in a version, or where something moved.
 - [Security documentation index](${ORIGIN}/docs/index.md): the published security documents as plain text, with the sections of each. Read it when the question is about the encryption, what the server can read, how to verify any of it, or how sync resolves a conflict.
-- [Source, threat model and encryption code](https://github.com/LifetimeLabsHQ/PrivacyNotes.app): the repository the documents above are published from, with the clients beside them.
+- [Source, threat model and encryption code](https://github.com/uri-travoski/my-notes): the repository the documents above are published from, with the clients beside them.
 
 ## Press
 - [Brand assets](${ORIGIN}/brand): logos, wordmarks and usage rules.

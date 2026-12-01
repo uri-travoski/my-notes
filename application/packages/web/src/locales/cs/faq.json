@@ -74,8 +74,8 @@
     "try-before-signup": {
       "q": "Můžu si PrivacyNotes vyzkoušet bez zakládání účtu?",
       "a": [
-        "Ano. Demo na [try.privacynotes.app](https://try.privacynotes.app) je plná aplikace s ukázkovým obsahem: žádná registrace, žádný e-mail a žádný účet. Nic, co napíšeš, se neodesílá: stránka, kterou uložíš, nebo kalendář, který odebíráš, se stáhne přes náš server a mapa se čte z našeho serveru s mapami.",
-        "Co do dema vložíš, zůstane v tomto prohlížeči, dokud se demo tady znovu neotevře; chceš-li to odstranit hned, smaž data webu. Až si budeš chtít poznámky nechat, vytvoř si skutečný trezor na [use.privacynotes.app](https://use.privacynotes.app) a začni načisto: nejdřív si z dema zkopíruj všechno, co si chceš vzít s sebou."
+        "Ano. Demo na [localhost:5173/?demo=1](http://localhost:5173/?demo=1) je plná aplikace s ukázkovým obsahem: žádná registrace, žádný e-mail a žádný účet. Nic, co napíšeš, se neodesílá: stránka, kterou uložíš, nebo kalendář, který odebíráš, se stáhne přes náš server a mapa se čte z našeho serveru s mapami.",
+        "Co do dema vložíš, zůstane v tomto prohlížeči, dokud se demo tady znovu neotevře; chceš-li to odstranit hned, smaž data webu. Až si budeš chtít poznámky nechat, vytvoř si skutečný trezor na [localhost:5173](http://localhost:5173) a začni načisto: nejdřív si z dema zkopíruj všechno, co si chceš vzít s sebou."
       ]
     },
     "need-email": {
@@ -117,13 +117,13 @@
       "q": "Co o mých poznámkách PrivacyNotes vidí?",
       "a": [
         "Poznámky, názvy, značky a přílohy jsou vždy zašifrované, na tvém zařízení i na cestě na server. [Při vlastní správě](/cs/help/threat-model-levels), se kterou začíná každý účet vytvořený pomocí fráze, na naší straně není žádný dešifrovací klíč. Při registraci přes Google, Apple nebo GitHub se aplikace zeptá, kde má být klíč uložený, a začne možností „Ať je to jednoduché a pohodlné“. Ta uloží frázi na náš server zašifrovanou naším klíčem. V tomto režimu může náš server dešifrovat frázi, a tedy i tvoje poznámky. Nastavení > Účet > Správa klíče ukazuje aktuální režim a umožňuje ho změnit.",
-        "Vidíme údaje potřebné k provozu služby: veřejný klíč, který z tvé fráze vznikne, kolik položek a kolik zašifrovaného úložiště máš, kolik zařízení máš propojených, u každého zařízení jeho druh, verzi aplikace a kdy bylo naposledy online, čísla objednávek tvých nákupů a časové údaje synchronizace. [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) uvádí všechno. Naše omezení četnosti požadavků navíc vidí IP adresu každého požadavku, kterou do tvého účtu nezapisujeme. Pokud používáš jen frázi a [nemáš propojený účet Google, Apple ani GitHub](/cs/help/connected-logins), neznáme tvou e-mailovou adresu."
+        "Vidíme údaje potřebné k provozu služby: veřejný klíč, který z tvé fráze vznikne, kolik položek a kolik zašifrovaného úložiště máš, kolik zařízení máš propojených, u každého zařízení jeho druh, verzi aplikace a kdy bylo naposledy online, čísla objednávek tvých nákupů a časové údaje synchronizace. [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) uvádí všechno. Naše omezení četnosti požadavků navíc vidí IP adresu každého požadavku, kterou do tvého účtu nezapisujeme. Pokud používáš jen frázi a [nemáš propojený účet Google, Apple ani GitHub](/cs/help/connected-logins), neznáme tvou e-mailovou adresu."
       ]
     },
     "us-company": {
       "q": "PrivacyNotes provozuje americká firma. Ohrožuje to moje poznámky?",
       "a": [
-        "Tvé poznámky jsou zašifrované na tvém zařízení a při [vlastní správě](/cs/help/threat-model-levels) server nedrží nic, co by je otevřelo. Co napíšeš, k němu dorazí jen jako šifrovaná data, takže soudní příkaz z jakékoli země získá jen šifrovaná data, ať je firma zapsaná kdekoli. Ověř si to: kód je [open source na GitHubu](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) a síťový panel tvého prohlížeče ukazuje, že tvá slova odcházejí jen jako šifrovaná data.",
+        "Tvé poznámky jsou zašifrované na tvém zařízení a při [vlastní správě](/cs/help/threat-model-levels) server nedrží nic, co by je otevřelo. Co napíšeš, k němu dorazí jen jako šifrovaná data, takže soudní příkaz z jakékoli země získá jen šifrovaná data, ať je firma zapsaná kdekoli. Ověř si to: kód je [open source na GitHubu](https://github.com/uri-travoski/my-notes) a síťový panel tvého prohlížeče ukazuje, že tvá slova odcházejí jen jako šifrovaná data.",
         "Lifetime Labs LLC je americká firma proto, že to byl nejrychlejší způsob, jak dát naše projekty pod jedno jméno. Nikdo z týmu v USA nežije a tvé synchronizované poznámky jsou uložené v Curychu ve Švýcarsku.",
         "Zákon dosáhne na data, která služba potřebuje: tvůj veřejný klíč, časová razítka synchronizace, velikost úložiště, u každého zařízení jeho druh, verzi aplikace a kdy bylo naposledy online, čísla objednávek tvých nákupů, krátce žijící logy serveru a, pokud připojíš Google, Apple nebo GitHub, tento e-mail. S volbou „Ať je to jednoduché a pohodlné“ je na našem serveru uložená i tvá obnovovací fráze a ta otevírá tvé poznámky. Nastavení > Účet > Správa klíče tě přepne na vlastní správu. [Co PrivacyNotes vidí](/cs/help/what-can-you-see) uvádí víc."
       ]
@@ -199,7 +199,7 @@
       "a": [
         "Ano, standardní anglický seznam slov BIP-39: 2048 slov, přesně ten samý, který používají bitcoinové peněženky. Fráze generujeme auditovanou open source knihovnou [@scure/bip39](https://github.com/paulmillr/scure-bip39). Žádný vlastní seznam slov a žádná kryptografie z domácí kuchyně.",
         "Seznam je navržený na zapisování rukou: první čtyři písmena každého slova jsou jedinečná, takže rozmazané nebo zkrácené slovo je pořád jednoznačné, a podobně vypadající slova byla záměrně vynechána.",
-        "Protože jde o standardní seznam, můžeš si frázi zkontrolovat proti jakékoli veřejné referenci BIP-39, a náš šifrovací kód je [open source](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), takže si implementaci můžeš prověřit na vlastní oči."
+        "Protože jde o standardní seznam, můžeš si frázi zkontrolovat proti jakékoli veřejné referenci BIP-39, a náš šifrovací kód je [open source](https://github.com/uri-travoski/my-notes), takže si implementaci můžeš prověřit na vlastní oči."
       ]
     },
     "search-local": {
@@ -230,8 +230,8 @@
         "Nejdřív vznikl základ a lidé ho psali ručně, v době, kdy nástroje AI pro psaní kódu ještě nebyly natolik dobré, aby se jim dal svěřit. Šifrovací jádro, synchronizační protokol a přihlašování vznikaly vedle zaměstnání, dávno předtím, než aplikace měla jméno. Na jaře 2026, když byl ten základ pevný, jsme začali používat nástroje AI podle pevného protokolu: nejdřív na [překlady](/cs/help/translation-quality), pak na články nápovědy, pak na funkce rozhraní a opravy chyb.",
         "AI používáme, protože díky ní malý tým stíhá to, o co lidé žádají. Chyba, kterou nahlásí jediný člověk, bývá opravená už v další verzi, protože pomalé části práce jdou rychleji: hledání příčiny vzácné chyby, která by ručně zabrala týdny, tvorba částí rozhraní a udržování všech jazyků aktuálních. To, co stavíme, pořád vychází z přání, která nám lidé posílají, ne z toho, co navrhne nějaký nástroj.",
         "Každá změna jde stejnou cestou. Člověk si ji přečte a schválí. Pak proběhnou automatické kontroly: kontroly typů, testy a brány pro pravidla, která si sami stanovujeme, od slov, která aplikace používá, až po to, kolik kódu se načte při startu. Řadu těchto kontrol pomáhala psát AI a drží každou změnu na stejné úrovni, ať ji napsal kdokoli. AI také čte každou změnu podruhé a upozorňuje na okrajové případy, které unavenému recenzentovi mohou uniknout. Toto druhé čtení lidskou kontrolu doplňuje a nikdy ji nenahrazuje.",
-        "Změny šifrování, synchronizace a přihlašování procházejí nejpřísnější kontrolou, řádek po řádku, a před vydáním musí projít stejnými testy. Návrh toho kódu i kompromisy, které dělá, jsou popsané v našem [modelu hrozeb](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), takže můžeš posoudit rozhodnutí, a ne jen kód.",
-        "To všechno si můžeš ověřit sám nebo sama. Kód aplikace je [veřejný](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), každá verze má v [changelogu](/changelog) datum a [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md) ukazuje, jak si v prohlížeči ověřit naše hlavní bezpečnostní tvrzení. Samostatně platí, že aplikace tvoje poznámky nikdy nepošle žádné AI ([podrobnosti](/cs/help/no-ai)). Tuhle otázku slýcháme často. Tahle stránka je odpověď, za kterou stojíme."
+        "Změny šifrování, synchronizace a přihlašování procházejí nejpřísnější kontrolou, řádek po řádku, a před vydáním musí projít stejnými testy. Návrh toho kódu i kompromisy, které dělá, jsou popsané v našem [modelu hrozeb](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), takže můžeš posoudit rozhodnutí, a ne jen kód.",
+        "To všechno si můžeš ověřit sám nebo sama. Kód aplikace je [veřejný](https://github.com/uri-travoski/my-notes), každá verze má v [changelogu](/changelog) datum a [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md) ukazuje, jak si v prohlížeči ověřit naše hlavní bezpečnostní tvrzení. Samostatně platí, že aplikace tvoje poznámky nikdy nepošle žádné AI ([podrobnosti](/cs/help/no-ai)). Tuhle otázku slýcháme často. Tahle stránka je odpověď, za kterou stojíme."
       ]
     },
     "burn-notes": {
@@ -244,16 +244,16 @@
     "open-source": {
       "q": "Je PrivacyNotes open source?",
       "a": [
-        "Ano. Webová, počítačová i mobilní aplikace jsou zveřejněné na [GitHubu](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) spolu se šifrovacím kódem, který tvoje poznámky mění v nečitelný text, a s modelem hrozeb popisujícím, co která část chrání. Je to přesně ten kód, ze kterého sestavujeme vydání.",
+        "Ano. Webová, počítačová i mobilní aplikace jsou zveřejněné na [GitHubu](https://github.com/uri-travoski/my-notes) spolu se šifrovacím kódem, který tvoje poznámky mění v nečitelný text, a s modelem hrozeb popisujícím, co která část chrání. Je to přesně ten kód, ze kterého sestavujeme vydání.",
         "Právě tohle mění slib v něco, co si můžeš ověřit. Šifrování se dá přečíst na jedno posezení, v záložce sítě v prohlížeči [uvidíš vlastní poznámky odcházet jako nečitelný text](/cs/help/what-can-you-see) a aplikaci si můžeš sestavit vlastními silami a [porovnat ji s tou, kterou vydáváme](/cs/help/verify-download). Při vlastní správě nemusíš nám věřit ani slovo."
       ]
     },
     "report-vulnerability": {
       "q": "Našel jsem bezpečnostní chybu. Kam ji mám nahlásit?",
       "a": [
-        "Nahlas to soukromě [na GitHubu](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new). Pokud GitHub použít nemůžeš, napiš na sec@lifetimelabs.dev. Stejná adresa je uvedená také v našem [security.txt](https://privacynotes.app/.well-known/security.txt) na naší vlastní doméně, takže si ještě před odesláním můžeš ověřit, že je pravá.",
-        "Odpovídáme, a když oprava vyžaduje koordinaci, domluvíme si s tebou termín zveřejnění dřív, než cokoli půjde ven. Hlášení míří rovnou k lidem, kteří ten kód napsali, a kdo chce uvedení jména, dostane ho. [Testuj proti ukázce na try.privacynotes.app](/cs/help/try-before-signup) nebo proti jednorázovému účtu, nikdy ne proti cizím poznámkám.",
-        "Než hlášení odešleš, ověř ho na aktuálním vydání a podle našeho [modelu hrozeb](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), který uvádí omezení, o kterých už víme a která přijímáme. Nástroje s umělou inteligencí jsou vítány, ale každé tvrzení si sám ověř v aplikaci, napiš, pokud nástroj pomáhal s psaním hlášení, a nikdy nezveřejňuj neověřený nález jako první: chybné veřejné tvrzení lidi znepokojí dřív, než ho někdo stihne ověřit. Úplné pokyny jsou v [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#reporting-a-vulnerability). Dotazy na to, jak aplikace funguje, jsou vítány kdekoli, pokud jsou položeny jako dotazy."
+        "Nahlas to soukromě [na GitHubu](https://github.com/uri-travoski/my-notes/security/advisories/new). Pokud GitHub použít nemůžeš, napiš na GitHub Security Advisories. Stejná adresa je uvedená také v našem [security.txt](http://localhost:5173/.well-known/security.txt) na naší vlastní doméně, takže si ještě před odesláním můžeš ověřit, že je pravá.",
+        "Odpovídáme, a když oprava vyžaduje koordinaci, domluvíme si s tebou termín zveřejnění dřív, než cokoli půjde ven. Hlášení míří rovnou k lidem, kteří ten kód napsali, a kdo chce uvedení jména, dostane ho. [Testuj proti ukázce na localhost:5173/?demo=1](/cs/help/try-before-signup) nebo proti jednorázovému účtu, nikdy ne proti cizím poznámkám.",
+        "Než hlášení odešleš, ověř ho na aktuálním vydání a podle našeho [modelu hrozeb](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), který uvádí omezení, o kterých už víme a která přijímáme. Nástroje s umělou inteligencí jsou vítány, ale každé tvrzení si sám ověř v aplikaci, napiš, pokud nástroj pomáhal s psaním hlášení, a nikdy nezveřejňuj neověřený nález jako první: chybné veřejné tvrzení lidi znepokojí dřív, než ho někdo stihne ověřit. Úplné pokyny jsou v [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#reporting-a-vulnerability). Dotazy na to, jak aplikace funguje, jsou vítány kdekoli, pokud jsou položeny jako dotazy."
       ]
     },
     "lost-phrase": {
@@ -289,9 +289,9 @@
     "delete-account": {
       "q": "Jak smažu svůj účet?",
       "a": [
-        "Účet můžeš smazat v aplikaci nebo v prohlížeči. V prohlížeči se přihlas na [use.privacynotes.app](https://use.privacynotes.app). Pak otevři **Nastavení > Účet**, zvol **Smazat účet a data...**, vyber **Smazat data v cloudu a účet**, napiš DELETE a zvol **Trvale smazat**. Pokud máš zapnuté 2FA, aplikace si vyžádá nový kód z autentizátoru. Smazání nejde vrátit zpět, takže si nejdřív [vyexportuj, co si chceš nechat](/cs/help/export) (Nastavení > Přenos).",
+        "Účet můžeš smazat v aplikaci nebo v prohlížeči. V prohlížeči se přihlas na [localhost:5173](http://localhost:5173). Pak otevři **Nastavení > Účet**, zvol **Smazat účet a data...**, vyber **Smazat data v cloudu a účet**, napiš DELETE a zvol **Trvale smazat**. Pokud máš zapnuté 2FA, aplikace si vyžádá nový kód z autentizátoru. Smazání nejde vrátit zpět, takže si nejdřív [vyexportuj, co si chceš nechat](/cs/help/export) (Nastavení > Přenos).",
         "**Co se maže:** tvoje synchronizované poznámky, úkoly, deníky, položky trezoru, soubory a obrázky, historie poznámek, nastavení, zařízení, propojené způsoby přihlášení, kopie obnovovací fráze uložená na serveru, pokud sis ji zvolil(a), záznam o Pro a samotný účet. Vymažou se i lokální data na zařízení, ze kterého mažeš. [Aktivní předplatné úložiště je potřeba nejdřív zrušit](/cs/help/manage-storage-addon) v Nastavení > Úložiště; to, které už má naplánované ukončení, smazání nebrání.",
-        "**Co zůstává:** pokud jsi měl(a) předplatné úložiště, jeho záznamy zůstávají kvůli fakturaci a vrácení peněz. Může zůstat i minimální identifikátor účtu, aby se staré přihlašovací tokeny dál odmítaly. Ani jedno neobsahuje tvoje poznámky ani soubory a ani jedno automaticky nevyprší. Poskytovatel naší databáze uchovává logy a denní zálohy sedm dní, takže záloha pořízená před smazáním může obsahovat tvoje zašifrovaná data až týden. Zašifrované kopie tvých souborů můžou zůstat v našem koši souborů a v zálohách až 30 dní. Paddle, Apple a Google uchovávají vlastní záznamy o transakcích podle svých zásad. Podrobnosti jsou v [zásadách ochrany osobních údajů](https://lifetimelabs.dev/privacy/), které také vysvětlují, jak nás požádat o smazání uchovávaných osobních údajů."
+        "**Co zůstává:** pokud jsi měl(a) předplatné úložiště, jeho záznamy zůstávají kvůli fakturaci a vrácení peněz. Může zůstat i minimální identifikátor účtu, aby se staré přihlašovací tokeny dál odmítaly. Ani jedno neobsahuje tvoje poznámky ani soubory a ani jedno automaticky nevyprší. Poskytovatel naší databáze uchovává logy a denní zálohy sedm dní, takže záloha pořízená před smazáním může obsahovat tvoje zašifrovaná data až týden. Zašifrované kopie tvých souborů můžou zůstat v našem koši souborů a v zálohách až 30 dní. Paddle, Apple a Google uchovávají vlastní záznamy o transakcích podle svých zásad. Podrobnosti jsou v [zásadách ochrany osobních údajů](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md), které také vysvětlují, jak nás požádat o smazání uchovávaných osobních údajů."
       ]
     },
     "what-syncs": {
@@ -344,7 +344,7 @@
       "q": "Kde má aplikace na disku uložené moje poznámky?",
       "a": [
         "V jedné složce na instalaci, v datové oblasti aplikací tvého účtu. Kde ta složka je, záleží na platformě:",
-        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, u AppImage `app.privacynotes.appimage`, protože si nese vlastní webový engine, a drží si tak vlastní profil\n- **Android, iOS**: soukromé úložiště aplikace, které žádná jiná aplikace neotevře\n- **Prohlížeč**: profil tvého prohlížeče, pod `use.privacynotes.app`",
+        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, u AppImage `app.privacynotes.appimage`, protože si nese vlastní webový engine, a drží si tak vlastní profil\n- **Android, iOS**: soukromé úložiště aplikace, které žádná jiná aplikace neotevře\n- **Prohlížeč**: profil tvého prohlížeče, pod `localhost:5173`",
         "Každá poznámka je tam jeden zapečetěný blok s názvem, textem a značkami uvnitř, který otevře klíč odvozený z tvé obnovovací fráze při odemčení. Čitelné zůstane jen to, co potřebuje místní index: identifikátory, časy, druh položky a příznaky jako připnutá nebo smazaná. Tvá nastavení jsou tam také zapečetěná, kromě toho, co uzamykací obrazovka potřebuje ještě před odemčením, například přepínač zámku aplikace a barvy a název motivu, který používáš. Ve složce je uložená i tvá obnovovací fráze, aby se aplikace otevřela, aniž by se na ni ptala. Pokud by někdo mohl tu složku zkopírovat, zapni zámek aplikace v Nastavení > Zabezpečení, který pak drží frázi jen za zámkem.",
         "Když chceš poznámky přenést na jiné zařízení nebo si nechat vlastní kopii, použij **Nastavení > Záloha > Ručně** a vyber „Všechno, šifrovaně (.pnbackupz)“. Obsahuje tvoje poznámky, soubory a nastavení (historie poznámky a PIN zámku aplikace v ní nejsou), je zašifrovaná klíčem z tvojí fráze a [obnovíš ji svou frází na jakémkoli zařízení](/cs/help/restore-backup). [Víc o zálohách](/cs/help/backup-strategy)."
       ]
@@ -375,7 +375,7 @@
       "a": [
         "Ano. Trezor drží tvoje přihlašovací údaje, karty a klíče SSH, šifrované na tvém zařízení. Bezplatné rozšíření prohlížeče vyplní přihlašovací údaje jen na webu, ke kterému patří. [Import z Bitwardenu](/cs/help/import/bitwarden) přenese tvoje hesla jedním krokem.",
         "Hlavním klíčem je tvoje [obnovovací fráze](/cs/help/phrase-vs-password), ne PIN. PIN nebo přístupový kód zamyká zařízení, kde už jsi přihlášený, podobně jako kód v telefonu. Rozšíření má vlastní PIN nebo přístupový kód, oddělený od toho v aplikaci. Po 10 chybných pokusech během 30 dnů rozšíření ten prohlížeč odpojí.",
-        "Pro nejsilnější zámek zvol v Nastavení > Zabezpečení > PIN místo 4místného PINu přístupový kód a přístupový kód zvol i pro rozšíření. Nech zapnuté šifrování disku a zámek obrazovky počítače. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Pro nejsilnější zámek zvol v Nastavení > Zabezpečení > PIN místo 4místného PINu přístupový kód a přístupový kód zvol i pro rozšíření. Nech zapnuté šifrování disku a zámek obrazovky počítače. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "note-size-limit": {
@@ -390,7 +390,7 @@
       "q": "Co se stane s mými poznámkami, když PrivacyNotes skončí?",
       "a": [
         "Zůstanou ti. Tvoje poznámky, úkoly, záznamy v deníku a položky trezoru žijí na tvém zařízení, protože aplikace je local-first, a [jejich export do Markdownu, JSON nebo HTML funguje offline](/cs/help/export). Obrázek nebo soubor na zařízení zůstane, jakmile ho tam přidáš nebo otevřeš, a ten, který toto zařízení nikdy neotevřelo, se stáhne, až ho otevřeš, takže si [dělej úplnou zálohu](/cs/help/backup-strategy): stáhne každý obrázek a soubor, který tomuto zařízení chybí, a řekne ti, když některý stáhnout nejde.",
-        "Šifrovací kód je také [open source](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), takže formát zůstane nezávisle čitelný i ve světě, kde by naše servery přes noc zmizely."
+        "Šifrovací kód je také [open source](https://github.com/uri-travoski/my-notes), takže formát zůstane nezávisle čitelný i ve světě, kde by naše servery přes noc zmizely."
       ]
     },
     "free-vs-pro": {
@@ -432,7 +432,7 @@
       "q": "Jaká jsou pravidla pro vrácení peněz?",
       "a": [
         "30 dní bez otázek, u nákupu kartou nebo v obchodě s aplikacemi. Pokud pro tebe Pro není, požádej do 30 dnů od nákupu o plné vrácení peněz a poputují zpátky na původní platební metodu. Zákazníci v EU mají navíc zákonné právo odstoupit od smlouvy do 14 dnů. [Platby kryptoměnou](/cs/help/pay-with-crypto) jsou konečné a vrátit se nedají.",
-        "Platby zpracovává Paddle, [náš oficiální prodejce (merchant of record)](/cs/help/paddle-privacy), takže vrácení peněz řeší Paddle přímo: odpověz na e-mail s potvrzením nákupu nebo navštiv [paddle.net](https://paddle.net). Úplná pravidla jsou v [podmínkách služby](https://lifetimelabs.dev/terms/#refunds)."
+        "Platby zpracovává Paddle, [náš oficiální prodejce (merchant of record)](/cs/help/paddle-privacy), takže vrácení peněz řeší Paddle přímo: odpověz na e-mail s potvrzením nákupu nebo navštiv [paddle.net](https://paddle.net). Úplná pravidla jsou v [podmínkách služby](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "paddle-privacy": {
@@ -461,7 +461,7 @@
     "platforms": {
       "q": "Na jakých platformách PrivacyNotes běží?",
       "a": [
-        "Web, macOS, Windows, Linux, [iOS a Android](/cs/help/play-vs-apk). Každá aplikace stojí na stejném jádru, šifruje tvoje poznámky na tvém zařízení stejným způsobem a synchronizuje se přes stejný účet. Nejnovější verze jsou vždycky v [sekci ke stažení](https://privacynotes.app/cs#downloads).",
+        "Web, macOS, Windows, Linux, [iOS a Android](/cs/help/play-vs-apk). Každá aplikace stojí na stejném jádru, šifruje tvoje poznámky na tvém zařízení stejným způsobem a synchronizuje se přes stejný účet. Nejnovější verze jsou vždycky v [sekci ke stažení](http://localhost:5173/cs#downloads).",
         "Nativní aplikace potřebují macOS 13 nebo novější, Windows 10 nebo novější, iOS 17.4 nebo novější, Android 7.0 nebo novější, případně linuxovou distribuci s webkit2gtk 4.1 (Ubuntu 22.04+, Debian 12+ nebo srovnatelná). Pod těmito verzemi se aplikace nenainstaluje ani nespustí - použij radši webovou aplikaci.",
         "Webová aplikace je plnohodnotný člen, ne náhradní řešení: drží tvoje poznámky na tvém zařízení a [funguje offline](/cs/help/offline), takže jakýkoli moderní prohlížeč je vždycky cesta dovnitř."
       ]
@@ -471,7 +471,7 @@
       "a": [
         "Často pár dní. Malá přání a hlášení chyb se obvykle dostanou do příští verze a nové verze vycházejí skoro každý týden, ne jen párkrát do roka. [Changelog](/changelog) je toho záznamem: každá položka má datum, je napsaná srozumitelně a říká, co se změnilo. Přečti si měsíc zpátky a budeš přesně vědět, co od nás čekat, ještě než aplikaci něco svěříš.",
         "To tempo vychází z toho, jak je práce rozdělená. Šifrovací jádro, synchronizační protokol a přihlašování napsali lidé vedle svých zaměstnání, dávno předtím, než aplikace měla jméno. Když tenhle základ na jaře 2026 stál, začali jsme podle pevného protokolu ([jak je používáme](/cs/help/vibe-coded)) používat nástroje AI pro psaní kódu: nejdřív na [překlady](/cs/help/translation-quality), pak na články nápovědy, pak na funkce rozhraní a opravy nekritických chyb, kde jsou dobré v dohledávání vzácných okrajových případů, které by jinak zabraly týdny, a v psaní testovacích skriptů, které drží víc vývojářů u jednoho standardu. Proto se vyplatí splnit i přání jediného člověka, místo aby čekalo za tím, co je na vrcholu seznamu.",
-        "Každý řádek si před vydáním přečte a schválí člověk a změny šifrování, synchronizace nebo přihlašování procházejí nejpřísnější kontrolou. Ten kód je [veřejný](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), aby sis ho mohl přečíst místo toho, abys nám věřil. Víc o týmu a o tom, jak pracujeme, najdeš na naší [stránce o nás](https://lifetimelabs.dev/about).",
+        "Každý řádek si před vydáním přečte a schválí člověk a změny šifrování, synchronizace nebo přihlašování procházejí nejpřísnější kontrolou. Ten kód je [veřejný](https://github.com/uri-travoski/my-notes), aby sis ho mohl přečíst místo toho, abys nám věřil. Víc o týmu a o tom, jak pracujeme, najdeš na naší [stránce o nás](https://github.com/uri-travoski/my-notes).",
         "Samotná aplikace tvoje poznámky nikdy nepředá žádné AI a jediná funkce s AI, kterou má, běží jen na tvém zařízení, pokud ji zapneš ([podrobnosti](/cs/help/no-ai)). Ten slib stojí samostatně a nemění se."
       ]
     },
@@ -486,9 +486,9 @@
       "q": "Jak nainstaluju aplikaci pro Android přes Obtainium?",
       "a": [
         "Obtainium je bezplatná opensourcová aplikace pro Android, která instaluje jiné aplikace přímo z jejich stránek s vydáními. Od teď je to způsob, jak instalaci PrivacyNotes na Androidu doporučujeme, protože je to jediná cesta, která se sama udržuje aktuální. Už ji máš? Klepni na odznak a přidá PrivacyNotes za tebe.",
-        "[![Získat na Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.privacynotes%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FLifetimeLabsHQ%2FPrivacyNotes.app%22%2C%22author%22%3A%22LifetimeLabsDev%22%2C%22name%22%3A%22PrivacyNotes%22%7D)",
+        "[![Získat na Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.mynotes.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Furi-travoski%2Fmy-notes%22%2C%22author%22%3A%22uri-travoski%22%2C%22name%22%3A%22My%20Notes%22%7D)",
         "Ještě ji nemáš? Nejdřív nainstaluj [Obtainium](https://obtainium.imranr.dev/), přidej aplikaci a vlož tohle:",
-        "`https://github.com/LifetimeLabsHQ/PrivacyNotes.app`",
+        "`https://github.com/uri-travoski/my-notes`",
         "Obtainium čte naše vydání, vybere soubor APK a nainstaluje každou novou verzi, jakmile vyjde. Účet Google není v žádné fázi potřeba.",
         "Obtainium není naše aplikace a Android tě u každé instalace pořád žádá o potvrzení, takže aktualizace přijde jako oznámení a jedno klepnutí, ne potichu. Soubor APK je stejné sestavení jako na naší stránce ke stažení a je [podepsané stejným klíčem](/cs/help/verify-download), takže pokud už máš aplikaci nainstalovanou ručně, Obtainium tuhle instalaci převezme: nic neodinstalováváš a znovu se nepřihlašuješ. Bez něj ti aplikace umí jen [dát vědět uvnitř](/cs/help/android-updates), že je nová verze připravená."
       ]
@@ -497,14 +497,14 @@
       "q": "Jakými jazyky aplikace mluví?",
       "a": [
         "Angličtina, němčina, francouzština, italština, španělština, nizozemština, polština, čeština, slovenština, katalánština, turečtina, švédština, ukrajinština, ruština, japonština, korejština, tradiční čínština, thajština, arabština a portugalština v evropské i brazilské variantě. Aplikace se ve výchozím nastavení řídí jazykem systému, nebo si na každém zařízení můžeš jeden pevně nastavit v Nastavení > Jazyk.",
-        "[Překlady jsou zdarma pro všechny](/cs/help/translation-quality), ne bonus k Pro. Další jazyky jsou v plánu; pokud ten tvůj chybí, napiš nám na [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) nebo [Reddit](https://www.reddit.com/r/PrivacyNotes/)."
+        "[Překlady jsou zdarma pro všechny](/cs/help/translation-quality), ne bonus k Pro. Další jazyky jsou v plánu; pokud ten tvůj chybí, napiš nám na [GitHub](https://github.com/uri-travoski/my-notes/issues) nebo [Reddit](https://github.com/uri-travoski/my-notes/discussions)."
       ]
     },
     "translation-quality": {
       "q": "Jak vznikají překlady aplikace?",
       "a": [
         "Nejdřív píšeme angličtinu. [Každý jazyk pak přeloží agent AI](/cs/help/languages) podle společného glosáře, v registru stanoveném pro daný jazyk, a druhý agent před vydáním zkontroluje každou dávku z hlediska přesnosti, terminologie a registru. Rodilí mluvčí procházejí vzorek, nejdřív nejnovější jazyky a texty o zabezpečení, přihlášení a platbách, a dvě automatické kontroly zastaví sestavení, dokud nějaký překlad chybí nebo je zastaralý. Překlady jsou zdarma v každém tarifu, nejsou výhodou vyhrazenou pro Pro.",
-        "Kterýkoli z nich můžeš vylepšit. Jestli ti nějaká věta v tvém jazyce zní křivě, [nahlas překlad](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml): svůj jazyk, obrazovku, kde je, a co tam má být místo toho. Opravy vyjdou v další verzi."
+        "Kterýkoli z nich můžeš vylepšit. Jestli ti nějaká věta v tvém jazyce zní křivě, [nahlas překlad](https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml): svůj jazyk, obrazovku, kde je, a co tam má být místo toho. Opravy vyjdou v další verzi."
       ]
     },
     "markdown-syntax": {
@@ -594,14 +594,14 @@
       "q": "Může nástroj příkazového řádku nebo AI agent číst moje poznámky?",
       "a": [
         "Ne. Příkaz `privacynotes` drží token, který umí jen přidávat poznámky, a veřejný klíč, který umí jen zapečetit poznámku pro tvůj účet, nikdy ne klíč, který tvoje poznámky otevírá. Poznámka se zašifruje na počítači, na kterém příkaz běží, a čeká na serveru zapečetěná, dokud ji některá z tvých aplikací neotevře a nezařadí do složky Agent. Agent, nebo kdokoli, kdo token zkopíruje, tak může poznámky přidávat, ale nemůže otevřít, změnit ani smazat poznámky, které už máš.",
-        "Token je uložený v souboru, který na tom počítači přečte jen tvůj uživatelský účet. Chceš-li jeden počítač odpojit hned, zvol vedle něj Odebrat v Nastavení > CLI; Vypnout odpojí všechny. Server vidí, že poznámka dorazila, kdy a její velikost zaokrouhlenou nahoru. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Token je uložený v souboru, který na tom počítači přečte jen tvůj uživatelský účet. Chceš-li jeden počítač odpojit hned, zvol vedle něj Odebrat v Nastavení > CLI; Vypnout odpojí všechny. Server vidí, že poznámka dorazila, kdy a její velikost zaokrouhlenou nahoru. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "browser-extension-security": {
       "q": "Může rozšíření prohlížeče číst moje poznámky?",
       "a": [
         "Ne. Rozšíření nikdy nedrží klíč, který otevírá tvé poznámky. Každou uloženou stránku zamkne dřív, než opustí tvůj prohlížeč, a jedna z tvých aplikací z ní při další synchronizaci udělá poznámku.",
-        "Když zapneš přihlašovací údaje, rozšíření vidí tvoje přihlašovací údaje a přístupové klíče v nich uložené, karty, veřejnou polovinu klíčů SSH, záložky a názvy tvých odemčených značek a složek (názvy složek v Pro), nikdy text poznámky ani soukromý klíč SSH. Chrání je PIN nebo přístupový kód, který pro rozšíření nastavíš, oddělený od toho v aplikaci. Po 10 špatných pokusech během 30 dnů se prohlížeč odpojí, takže kopii tvého prohlížeče nejde otevřít hádáním. Přihlašovací údaje se zamknou, když počítač nezaznamená žádný vstup z klávesnice ani myši po dobu, kterou si v rozšíření zvolíš (15 minut, pokud to nezměníš), nejpozději po 7 dnech a vždy při zavření prohlížeče. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Když zapneš přihlašovací údaje, rozšíření vidí tvoje přihlašovací údaje a přístupové klíče v nich uložené, karty, veřejnou polovinu klíčů SSH, záložky a názvy tvých odemčených značek a složek (názvy složek v Pro), nikdy text poznámky ani soukromý klíč SSH. Chrání je PIN nebo přístupový kód, který pro rozšíření nastavíš, oddělený od toho v aplikaci. Po 10 špatných pokusech během 30 dnů se prohlížeč odpojí, takže kopii tvého prohlížeče nejde otevřít hádáním. Přihlašovací údaje se zamknou, když počítač nezaznamená žádný vstup z klávesnice ani myši po dobu, kterou si v rozšíření zvolíš (15 minut, pokud to nezměníš), nejpozději po 7 dnech a vždy při zavření prohlížeče. Podrobnosti jsou v našem [modelu hrozeb](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "contacts": {
@@ -636,7 +636,7 @@
     "ask-an-ai": {
       "q": "Můžu na pomoc s PrivacyNotes použít vlastního AI agenta?",
       "a": [
-        "Ano, a centrum nápovědy jsme na to postavili. Každá odpověď je zveřejněná jako jeden textový soubor na [llms-full.txt](https://privacynotes.app/llms-full.txt), takže si asistent přečte všechno najednou. Rámeček na konci každé stránky nápovědy zkopíruje hotový prompt: vlož ho do ChatGPT, Claude, Gemini nebo asistenta, kterého už používáš, a zeptej se ve svém jazyce.",
+        "Ano, a centrum nápovědy jsme na to postavili. Každá odpověď je zveřejněná jako jeden textový soubor na [llms-full.txt](http://localhost:5173/llms-full.txt), takže si asistent přečte všechno najednou. Rámeček na konci každé stránky nápovědy zkopíruje hotový prompt: vlož ho do ChatGPT, Claude, Gemini nebo asistenta, kterého už používáš, a zeptej se ve svém jazyce.",
         "Když tě pošleme k nástroji, kterému už věříš, jsme z toho úplně venku a nikdy se nedozvíme, na co ses ptal. Vlastní chatbot by znamenal, že tvoje dotazy končí na našich serverech, a dotazy k poznámkové aplikaci s sebou často nesou obsah poznámek. To je něco jiného než samotná aplikace, která tvoje poznámky nikdy neposílá žádné AI ([podrobnosti](/cs/help/no-ai)).",
         "Nikdy nevkládej asistentovi obnovovací frázi, PIN ani text poznámky. Žádná odpověď je nepotřebuje, zkopírovaný prompt asistentovi říká, aby je odmítl, a všechno, co napíšeš do cizího chatu, už opustilo tvoje zařízení."
       ]
@@ -674,8 +674,8 @@
     "passkey-sign-in": {
       "q": "Můžu se do PrivacyNotes přihlásit přístupovým klíčem?",
       "a": [
-        "Ano. V prohlížeči na [use.privacynotes.app](https://use.privacynotes.app) může přístupový klíč na novém zařízení nahradit psaní [obnovovací fráze](/cs/help/phrase-vs-password). Zvol „Přihlášení frází“ a pak „Přihlásit se přístupovým klíčem“. Tvoje aplikace pro přístupové klíče se zeptá na otisk prstu, obličej nebo heslo zařízení a přihlášení pokračuje jako u napsané fráze, takže [dvoufázové přihlášení](/cs/help/enable-2fa) pořád chce svůj kód.",
-        "Přístupový klíč nejdřív přidej v prohlížeči, kde máš otevřený svůj trezor: otevři Nastavení > Zabezpečení > 2FA / Přístupové klíče a zvol „Přidat přístupový klíč“. Zeptá se na tvůj PIN nebo přístupový kód, pokud ho máš nastavený, a na aktuální kód 2FA, pokud je 2FA zapnuté. Ulož ho mimo PrivacyNotes (na svém zařízení, na bezpečnostním klíči nebo v jiné aplikaci pro přístupové klíče) - rozšíření prohlížeče PrivacyNotes na use.privacynotes.app nefunguje, aby se přístupový klíč pro přihlášení nedal zamknout uvnitř vlastního trezoru. Přidat jich můžeš až 10. Tvoje fráze funguje dál.",
+        "Ano. V prohlížeči na [localhost:5173](http://localhost:5173) může přístupový klíč na novém zařízení nahradit psaní [obnovovací fráze](/cs/help/phrase-vs-password). Zvol „Přihlášení frází“ a pak „Přihlásit se přístupovým klíčem“. Tvoje aplikace pro přístupové klíče se zeptá na otisk prstu, obličej nebo heslo zařízení a přihlášení pokračuje jako u napsané fráze, takže [dvoufázové přihlášení](/cs/help/enable-2fa) pořád chce svůj kód.",
+        "Přístupový klíč nejdřív přidej v prohlížeči, kde máš otevřený svůj trezor: otevři Nastavení > Zabezpečení > 2FA / Přístupové klíče a zvol „Přidat přístupový klíč“. Zeptá se na tvůj PIN nebo přístupový kód, pokud ho máš nastavený, a na aktuální kód 2FA, pokud je 2FA zapnuté. Ulož ho mimo PrivacyNotes (na svém zařízení, na bezpečnostním klíči nebo v jiné aplikaci pro přístupové klíče) - rozšíření prohlížeče PrivacyNotes na localhost:5173 nefunguje, aby se přístupový klíč pro přihlášení nedal zamknout uvnitř vlastního trezoru. Přidat jich můžeš až 10. Tvoje fráze funguje dál.",
         "Aplikace pro přístupové klíče, které podporují rozšíření WebAuthn PRF, přihlašují jedním kliknutím. Aplikace bez podpory PRF po tobě při přidání přístupového klíče jednou chtějí nastavit heslo k přístupovému klíči a zadáváš ho po dotyku přístupového klíče na novém zařízení. Heslo k přístupovému klíči nejde resetovat: když na něj zapomeneš, přihlas se obnovovací frází, tento přístupový klíč odeber a přidej nový.",
         "V obou režimech je tvoje fráze na tvém zařízení zašifrovaná tajnými klíči, které jsou uložené jen v tvé aplikaci pro přístupové klíče (a s heslem k přístupovému klíči, pokud je nastavené). Žádný z těchto tajných klíčů neopustí tvoje zařízení. Přístupový klíč i případné heslo k němu uchovávej na místě, které otevřeš jen ty."
       ]
@@ -891,7 +891,7 @@
       "q": "Jak PrivacyNotes řeší GDPR a moje práva k datům?",
       "a": [
         "Hlavně tím, že drží co nejméně. Zaregistruj se frází a není tu žádné jméno, e-mail ani identita, o kterou by šlo žádat: tvoje data jsou šifrovaný text pod náhodným veřejným klíčem, [hostovaný v Curychu ve Švýcarsku a v EU](/cs/help/data-location). Přihlas se přes Google, Apple nebo GitHub a e-mail a ID účtu tohoto přihlášení jsou navázané na ten klíč. Platební údaje zůstávají u [Paddlu](https://www.paddle.com), Applu nebo Googlu; my uchováváme záznamy o objednávkách a předplatném potřebné k udělení a obnovení nákupů.",
-        "Většina práv je samoobslužná, bez jakéhokoli formuláře: přístup a přenositelnost jsou Nastavení > Přenos ([kompletní export v otevřených formátech](/cs/help/export)), výmaz je Nastavení > Účet > „Smazat účet a data...“ (některé záznamy o fakturaci a zabezpečení zůstávají, [podívej se, co smazání odstraní](/cs/help/delete-account)) a oprava je úprava tvých poznámek. Formální verze, včetně toho, jak se na nás obrátit s čímkoli, co aplikace neumí sama, je v [zásadách ochrany osobních údajů](https://lifetimelabs.dev/privacy/)."
+        "Většina práv je samoobslužná, bez jakéhokoli formuláře: přístup a přenositelnost jsou Nastavení > Přenos ([kompletní export v otevřených formátech](/cs/help/export)), výmaz je Nastavení > Účet > „Smazat účet a data...“ (některé záznamy o fakturaci a zabezpečení zůstávají, [podívej se, co smazání odstraní](/cs/help/delete-account)) a oprava je úprava tvých poznámek. Formální verze, včetně toho, jak se na nás obrátit s čímkoli, co aplikace neumí sama, je v [zásadách ochrany osobních údajů](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md)."
       ]
     },
     "referral-links": {
@@ -906,7 +906,7 @@
       "q": "Pro mám zaplacené, ale není aktivní. Co teď?",
       "a": [
         "Dej tomu minutu a pak aplikaci obnov. Po platbě se aplikace asi 20 sekund dotazuje serveru a odemkne se sama, a obnovení stránky navíc zkontroluje stav Pro znovu při spuštění. [Platba kryptoměnou](/cs/help/pay-with-crypto) trvá déle a pruh ukazuje, jak pokročila. Pokud platba dorazila, ale aktivace se vleče, ukáže se pruh s hláškou „Platba byla přijata, ale aktivace Pro trvá déle než obvykle“ - tenhle stav se skoro vždycky vyřeší sám. [Ve verzích z obchodů](/cs/help/store-purchases) se nákup, který se nepodaří ověřit, zkusí znovu po restartu aplikace, a na Androidu peníze za nákup, který se nikdy neaktivuje, Google Play automaticky vrátí do 3 dnů.",
-        "Pořád zamčeno? Skoro vždycky jde o záměnu účtů: Pro se váže na účet, který byl přihlášený při nákupu, takže jiná fráze - nebo přihlášení přes Google, Apple nebo GitHub místo tvého trezoru na frázi - je jiný účet. Porovnej ID účtu v Nastavení > ID & Sync na zařízení, kde nákup proběhl. Pokud to opravdu drhne, [nahlas to](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) a přilož to ID účtu: identifikuje nákup a o tvých poznámkách neprozradí nic."
+        "Pořád zamčeno? Skoro vždycky jde o záměnu účtů: Pro se váže na účet, který byl přihlášený při nákupu, takže jiná fráze - nebo přihlášení přes Google, Apple nebo GitHub místo tvého trezoru na frázi - je jiný účet. Porovnej ID účtu v Nastavení > ID & Sync na zařízení, kde nákup proběhl. Pokud to opravdu drhne, [nahlas to](https://github.com/uri-travoski/my-notes/issues) a přilož to ID účtu: identifikuje nákup a o tvých poznámkách neprozradí nic."
       ]
     },
     "manage-storage-addon": {
@@ -1040,7 +1040,7 @@
     "shared-computer": {
       "q": "Můžu používat PrivacyNotes na sdíleném nebo veřejném počítači?",
       "a": [
-        "Ano. Otevři webovou aplikaci na https://use.privacynotes.app, přihlas se obnovovací frází a než budeš pokračovat, zruš zaškrtnutí **Věřit tomuto zařízení**. Prohlížeč pak drží přihlášení jen v dané kartě: zavřením karty nebo okna se odhlásíš a při další návštěvě se znovu zeptá na celou frázi. Nic se neinstaluje a nic nemusíš nosit na flashce.",
+        "Ano. Otevři webovou aplikaci na http://localhost:5173, přihlas se obnovovací frází a než budeš pokračovat, zruš zaškrtnutí **Věřit tomuto zařízení**. Prohlížeč pak drží přihlášení jen v dané kartě: zavřením karty nebo okna se odhlásíš a při další návštěvě se znovu zeptá na celou frázi. Nic se neinstaluje a nic nemusíš nosit na flashce.",
         "Tvé poznámky jsou na počítači zašifrované a fráze, která je otevírá, odejde spolu s kartou. Zámek aplikace a biometrické odemknutí tam zůstávají vypnuté, protože oboje ukládá do zařízení chráněnou kopii tvé fráze. Políčko se ukáže jen při přihlášení [obnovovací frází](/cs/help/lost-phrase): přihlášení přes Google, Apple nebo GitHub zařízení vždy považuje za důvěryhodné. Až skončíš, odhlas se, což z toho prohlížeče smaže i zašifrovanou kopii tvých poznámek. Na vlastních zařízeních nech políčko zaškrtnuté, aby přihlášení zůstalo."
       ]
     },
@@ -1084,7 +1084,7 @@
       "q": "Jak zjistím, že stažená aplikace je pravá?",
       "a": [
         "Každé sestavení, které vydáváme, je podepsané a tvůj operační systém ten podpis ověří, než cokoli spustí. Sestavení pro macOS podepisuje a notarizuje Apple. Instalátory pro Windows nesou podpis Authenticode, který si přečteš ve Vlastnosti > Digitální podpisy. Android APK je podepsané naším vlastním klíčem, a proto Android odmítne každou aktualizaci, která není od nás. Aplikace pro iPhone a iPad je podepsaná Applem a instaluje se jenom přes App Store. [Desktopové aplikace také odmítnou aktualizaci, která není podepsaná naším klíčem](/cs/help/desktop-updates).",
-        "Stahuj jen z PrivacyNotes.app nebo z našich [vydání na GitHubu](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases), kde je každá verze. Rozhoduje podpis a tvůj systém ho ověří za tebe: ověřuje se proti klíči, který na našem webu vůbec není, takže vyměněný soubor tou kontrolou neprojde, ať na stránce vedle stojí cokoli."
+        "Stahuj jen z PrivacyNotes.app nebo z našich [vydání na GitHubu](https://github.com/uri-travoski/my-notes/releases), kde je každá verze. Rozhoduje podpis a tvůj systém ho ověří za tebe: ověřuje se proti klíči, který na našem webu vůbec není, takže vyměněný soubor tou kontrolou neprojde, ať na stránce vedle stojí cokoli."
       ]
     },
     "family-sharing": {
@@ -1173,7 +1173,7 @@
       "q": "Můžu si vytvořit vlastní barevné téma?",
       "a": [
         "Ano, s Pro. Otevři Nastavení > Vzhled a zvol **Nové téma**. Vyber šest barev (Pozadí, Postranní panel, Ohraničení, Text, Tlumený text a Akcent) a aplikace dopočítá zbytek, zatímco aplikace za panelem průběžně ukazuje tvoje téma. Kontrola kontrastu upozorní na každý špatně čitelný text a nabídne **Opravit vše**. Uložit jde, jakmile projdou všechny kontroly.",
-        "Nabídka na každé kartě tématu má **Kopírovat kód**, které zkopíruje téma jako krátký textový kód, jenž můžeš komukoli poslat, a **Vložit kód tématu** přidá kód, který ti někdo poslal. [Vybereš jedno téma pro světlý režim a jedno pro tmavý](/cs/help/appearance), **Oblíbené** v nabídce karty dá až tři témata pro každý režim do tlačítka **Vzhled** v zápatí a témata, která vytvoříš, se synchronizují na všechna tvoje zařízení. Další najdeš na [stránce s tématy](https://privacynotes.app/themes), kde můžeš přidat i to svoje. Napiš do [Ninja](/cs/help/ninja) název tématu, třeba `frost`, a přepneš na něj, nebo `téma` a uvidíš je všechna. Výchozí téma je zdarma a všechna ostatní témata potřebují Pro."
+        "Nabídka na každé kartě tématu má **Kopírovat kód**, které zkopíruje téma jako krátký textový kód, jenž můžeš komukoli poslat, a **Vložit kód tématu** přidá kód, který ti někdo poslal. [Vybereš jedno téma pro světlý režim a jedno pro tmavý](/cs/help/appearance), **Oblíbené** v nabídce karty dá až tři témata pro každý režim do tlačítka **Vzhled** v zápatí a témata, která vytvoříš, se synchronizují na všechna tvoje zařízení. Další najdeš na [stránce s tématy](http://localhost:5173/themes), kde můžeš přidat i to svoje. Napiš do [Ninja](/cs/help/ninja) název tématu, třeba `frost`, a přepneš na něj, nebo `téma` a uvidíš je všechna. Výchozí téma je zdarma a všechna ostatní témata potřebují Pro."
       ]
     },
     "note-font": {
@@ -1232,7 +1232,7 @@
       "q": "Co je režim Zen?",
       "a": [
         "Režim Zen skryje všechno kromě poznámky, kterou píšeš: postranní panel, seznam a zápatí, a panel nástrojů je zpočátku skrytý také. Otevřené karty zůstanou nahoře. Stiskni Cmd+Shift+F na Macu nebo Ctrl+Shift+F na Windows a Linuxu, klikni na **Režim Zen** v zápatí, nebo klikni pravým tlačítkem na prázdné místo a zvol **Režim Zen**.",
-        "Zpátky se dostaneš klávesou Esc, stejnou zkratkou nebo tlačítkem **Ukončit Zen** nahoře v poznámce. **Zobrazit panel formátování** vrátí panel nástrojů a ty přitom zůstaneš v režimu Zen. Režim Zen je součástí Pro a v [ukázce](https://try.privacynotes.app) si ho můžeš vyzkoušet bez účtu."
+        "Zpátky se dostaneš klávesou Esc, stejnou zkratkou nebo tlačítkem **Ukončit Zen** nahoře v poznámce. **Zobrazit panel formátování** vrátí panel nástrojů a ty přitom zůstaneš v režimu Zen. Režim Zen je součástí Pro a v [ukázce](http://localhost:5173/?demo=1) si ho můžeš vyzkoušet bez účtu."
       ]
     },
     "date-format": {
@@ -1478,7 +1478,7 @@
       "q": "Jak aktualizovat aplikaci pro počítač?",
       "a": [
         "Nemusíš nic dělat. Aplikace pro Mac a Windows a AppImage pro Linux hledají aktualizaci při spuštění, každé 4 hodiny, dokud jsou otevřené, a když jsi znovu online nebo se vrátíš do okna, a stáhnou ji na pozadí. Pak se objeví upozornění **Dostupná aktualizace** s tlačítkem **Restartovat** na dokončení a **Changelog**, kde uvidíš, co je nového. Můžeš to zkontrolovat i hned v Nastavení > O aplikaci tlačítkem **Zkontrolovat aktualizace**.",
-        "Balíček .deb pro Linux se aktualizuje novým stažením: jeho upozornění nabízí **Stáhnout**, které otevře [sekci se staženími](https://privacynotes.app/cs#downloads), a nový balíček nainstaluješ přes starý. Balíček .deb, který je na bezpečnou synchronizaci příliš starý, synchronizaci pozastaví, dokud to neuděláš. Pokud máš aplikaci na Windows nainstalovanou přes Scoop, doporučujeme přejít na winget, protože se pak aplikace aktualizuje sama. Upozornění má tlačítko **Kopírovat příkaz** pro `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: zavři aplikaci a vlož ho do PowerShellu. Tvé poznámky a nastavení zůstanou v zařízení. Na Macu Homebrew žádný příkaz k aktualizaci nepotřebuje, protože aplikace se aktualizuje sama."
+        "Balíček .deb pro Linux se aktualizuje novým stažením: jeho upozornění nabízí **Stáhnout**, které otevře [sekci se staženími](http://localhost:5173/cs#downloads), a nový balíček nainstaluješ přes starý. Balíček .deb, který je na bezpečnou synchronizaci příliš starý, synchronizaci pozastaví, dokud to neuděláš. Pokud máš aplikaci na Windows nainstalovanou přes Scoop, doporučujeme přejít na winget, protože se pak aplikace aktualizuje sama. Upozornění má tlačítko **Kopírovat příkaz** pro `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: zavři aplikaci a vlož ho do PowerShellu. Tvé poznámky a nastavení zůstanou v zařízení. Na Macu Homebrew žádný příkaz k aktualizaci nepotřebuje, protože aplikace se aktualizuje sama."
       ]
     }
   }

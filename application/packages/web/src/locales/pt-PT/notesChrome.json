@@ -7,7 +7,7 @@
     "conflict": "Uma das tuas notas tem um conflito de sincronização que precisa da tua decisão. Resolve-o na caixa e tenta novamente."
   },
   "moveScreen": {
-    "title": "A app mudou-se para use.privacynotes.app",
+    "title": "A app mudou-se para localhost:5173",
     "bodySignIn": "Inicia sessão lá com a tua frase de recuperação ou com \"{{scanQr}}\". Este dispositivo sincroniza primeiro, por isso todas as tuas notas ficam à tua espera lá, e aqui nada é apagado.",
     "openNotes": "Abre as tuas notas aqui uma vez para resolver isto",
     "showPhrase": "Mostrar a minha frase de recuperação",

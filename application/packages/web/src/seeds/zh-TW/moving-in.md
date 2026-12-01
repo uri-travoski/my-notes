@@ -24,7 +24,7 @@ title: 搬家
 - [ ] 把檔案拖到這個視窗的任何位置
 - [ ] 打開五則你在意的筆記，確認一下
 
-我們的匯入指南在這裡：[privacynotes.app/tw/help](https://privacynotes.app/tw/help)
+我們的匯入指南在這裡：[privacynotes.app/tw/help](http://localhost:5173/tw/help)
 
 > [!tip] 舊的匯出檔留一個月
 > 先匯入，用個幾週，再把檔案刪除。不用急，而且試了也不會弄丟什麼。
@@ -43,14 +43,14 @@ title: 搬家
 - [ ] 把瀏覽器書籤匯出成 `.html` 檔
 - [ ] 匯入那個檔案：**設定 > 轉移 > 匯入 > 瀏覽器書籤**
 
-你也可以把連結貼進一則空白筆記。標題和網站圖示會自己出現：[privacynotes.app/tw/help/import/browser-bookmarks](https://privacynotes.app/tw/help/import/browser-bookmarks)
+你也可以把連結貼進一則空白筆記。標題和網站圖示會自己出現：[privacynotes.app/tw/help/import/browser-bookmarks](http://localhost:5173/tw/help/import/browser-bookmarks)
 
 ## 密碼
 
 - [ ] 匯入 Bitwarden 的 `.json` 檔，或瀏覽器的密碼 `.csv`
 - [ ] **匯完之後馬上把那個檔案刪除**
 
-怎麼匯入瀏覽器密碼：[privacynotes.app/tw/help/import/browser-passwords](https://privacynotes.app/tw/help/import/browser-passwords)
+怎麼匯入瀏覽器密碼：[privacynotes.app/tw/help/import/browser-passwords](http://localhost:5173/tw/help/import/browser-passwords)
 
 > [!warning] 密碼匯出檔是明文
 > 任何人打開那個檔案，就能讀到裡面每一組密碼。匯入之後檢查 **保險庫**，接著刪除檔案，再把垃圾桶清空。

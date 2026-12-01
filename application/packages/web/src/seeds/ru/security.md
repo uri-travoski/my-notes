@@ -36,17 +36,17 @@ title: Как защищены ваши заметки
 
 ## Проверьте сами
 
-[Подробные инструкции по проверке на GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Подробные инструкции по проверке на GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Откройте вкладку «Сеть» в браузере и отредактируйте заметку. Посмотрите, что мы получаем: один блок нечитаемого текста.
 - [ ] Прочитайте код шифрования. Он публичный и достаточно короткий, чтобы осилить его за один раз.
 
 | Что | Где |
 | --- | --- |
-| Само шифрование | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Что получает наш сервер | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Что может и чего не может злоумышленник | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Как сообщить об уязвимости | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Само шифрование | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Что получает наш сервер | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Что может и чего не может злоумышленник | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Как сообщить об уязвимости | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Один замок на всё
 > Заметки, записи дневника, закладки, элементы Сейфа и вложенные файлы зашифрованы одинаково. [[Переезд]] показывает, как перенести каждое из них.

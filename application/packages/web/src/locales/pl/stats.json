@@ -180,7 +180,7 @@
       "question4": "Zaproponuj dwie lub trzy małe zmiany, które mogę wypróbować przez dwa tygodnie, i co śledzić, aby sprawdzić, czy działają.",
       "question5": "Wskaż wszystko, co warto omówić z lekarzem. Nie stawiaj diagnozy.",
       "question6": "Jeśli dane pozostawiają wątpliwości, najpierw zadaj mi maksymalnie trzy pytania.",
-      "footer": "Wygenerowano w PrivacyNotes (privacynotes.app)",
+      "footer": "Wygenerowano w PrivacyNotes (localhost:5173)",
       "period": "Okres: od {{from}} do {{to}}",
       "trackerLine": "{{name}}: średnia {{avg}}, min. {{low}}, maks. {{high}}, dni: {{count}}",
       "trackerYesLine": "{{name}}: tak w {{yes}} z {{count}} dni",

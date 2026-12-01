@@ -24,7 +24,7 @@ title: ย้ายเข้ามา
 - [ ] ลากไฟล์มาวางที่ใดก็ได้ในหน้าต่างนี้
 - [ ] เปิดโน้ตห้ารายการที่คุณสนใจแล้วตรวจดู
 
-คู่มือการนำเข้าของเราอยู่ที่นี่: [privacynotes.app/th/help](https://privacynotes.app/th/help)
+คู่มือการนำเข้าของเราอยู่ที่นี่: [privacynotes.app/th/help](http://localhost:5173/th/help)
 
 > [!tip] เก็บไฟล์ส่งออกเก่าไว้สักเดือน
 > นำเข้าไฟล์ ใช้แอปสักสองสามสัปดาห์ แล้วค่อยลบไฟล์ ไม่ต้องรีบ และการลองก็ไม่มีทางทำให้ต้นฉบับหาย
@@ -43,14 +43,14 @@ title: ย้ายเข้ามา
 - [ ] ส่งออกบุ๊กมาร์กเบราว์เซอร์เป็นไฟล์ `.html`
 - [ ] นำเข้าไฟล์นั้น: **การตั้งค่า > โอนย้าย > นำเข้า > บุ๊กมาร์กจากเบราว์เซอร์**
 
-คุณยังวางลิงก์ลงในโน้ตเปล่าได้ด้วย ชื่อและไอคอนเว็บไซต์จะมาเอง: [privacynotes.app/th/help/import/browser-bookmarks](https://privacynotes.app/th/help/import/browser-bookmarks)
+คุณยังวางลิงก์ลงในโน้ตเปล่าได้ด้วย ชื่อและไอคอนเว็บไซต์จะมาเอง: [privacynotes.app/th/help/import/browser-bookmarks](http://localhost:5173/th/help/import/browser-bookmarks)
 
 ## รหัสผ่าน
 
 - [ ] นำเข้าไฟล์ `.json` จาก Bitwarden หรือไฟล์รหัสผ่าน `.csv` จากเบราว์เซอร์ของคุณ
 - [ ] **ลบไฟล์นั้นทันทีหลังจากนำเข้า**
 
-วิธีนำเข้ารหัสผ่านจากเบราว์เซอร์: [privacynotes.app/th/help/import/browser-passwords](https://privacynotes.app/th/help/import/browser-passwords)
+วิธีนำเข้ารหัสผ่านจากเบราว์เซอร์: [privacynotes.app/th/help/import/browser-passwords](http://localhost:5173/th/help/import/browser-passwords)
 
 > [!warning] ไฟล์ส่งออกรหัสผ่านเป็นข้อความธรรมดา
 > ใครก็ตามที่เปิดไฟล์นั้นจะอ่านรหัสผ่านทุกรายการในไฟล์ได้ นำเข้าไฟล์ ตรวจดู **ตู้นิรภัย** แล้วลบไฟล์และล้างถังขยะ

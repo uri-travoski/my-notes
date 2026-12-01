@@ -109,22 +109,16 @@ export type DoorReply = { kind: 'prompt' } | { kind: 'fallback' };
 // `isOurOrigin` instead.
 // Spec: docs/contrib/passkeys.md (section 5.4, two content scripts, P4)
 export const PASSKEY_MATCHES = ['https://*/*', 'http://localhost/*'];
-export const PASSKEY_EXCLUDES = ['https://privacynotes.app/*', 'https://*.privacynotes.app/*'];
+export const PASSKEY_EXCLUDES = ['http://localhost:5173/*', 'http://127.0.0.1:5173/*'];
 
-/** A message or port from one of the extension's own pages (the popup, as
- *  a popup or as a small window), by its address: a popup window carries
- *  `sender.tab`, and Firefox sets it on `tabs.sendMessage` too (review 4). */
 export function fromOwnPage(sender: { id?: string; url?: string } | undefined, extensionId: string | undefined, extensionUrl: string): boolean {
   return !!sender && !!extensionId && sender.id === extensionId && !!sender.url?.startsWith(extensionUrl);
 }
 
-/** The address families that never get a passkey prompt: our own app and
- *  site, and the app's two development ports. */
 export function isOurOrigin(origin: string): boolean {
   try {
     const u = new URL(origin);
-    if (u.protocol === 'https:' && (u.hostname === 'privacynotes.app' || u.hostname.endsWith('.privacynotes.app'))) return true;
-    return u.protocol === 'http:' && u.hostname === 'localhost' && (u.port === '5173' || u.port === '5174');
+    return u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1') && (u.port === '5173' || u.port === '5174');
   } catch {
     return true;
   }

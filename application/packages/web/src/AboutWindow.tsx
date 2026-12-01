@@ -54,21 +54,21 @@ export default function AboutWindow() {
       <p className="select-text text-small text-pn-muted">
         {t('about.windowVersion', { version: VERSION })}
       </p>
-      <p className="text-small text-pn-muted">© 2026 Lifetime Labs LLC</p>
+      <p className="text-small text-pn-muted">© 2026 My Notes Contributors</p>
       {/* Labels reuse the site header keys. /changelog and /themes are
           English-only pages, so only the homepage and the help hub take a
           locale slug. */}
       <div className="mt-4 flex w-full max-w-[210px] flex-col gap-2">
         <button onClick={() => void openExternal(marketingHomeHref())} className={buttonClass}>
-          PrivacyNotes.app
+          localhost:5173
         </button>
-        <button onClick={() => void openExternal(`${marketingHomeHref()}#downloads`)} className={buttonClass}>
+        <button onClick={() => void openExternal('https://github.com/uri-travoski/my-notes/releases')} className={buttonClass}>
           {t('header.downloads')}
         </button>
         <button onClick={() => void openExternal(siteHref('/themes'))} className={buttonClass}>
           {t('header.themes')}
         </button>
-        <button onClick={() => void openExternal(siteHref('/changelog'))} className={buttonClass}>
+        <button onClick={() => void openExternal('https://github.com/uri-travoski/my-notes/releases')} className={buttonClass}>
           {t('header.changelog')}
         </button>
         <button onClick={() => void openExternal(siteHref(helpPath(activeLocale())))} className={buttonClass}>

@@ -4,13 +4,12 @@ import { FacebookLogo, MastodonLogo, RedditLogo, XLogo, YoutubeLogo } from './ic
  *  requests go to GitHub and nowhere else, so every surface that lists these
  *  shows the GitHub links apart from them. */
 export const FOLLOW_LINKS = [
-  { href: 'https://x.com/PrivacyNotesApp', label: 'X.com', rel: 'noopener noreferrer', Icon: XLogo },
-  { href: 'https://www.reddit.com/r/PrivacyNotes/', label: 'Reddit', rel: 'noopener noreferrer', Icon: RedditLogo },
-  // rel="me" is required by Mastodon to verify this link back to the profile.
-  { href: 'https://mastodon.social/@privacynotes', label: 'Mastodon', rel: 'noopener noreferrer me', Icon: MastodonLogo },
-  { href: 'https://www.youtube.com/@PrivacyNotesApp', label: 'YouTube', rel: 'noopener noreferrer', Icon: YoutubeLogo },
-  { href: 'https://www.facebook.com/PrivacyNotesApp/', label: 'Facebook', rel: 'noopener noreferrer', Icon: FacebookLogo },
+  { href: 'https://github.com/uri-travoski/my-notes', label: 'GitHub', rel: 'noopener noreferrer', Icon: XLogo },
+  { href: 'https://github.com/uri-travoski/my-notes/discussions', label: 'Discussions', rel: 'noopener noreferrer', Icon: RedditLogo },
+  { href: 'https://github.com/uri-travoski/my-notes/releases', label: 'Releases', rel: 'noopener noreferrer', Icon: MastodonLogo },
+  { href: 'http://localhost:5173', label: 'Web App', rel: 'noopener noreferrer', Icon: YoutubeLogo },
+  { href: 'https://github.com/uri-travoski/my-notes/issues', label: 'Issues', rel: 'noopener noreferrer', Icon: FacebookLogo },
 ] as const;
 
 /** The GitHub template picker: every issue template plus the security contact. */
-export const GITHUB_NEW_ISSUE = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new/choose';
+export const GITHUB_NEW_ISSUE = 'https://github.com/uri-travoski/my-notes/issues/new/choose';

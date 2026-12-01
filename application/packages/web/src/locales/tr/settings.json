@@ -786,7 +786,7 @@
     "add": "Bu cihaza ekle",
     "storage": "Bu cihazda: {{size}}",
     "engine": "Eklenti motoru",
-    "footer": "Her eklentiyi seçip test ediyoruz ve her dosyayı kendi sunucumuzda, plugins.privacynotes.app adresinde barındırıyoruz. Eklenti motoruna ihtiyaç duyan ilk eklenti motoru ({{size}}) bir kez indirir, sonraki eklentiler de onu ortak kullanır.",
+    "footer": "Her eklentiyi seçip test ediyoruz ve her dosyayı kendi sunucumuzda, localhost:8080 adresinde barındırıyoruz. Eklenti motoruna ihtiyaç duyan ilk eklenti motoru ({{size}}) bir kez indirir, sonraki eklentiler de onu ortak kullanır.",
     "removeAllConfirm": "Tüm eklentiler bu cihazdan kaldırılsın mı? Onları istediğiniz zaman yeniden indirebilirsiniz.",
     "stopJobConfirm": "Bu, hâlâ süren işi durdurur.",
     "builtIn": "Bu cihazda yerleşik",

@@ -36,17 +36,17 @@ title: โน้ตของคุณได้รับการปกป้อ�
 
 ## ตรวจสอบด้วยตัวเอง
 
-[คำแนะนำการตรวจสอบแบบละเอียดบน GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[คำแนะนำการตรวจสอบแบบละเอียดบน GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] เปิดแท็บเครือข่ายของเบราว์เซอร์ แล้วแก้ไขโน้ต ดูว่าเราได้รับอะไร: ข้อความที่อ่านไม่ออกหนึ่งก้อน
 - [ ] อ่านโค้ดเข้ารหัส โค้ดนี้เปิดเผยต่อสาธารณะ และสั้นพอที่จะอ่านจบในรอบเดียว
 
 | อะไร | ที่ไหน |
 | --- | --- |
-| ตัวการเข้ารหัส | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| สิ่งที่เซิร์ฟเวอร์ของเราได้รับ | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| สิ่งที่ผู้โจมตีทำได้และทำไม่ได้ | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| วิธีรายงานช่องโหว่ | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| ตัวการเข้ารหัส | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| สิ่งที่เซิร์ฟเวอร์ของเราได้รับ | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| สิ่งที่ผู้โจมตีทำได้และทำไม่ได้ | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| วิธีรายงานช่องโหว่ | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] กุญแจดอกเดียวครอบคลุมทุกอย่าง
 > โน้ต บันทึกประจำวัน บุ๊กมาร์ก รายการในตู้นิรภัย และไฟล์แนบ ถูกเข้ารหัสด้วยวิธีเดียวกัน [[ย้ายเข้ามา]] แสดงวิธีนำแต่ละอย่างเข้ามา

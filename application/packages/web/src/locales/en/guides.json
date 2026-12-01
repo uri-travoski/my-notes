@@ -580,7 +580,7 @@
           "h": "Where your locations go",
           "p": [
             "Journal records where an entry happened. A place it recorded with coordinates becomes a map in a Places part at the end of the entry, and the first one is also the entry's own place, on its location chip.",
-            "A place Journal only named has nothing to pin, so it becomes a link that searches OpenStreetMap for that name. The maps load from our own server, maps.privacynotes.app, when you open the entry. A search link sends nothing until you click it."
+            "A place Journal only named has nothing to pin, so it becomes a link that searches OpenStreetMap for that name. The maps load from our own server, localhost:8080, when you open the entry. A search link sends nothing until you click it."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Export your Microsoft To Do tasks in three steps",
           "p": [
-            "Microsoft To Do has no built-in export button yet, so we built a free, open-source [Microsoft To Do exporter](https://todo.privacynotes.app) that runs directly in your browser on Windows, Mac, Linux, and mobile."
+            "Microsoft To Do has no built-in export button yet, so we built a free, open-source [Microsoft To Do exporter](http://localhost:5173) that runs directly in your browser on Windows, Mac, Linux, and mobile."
           ],
           "steps": [
-            "Open [todo.privacynotes.app](https://todo.privacynotes.app) and click **Sign in with Microsoft**.",
+            "Open [localhost:5173](http://localhost:5173) and click **Sign in with Microsoft**.",
             "Allow read-only access (`Tasks.Read`) so your browser can read your lists without changing or deleting anything.",
             "Click **Fetch my Microsoft To Do data**, then click **Download ZIP (recommended)** to save your lists, tasks, subtasks, notes, and attachments locally."
           ]

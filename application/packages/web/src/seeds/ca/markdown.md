@@ -190,8 +190,8 @@ Posa un lloc en una nota amb **Insereix** > **Ubicació**. El mapa ve del nostre
 
 N'hi ha de dues menes, i es veuen diferents a propòsit.
 
-- Un enllaç web obre un lloc: [privacynotes.app](https://privacynotes.app/ca)
-- Un enllaç web pot portar un text emergent. Passa el punter per sobre d'[aquest](https://privacynotes.app/ca/help "Les nostres pàgines d'ajuda") i espera.
+- Un enllaç web obre un lloc: [localhost:5173](http://localhost:5173/ca)
+- Un enllaç web pot portar un text emergent. Passa el punter per sobre d'[aquest](http://localhost:5173/ca/help "Les nostres pàgines d'ajuda") i espera.
 - Un enllaç de nota obre una altra nota teva: [[Com estan protegides les teves notes]]
 
 Tots dos tenen botó a la barra. La cadena fa un enllaç web. Els claudàtors fan un enllaç de nota: llisten les teves notes i tries la que vols. Escriure `[[` fa el mateix.

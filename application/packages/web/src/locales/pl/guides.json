@@ -580,7 +580,7 @@
           "h": "Dokąd trafiają Twoje lokalizacje",
           "p": [
             "Dziennik zapisuje, gdzie miał miejsce wpis. Miejsce zapisane ze współrzędnymi staje się mapą w części „Places” na końcu wpisu, a pierwsze z nich jest też własnym miejscem wpisu, na jego chipie lokalizacji.",
-            "Miejsce, które Dziennik tylko nazwał, nie ma czego przypiąć, więc staje się linkiem, który szuka tej nazwy w OpenStreetMap. Mapy ładują się z naszego własnego serwera, maps.privacynotes.app, gdy otwierasz wpis. Link wyszukiwania nic nie wysyła, dopóki go nie klikniesz."
+            "Miejsce, które Dziennik tylko nazwał, nie ma czego przypiąć, więc staje się linkiem, który szuka tej nazwy w OpenStreetMap. Mapy ładują się z naszego własnego serwera, localhost:8080, gdy otwierasz wpis. Link wyszukiwania nic nie wysyła, dopóki go nie klikniesz."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Wyeksportuj zadania z Microsoft To Do w trzech krokach",
           "p": [
-            "Microsoft To Do nie ma jeszcze wbudowanego przycisku eksportu, więc stworzyliśmy darmowy [eksporter Microsoft To Do](https://todo.privacynotes.app) open source, który działa bezpośrednio w Twojej przeglądarce na Windowsie, Macu, Linuksie i telefonach."
+            "Microsoft To Do nie ma jeszcze wbudowanego przycisku eksportu, więc stworzyliśmy darmowy [eksporter Microsoft To Do](http://localhost:5173) open source, który działa bezpośrednio w Twojej przeglądarce na Windowsie, Macu, Linuksie i telefonach."
           ],
           "steps": [
-            "Otwórz [todo.privacynotes.app](https://todo.privacynotes.app) i kliknij **Sign in with Microsoft**.",
+            "Otwórz [localhost:5173](http://localhost:5173) i kliknij **Sign in with Microsoft**.",
             "Zezwól na dostęp tylko do odczytu (`Tasks.Read`), aby przeglądarka mogła odczytać Twoje listy bez zmieniania ani usuwania czegokolwiek.",
             "Kliknij **Fetch my Microsoft To Do data**, a potem **Download ZIP (recommended)**, aby zapisać lokalnie swoje listy, zadania, podzadania, notatki i załączniki."
           ]

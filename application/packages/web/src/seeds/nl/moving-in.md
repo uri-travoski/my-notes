@@ -24,7 +24,7 @@ Ze beginnen allemaal op dezelfde plek: **Instellingen > Overzetten**.
 - [ ] Sleep het bestand ergens in dit venster
 - [ ] Open vijf notities waar je om geeft en controleer ze
 
-Onze importgidsen vind je hier: [privacynotes.app/nl/help](https://privacynotes.app/nl/help)
+Onze importgidsen vind je hier: [privacynotes.app/nl/help](http://localhost:5173/nl/help)
 
 > [!tip] Bewaar de oude export een maand
 > Importeer hem, gebruik de app een paar weken en gooi het bestand dan weg. Er is geen haast, en je kunt er niets mee kwijtraken.
@@ -43,14 +43,14 @@ Een dagboeknotitie bevat meer dan tekst. Boven het schrijfvak staan de trackers:
 - [ ] Exporteer de bladwijzers van je browser als `.html`-bestand
 - [ ] Importeer dat bestand: **Instellingen > Overzetten > Importeren > Browserbladwijzers**
 
-Je kunt ook een link in een lege notitie plakken. De titel en het site-icoon komen vanzelf: [privacynotes.app/nl/help/import/browser-bookmarks](https://privacynotes.app/nl/help/import/browser-bookmarks)
+Je kunt ook een link in een lege notitie plakken. De titel en het site-icoon komen vanzelf: [privacynotes.app/nl/help/import/browser-bookmarks](http://localhost:5173/nl/help/import/browser-bookmarks)
 
 ## Wachtwoorden
 
 - [ ] Importeer een Bitwarden-`.json`, of de wachtwoord-`.csv` van je browser
 - [ ] **Gooi dat bestand daarna meteen weg**
 
-Zo importeer je browserwachtwoorden: [privacynotes.app/nl/help/import/browser-passwords](https://privacynotes.app/nl/help/import/browser-passwords)
+Zo importeer je browserwachtwoorden: [privacynotes.app/nl/help/import/browser-passwords](http://localhost:5173/nl/help/import/browser-passwords)
 
 > [!warning] Een wachtwoordexport is gewone tekst
 > Wie dat bestand opent, leest elk wachtwoord erin. Importeer het, kijk in de **Kluis**, gooi het bestand dan weg en leeg je prullenbak.

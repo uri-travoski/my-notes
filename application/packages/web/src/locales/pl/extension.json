@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Połącz tę przeglądarkę",
-    "step1": "Otwórz PrivacyNotes na tym komputerze albo use.privacynotes.app.",
+    "step1": "Otwórz PrivacyNotes na tym komputerze albo localhost:5173.",
     "step2": "Otwórz Ustawienia > Rozszerzenie i wybierz Utwórz kod.",
     "step3": "Wklej tutaj kod.",
     "codeLabel": "Kod z aplikacji",

@@ -166,7 +166,7 @@
       "question4": "Föreslå två eller tre små förändringar jag kan prova i två veckor, och vad jag ska logga för att se om de fungerar.",
       "question5": "Påpeka sådant som är värt att ta upp med en läkare. Ställ ingen diagnos.",
       "question6": "Om datan gör dig osäker, ställ först upp till tre frågor till mig.",
-      "footer": "Skapad med PrivacyNotes (privacynotes.app)",
+      "footer": "Skapad med PrivacyNotes (localhost:5173)",
       "period": "Period: {{from}} till {{to}}",
       "trackerLine": "{{name}}: snitt {{avg}}, lägst {{low}}, högst {{high}}, {{count}} dagar",
       "trackerYesLine": "{{name}}: ja {{yes}} av {{count}} dagar",

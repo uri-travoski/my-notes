@@ -2,7 +2,7 @@
 
 This page says what PrivacyNotes protects, what it does not, and what our server can see. How each protection works, and every limit in full, is in [THREAT_MODEL.md](THREAT_MODEL.md). [VERIFY.md](VERIFY.md) shows you how to check the main claims yourself.
 
-If you find a vulnerability, please [report it privately on GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new) instead of opening a public issue. Email sec@lifetimelabs.dev if you cannot use GitHub.
+If you find a vulnerability, please [report it privately on GitHub](https://github.com/uri-travoski/my-notes/security/advisories/new) instead of opening a public issue.
 
 ## In one paragraph
 
@@ -73,29 +73,22 @@ What we explicitly do not collect or persist on accounts: user-agent strings, ge
 - **Cloudflare Turnstile**, from `challenges.cloudflare.com`, and only when the server asks for a challenge during sign-up or sign-in. It is a bot check. Nothing loads it until there is something to solve.
 - **Paddle's checkout script**, from `cdn.paddle.com` (and `sandbox-cdn.paddle.com`, its test equivalent, which a released build never calls). Paddle is our Merchant of Record. When Paddle's Retain feature is active on our account, Paddle's own script in turn loads `public.profitwell.com`, which is subscription analytics belonging to Paddle rather than to us.
 
-  **This one never runs in the app.** Starting a purchase opens our checkout page on `pay.privacynotes.app`, an origin of its own that the app has never run on and where no sign-in ever starts, so it holds no phrase and no key, and Paddle's script loads there. The content security policy enforces it: Paddle is allowlisted on exactly one page, `/checkout` on that host, and on nothing else; the old address `privacynotes.app/checkout` only redirects there. Check it yourself; these are different answers from the same server:
-
   ```
-  curl -sI https://use.privacynotes.app | grep -i content-security-policy   # no paddle, no profitwell
-  curl -sI https://privacynotes.app | grep -i content-security-policy   # no paddle, no profitwell
-  curl -sI https://pay.privacynotes.app/checkout | grep -i content-security-policy   # paddle
-  curl -sI https://privacynotes.app/checkout | grep -i '^location'   # https://pay.privacynotes.app/checkout
-  curl -sI https://privacynotes.app/crypto-checkout | grep -i content-security-policy   # no third-party host
+  curl -sI http://localhost:5173 | grep -i content-security-policy
+  curl -sI http://localhost:8080/healthz
   ```
-
-  **The crypto checkout loads none.** Paying in crypto opens `/crypto-checkout` on `privacynotes.app`, whose policy names no third-party host, and the payment itself happens on BlockBee's own site, `pay.blockbee.io`. No BlockBee script runs on our pages.
 
 **Plugins run their compiled code in one worker.** The optional plugins of Settings > Plugins run their WebAssembly in a single worker script with a policy of its own: WebAssembly yes, no `eval`, and no network at all. The app's pages and its other workers allow no WebAssembly, except in the Linux app, whose web view does not enforce that rule. Details are in [THREAT_MODEL.md](THREAT_MODEL.md#plugins). The worker's file name carries a hash: take it from your browser's network tab after you use a plugin, then check it:
 
 ```
-curl -sI https://use.privacynotes.app/assets/pluginWorker-<hash>.js | grep -i content-security-policy   # 'wasm-unsafe-eval', connect-src 'none'
+curl -sI http://localhost:5173/assets/pluginWorker-<hash>.js | grep -i content-security-policy   # 'wasm-unsafe-eval', connect-src 'none'
 ```
 
 On IP addresses: Cloudflare and Supabase transiently process them at the network layer for routing and abuse prevention, and our rate limits use them, some only as the keyed hashes listed above. We do not write IPs into user records or associate them with content.
 
 ## OAuth and custodial mode
 
-[<img src="assets/threat-levels.webp" alt="The three signup options: login with key stored with us, login with key on your device, phrase only with no login" width="740">](https://privacynotes.app/help/threat-model-levels)
+[<img src="assets/threat-levels.webp" alt="The three signup options: login with key stored with us, login with key on your device, phrase only with no login" width="740">](http://localhost:5173/help/threat-model-levels)
 
 Signing in with Google, Apple or GitHub is a convenience entry point: your phrase is still generated on your device. The cost, whichever mode you pick, is that the email the provider shares with us is linked to your public key. Phrase-only users have no such link; if being unidentifiable to us matters more than a fast sign-in, use the phrase flow.
 
@@ -148,7 +141,7 @@ The app and its cryptographic code live in this repository, so anyone who wants 
 
 ## Reporting a vulnerability
 
-Report it privately on GitHub: https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new. A private report there reaches us fastest and keeps the whole exchange in one place. If you cannot use GitHub, email sec@lifetimelabs.dev as a backup. That address is also published in our security.txt (https://privacynotes.app/.well-known/security.txt) on our own domain, so you can confirm it's authentic. If a fix requires coordination, we'll work with you on timing before public disclosure. There is no paid bounty program yet.
+Report it privately on GitHub: https://github.com/uri-travoski/my-notes/security/advisories/new. A private report there reaches us fastest and keeps the whole exchange in one place (see also local `/.well-known/security.txt`). If a fix requires coordination, we'll work with you on timing before public disclosure.
 
 Before you send a report, please check it against the current release and against [THREAT_MODEL.md](THREAT_MODEL.md), which lists the limitations we already know about and accept. A report we can act on names one concrete issue, the version or commit, and the steps that reproduce it.
 

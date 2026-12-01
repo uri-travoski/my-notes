@@ -167,7 +167,7 @@
       "question4": "Sugere duas ou três pequenas mudanças que eu possa experimentar durante duas semanas, e o que registar para ver se resultam.",
       "question5": "Assinala tudo o que valha a pena levar a um médico. Não faças diagnósticos.",
       "question6": "Se os dados te deixarem com dúvidas, faz-me primeiro até três perguntas.",
-      "footer": "Gerado com o PrivacyNotes (privacynotes.app)",
+      "footer": "Gerado com o PrivacyNotes (localhost:5173)",
       "period": "Período: {{from}} a {{to}}",
       "trackerLine": "{{name}}: média {{avg}}, mínimo {{low}}, máximo {{high}}, {{count}} dias",
       "trackerYesLine": "{{name}}: sim em {{yes}} de {{count}} dias",

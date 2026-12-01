@@ -580,7 +580,7 @@
           "h": "Kam se podějí tvoje polohy",
           "p": [
             "Deník si zaznamenává, kde se záznam odehrál. Místo, které zaznamenal se souřadnicemi, se na konci záznamu v části „Places“ stane mapou a to první je zároveň místem samotného záznamu, na jeho štítku polohy.",
-            "Místo, které Deník jen pojmenoval, nemá co připíchnout, takže se stane odkazem, který na OpenStreetMap hledá tento název. Mapy se načítají z našeho vlastního serveru maps.privacynotes.app, když záznam otevřeš. Odkaz na vyhledávání nic neodešle, dokud na něj neklikneš."
+            "Místo, které Deník jen pojmenoval, nemá co připíchnout, takže se stane odkazem, který na OpenStreetMap hledá tento název. Mapy se načítají z našeho vlastního serveru localhost:8080, když záznam otevřeš. Odkaz na vyhledávání nic neodešle, dokud na něj neklikneš."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Vyexportuj si úkoly z Microsoft To Do ve třech krocích",
           "p": [
-            "Microsoft To Do zatím nemá vestavěné tlačítko pro export, a tak jsme vytvořili bezplatný open source [exportér Microsoft To Do](https://todo.privacynotes.app), který běží přímo v tvém prohlížeči na Windows, Macu, Linuxu i v mobilu."
+            "Microsoft To Do zatím nemá vestavěné tlačítko pro export, a tak jsme vytvořili bezplatný open source [exportér Microsoft To Do](http://localhost:5173), který běží přímo v tvém prohlížeči na Windows, Macu, Linuxu i v mobilu."
           ],
           "steps": [
-            "Otevři [todo.privacynotes.app](https://todo.privacynotes.app) a klikni na **Sign in with Microsoft**.",
+            "Otevři [localhost:5173](http://localhost:5173) a klikni na **Sign in with Microsoft**.",
             "Povol přístup jen pro čtení (`Tasks.Read`), aby tvůj prohlížeč mohl přečíst tvoje seznamy, aniž by cokoli měnil nebo mazal.",
             "Klikni na **Fetch my Microsoft To Do data** a potom na **Download ZIP (recommended)**, čímž lokálně uložíš své seznamy, úkoly, podúkoly, poznámky i přílohy."
           ]

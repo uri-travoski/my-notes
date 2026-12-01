@@ -166,7 +166,7 @@
       "question4": "Stel twee of drie kleine veranderingen voor die ik twee weken kan proberen, en wat ik moet bijhouden om te zien of ze werken.",
       "question5": "Wijs op alles wat het waard is om met een arts te bespreken. Stel geen diagnose.",
       "question6": "Als de gegevens je twijfel laten, stel me dan eerst maximaal drie vragen.",
-      "footer": "Gemaakt met PrivacyNotes (privacynotes.app)",
+      "footer": "Gemaakt met PrivacyNotes (localhost:5173)",
       "period": "Periode: {{from}} tot {{to}}",
       "trackerLine": "{{name}}: gemiddeld {{avg}}, laagste {{low}}, hoogste {{high}}, {{count}} dagen",
       "trackerYesLine": "{{name}}: ja op {{yes}} van {{count}} dagen",

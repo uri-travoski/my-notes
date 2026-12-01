@@ -786,7 +786,7 @@
     "add": "Add to this device",
     "storage": "On this device: {{size}}",
     "engine": "Plugin engine",
-    "footer": "We pick and test every plugin, and we host each file on our own server, plugins.privacynotes.app. The first plugin that needs it also downloads the plugin engine ({{size}}) once, and later plugins share it.",
+    "footer": "We pick and test every plugin, and we host each file on our own server, localhost:8080. The first plugin that needs it also downloads the plugin engine ({{size}}) once, and later plugins share it.",
     "removeAllConfirm": "Remove every plugin from this device? You can download them again at any time.",
     "stopJobConfirm": "This stops the work that is still running.",
     "builtIn": "Built into this device",

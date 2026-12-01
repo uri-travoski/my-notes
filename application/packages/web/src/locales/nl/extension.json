@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Deze browser verbinden",
-    "step1": "Open PrivacyNotes op deze computer of ga naar use.privacynotes.app.",
+    "step1": "Open PrivacyNotes op deze computer of ga naar localhost:5173.",
     "step2": "Open Instellingen > Extensie en kies Code maken.",
     "step3": "Plak de code hier.",
     "codeLabel": "Code uit de app",

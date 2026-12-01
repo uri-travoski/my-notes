@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Conecta este navegador",
-    "step1": "Abre PrivacyNotes en este ordenador o use.privacynotes.app.",
+    "step1": "Abre PrivacyNotes en este ordenador o localhost:5173.",
     "step2": "Abre Ajustes > Extensión y elige Generar un código.",
     "step3": "Pega el código aquí.",
     "codeLabel": "Código de la app",

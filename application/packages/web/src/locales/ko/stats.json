@@ -159,7 +159,7 @@
       "question4": "2주 동안 시도해 볼 수 있는 작은 변화 두세 가지와, 효과가 있는지 보려면 무엇을 기록해야 하는지 제안해 주세요.",
       "question5": "의사와 상의할 만한 점이 있다면 짚어 주세요. 진단은 하지 마세요.",
       "question6": "데이터만으로 확실하지 않다면 먼저 저에게 질문을 세 개까지 해 주세요.",
-      "footer": "PrivacyNotes로 생성(privacynotes.app)",
+      "footer": "PrivacyNotes로 생성(localhost:5173)",
       "period": "기간: {{from}} ~ {{to}}",
       "trackerLine": "{{name}}: 평균 {{avg}}, 최저 {{low}}, 최고 {{high}}, {{count}}일",
       "trackerYesLine": "{{name}}: {{count}}일 중 {{yes}}일 '네'",

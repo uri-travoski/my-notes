@@ -247,7 +247,7 @@
     "retired": "Creada antes de que cambiara tu frase. Quítala y vuelve a añadirla.",
     "tooMany": "Tienes {{count}} passkeys para iniciar sesión. Quita una para añadir otra.",
     "failed": "No se pudo añadir la passkey. Revisa tu conexión y vuelve a intentarlo.",
-    "appsOnly": "Añade passkeys en tu navegador en use.privacynotes.app. Iniciar sesión con ellas en las apps llegará más adelante.",
+    "appsOnly": "Añade passkeys en tu navegador en localhost:5173. Iniciar sesión con ellas en las apps llegará más adelante.",
     "empty": "Aún no hay passkeys.",
     "loadFailed": "No se pudieron cargar tus passkeys. Revisa tu conexión y vuelve a intentarlo.",
     "removeFailed": "No se pudo quitar la passkey. Revisa tu conexión y vuelve a intentarlo.",

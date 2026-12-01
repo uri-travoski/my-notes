@@ -137,7 +137,7 @@ export function LanguageSheet({ embedded = false }: Props) {
           as /changelog's own report link, so the two read as one action. */}
       <HelpChip surface="language" className="pt-4" />
       <a
-        href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml"
+        href="https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml"
         target="_blank"
         rel="noopener noreferrer"
         data-setting="language.reportMistake"

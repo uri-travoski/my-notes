@@ -7,7 +7,7 @@
     "conflict": "Een van je notities heeft een synchronisatieconflict dat een beslissing van jou vraagt. Los het op in het venster en probeer het daarna opnieuw."
   },
   "moveScreen": {
-    "title": "De app is verhuisd naar use.privacynotes.app",
+    "title": "De app is verhuisd naar localhost:5173",
     "bodySignIn": "Meld je daar aan met je herstelzin of via \"{{scanQr}}\". Dit apparaat synchroniseert eerst, dus al je notities staan daar klaar, en hier wordt niets verwijderd.",
     "openNotes": "Open je notities hier één keer om dit op te lossen",
     "showPhrase": "Mijn herstelzin tonen",

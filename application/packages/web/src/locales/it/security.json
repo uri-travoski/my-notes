@@ -247,7 +247,7 @@
     "retired": "Creata prima che la tua frase cambiasse. Rimuovila e aggiungila di nuovo.",
     "tooMany": "Hai {{count}} passkey per accedere. Rimuovine una per aggiungerne un'altra.",
     "failed": "Non è stato possibile aggiungere la passkey. Controlla la connessione e riprova.",
-    "appsOnly": "Aggiungi le passkey nel tuo browser su use.privacynotes.app. L'accesso con esse nelle app arriverà più avanti.",
+    "appsOnly": "Aggiungi le passkey nel tuo browser su localhost:5173. L'accesso con esse nelle app arriverà più avanti.",
     "empty": "Ancora nessuna passkey.",
     "loadFailed": "Non è stato possibile caricare le tue passkey. Controlla la connessione e riprova.",
     "removeFailed": "Non è stato possibile rimuovere la passkey. Controlla la connessione e riprova.",

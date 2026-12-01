@@ -580,7 +580,7 @@
           "h": "你的位置資訊會去哪裡",
           "p": [
             "Apple Journal 會記錄每則紀錄發生的地點。它以座標記錄的地點，會在該則紀錄末端的「Places」區塊變成一張地圖，而第一個地點同時也是該則紀錄自己的位置，顯示在它的位置膠囊上。",
-            "Journal 只記了名稱的地點沒有可釘選的位置，所以會變成一個連結，用那個名稱在 OpenStreetMap 上搜尋。你開啟紀錄時，地圖會從我們自己的伺服器 maps.privacynotes.app 載入。在你點下搜尋連結之前，它不會傳送任何東西。"
+            "Journal 只記了名稱的地點沒有可釘選的位置，所以會變成一個連結，用那個名稱在 OpenStreetMap 上搜尋。你開啟紀錄時，地圖會從我們自己的伺服器 localhost:8080 載入。在你點下搜尋連結之前，它不會傳送任何東西。"
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "三個步驟匯出你的 Microsoft To Do 任務",
           "p": [
-            "Microsoft To Do 目前還沒有內建匯出按鈕，因此我們打造了一款免費、開放原始碼的 [Microsoft To Do 匯出工具](https://todo.privacynotes.app)，直接在你的 Windows、Mac、Linux 與手機瀏覽器中執行。"
+            "Microsoft To Do 目前還沒有內建匯出按鈕，因此我們打造了一款免費、開放原始碼的 [Microsoft To Do 匯出工具](http://localhost:5173)，直接在你的 Windows、Mac、Linux 與手機瀏覽器中執行。"
           ],
           "steps": [
-            "開啟 [todo.privacynotes.app](https://todo.privacynotes.app)，並點按 **Sign in with Microsoft**。",
+            "開啟 [localhost:5173](http://localhost:5173)，並點按 **Sign in with Microsoft**。",
             "允許唯讀存取權限（`Tasks.Read`），讓你的瀏覽器可以讀取你的清單，但不會變更或刪除任何內容。",
             "點按 **Fetch my Microsoft To Do data**，再點按 **Download ZIP (recommended)**，將你的清單、任務、子任務、筆記與附件儲存到本機。"
           ]

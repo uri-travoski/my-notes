@@ -466,7 +466,7 @@
     "errorOff": "I servizi di localizzazione sono disattivati su questo telefono. Attivali nelle impostazioni, oppure incolla delle coordinate.",
     "errorTimeout": "Non siamo riusciti a rilevare la tua posizione. Riprova all'aperto, oppure incolla delle coordinate.",
     "saveFailed": "La posizione non è stata salvata. Riprova.",
-    "mapNotice": "Mappa dal nostro server, per la tua privacy: maps.privacynotes.app",
+    "mapNotice": "Mappa dal nostro server, per la tua privacy: localhost:8080",
     "mapLoading": "Caricamento della mappa",
     "mapLabel": "Mappa di {{place}}",
     "mapFailed": "La mappa non può essere mostrata qui. Aprila invece in OpenStreetMap.",

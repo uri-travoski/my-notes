@@ -466,7 +466,7 @@
     "errorOff": "Locatievoorzieningen staan uit op deze telefoon. Zet ze aan in Instellingen, of plak coördinaten.",
     "errorTimeout": "We konden je locatie niet bepalen. Probeer het buiten opnieuw, of plak coördinaten.",
     "saveFailed": "De locatie is niet opgeslagen. Probeer het opnieuw.",
-    "mapNotice": "Kaart van onze eigen server, voor je privacy: maps.privacynotes.app",
+    "mapNotice": "Kaart van onze eigen server, voor je privacy: localhost:8080",
     "mapLoading": "Kaart laden",
     "mapLabel": "Kaart van {{place}}",
     "mapFailed": "De kaart kan hier niet worden getoond. Open hem in plaats daarvan in OpenStreetMap.",

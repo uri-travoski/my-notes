@@ -24,7 +24,7 @@ title: 引っ越し
 - [ ] このウィンドウのどこでもいいのでファイルをドロップします
 - [ ] 大切なノートを5つ開いて確認します
 
-読み込みのガイドはこちらです: [privacynotes.app/ja/help](https://privacynotes.app/ja/help)
+読み込みのガイドはこちらです: [privacynotes.app/ja/help](http://localhost:5173/ja/help)
 
 > [!tip] 古い書き出しは1か月とっておきましょう
 > 読み込んで、数週間アプリを使って、それからファイルを消してください。急ぐ必要はありませんし、試して失うものもありません。
@@ -43,14 +43,14 @@ title: 引っ越し
 - [ ] ブラウザのブックマークを`.html`ファイルとして書き出します
 - [ ] そのファイルを読み込みます: **設定 > 移行 > 読み込み > ブラウザのブックマーク**
 
-空のノートにリンクを貼り付けることもできます。タイトルとサイトのアイコンはひとりでに届きます: [privacynotes.app/ja/help/import/browser-bookmarks](https://privacynotes.app/ja/help/import/browser-bookmarks)
+空のノートにリンクを貼り付けることもできます。タイトルとサイトのアイコンはひとりでに届きます: [privacynotes.app/ja/help/import/browser-bookmarks](http://localhost:5173/ja/help/import/browser-bookmarks)
 
 ## パスワード
 
 - [ ] Bitwardenの`.json`ファイル、またはブラウザのパスワード`.csv`を読み込みます
 - [ ] **そのファイルは直後に削除してください**
 
-ブラウザのパスワードを読み込む方法: [privacynotes.app/ja/help/import/browser-passwords](https://privacynotes.app/ja/help/import/browser-passwords)
+ブラウザのパスワードを読み込む方法: [privacynotes.app/ja/help/import/browser-passwords](http://localhost:5173/ja/help/import/browser-passwords)
 
 > [!warning] パスワードの書き出しは平文です
 > そのファイルを開いた人は、中のパスワードをすべて読めます。読み込んで、**保管庫**を確認し、ファイルを削除してからゴミ箱も空にしてください。

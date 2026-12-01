@@ -466,7 +466,7 @@
     "errorOff": "Os serviços de localização estão desativados neste celular. Ative nas Configurações ou cole coordenadas.",
     "errorTimeout": "Não foi possível obter sua localização. Tente de novo ao ar livre ou cole coordenadas.",
     "saveFailed": "O lugar não foi salvo. Tente de novo.",
-    "mapNotice": "Mapa do nosso próprio servidor, para a sua privacidade: maps.privacynotes.app",
+    "mapNotice": "Mapa do nosso próprio servidor, para a sua privacidade: localhost:8080",
     "mapLoading": "Carregando o mapa",
     "mapLabel": "Mapa de {{place}}",
     "mapFailed": "O mapa não pode ser exibido aqui. Abra no OpenStreetMap.",

@@ -24,7 +24,7 @@ Hepsi aynı yerden başlar: **Ayarlar > Aktarım**.
 - [ ] Dosyayı bu pencerenin herhangi bir yerine bırakın
 - [ ] Önem verdiğiniz beş notu açın ve kontrol edin
 
-İçe aktarma kılavuzlarımız burada: [privacynotes.app/tr/help](https://privacynotes.app/tr/help)
+İçe aktarma kılavuzlarımız burada: [privacynotes.app/tr/help](http://localhost:5173/tr/help)
 
 > [!tip] Eski dışa aktarımı bir ay saklayın
 > İçe aktarın, uygulamayı birkaç hafta kullanın, sonra dosyayı silin. Acele yok ve denerken hiçbir şey kaybetmezsiniz.
@@ -43,14 +43,14 @@ Bir günlük kaydı metinden fazlasını tutar. Yazma alanının üstünde takip
 - [ ] Tarayıcınızın yer imlerini `.html` dosyası olarak dışa aktarın
 - [ ] O dosyayı içe aktarın: **Ayarlar > Aktarım > İçe aktar > Tarayıcı yer imleri**
 
-Boş bir nota bağlantı da yapıştırabilirsiniz. Başlık ve site simgesi kendiliğinden gelir: [privacynotes.app/tr/help/import/browser-bookmarks](https://privacynotes.app/tr/help/import/browser-bookmarks)
+Boş bir nota bağlantı da yapıştırabilirsiniz. Başlık ve site simgesi kendiliğinden gelir: [privacynotes.app/tr/help/import/browser-bookmarks](http://localhost:5173/tr/help/import/browser-bookmarks)
 
 ## Parolalar
 
 - [ ] Bitwarden `.json` dosyasını ya da tarayıcınızın parola `.csv` dosyasını içe aktarın
 - [ ] **O dosyayı hemen ardından silin**
 
-Tarayıcı parolalarını nasıl içe aktarırsınız: [privacynotes.app/tr/help/import/browser-passwords](https://privacynotes.app/tr/help/import/browser-passwords)
+Tarayıcı parolalarını nasıl içe aktarırsınız: [privacynotes.app/tr/help/import/browser-passwords](http://localhost:5173/tr/help/import/browser-passwords)
 
 > [!warning] Parola dışa aktarımı düz metindir
 > O dosyayı açan herkes içindeki her parolayı okur. İçe aktarın, **Kasa**'yı kontrol edin, sonra dosyayı silin ve çöp kutusunu boşaltın.

@@ -847,7 +847,7 @@
     "add": "Přidat do tohoto zařízení",
     "storage": "V tomto zařízení: {{size}}",
     "engine": "Jádro pluginů",
-    "footer": "Každý plugin vybíráme a testujeme a každý soubor máme na vlastním serveru, plugins.privacynotes.app. První plugin, který ho potřebuje, jednou stáhne i jádro pluginů ({{size}}) a další pluginy ho sdílejí.",
+    "footer": "Každý plugin vybíráme a testujeme a každý soubor máme na vlastním serveru, localhost:8080. První plugin, který ho potřebuje, jednou stáhne i jádro pluginů ({{size}}) a další pluginy ho sdílejí.",
     "removeAllConfirm": "Odebrat z tohoto zařízení všechny pluginy? Kdykoli si je můžeš stáhnout znovu.",
     "stopJobConfirm": "Tím se zastaví práce, která ještě běží.",
     "builtIn": "Součást tohoto zařízení",

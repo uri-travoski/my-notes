@@ -74,8 +74,8 @@
     "try-before-signup": {
       "q": "Kan jag testa PrivacyNotes utan att skapa ett konto?",
       "a": [
-        "Ja. Demon på [try.privacynotes.app](https://try.privacynotes.app) är hela appen med exempelinnehåll: ingen registrering, ingen e-post och inget konto. Ingenting du skriver skickas: en sida du klipper eller en kalender du prenumererar på laddas ner via vår server, och en karta läses från vår kartvärd.",
-        "Det du lägger in i demon stannar i den här webbläsaren tills demon öppnas här igen; rensa webbplatsens data för att ta bort det direkt. När du är redo att behålla dina anteckningar skapar du ett riktigt valv på [use.privacynotes.app](https://use.privacynotes.app) och börjar om på nytt: kopiera först ut det du vill ta med dig från demon."
+        "Ja. Demon på [localhost:5173/?demo=1](http://localhost:5173/?demo=1) är hela appen med exempelinnehåll: ingen registrering, ingen e-post och inget konto. Ingenting du skriver skickas: en sida du klipper eller en kalender du prenumererar på laddas ner via vår server, och en karta läses från vår kartvärd.",
+        "Det du lägger in i demon stannar i den här webbläsaren tills demon öppnas här igen; rensa webbplatsens data för att ta bort det direkt. När du är redo att behålla dina anteckningar skapar du ett riktigt valv på [localhost:5173](http://localhost:5173) och börjar om på nytt: kopiera först ut det du vill ta med dig från demon."
       ]
     },
     "need-email": {
@@ -117,13 +117,13 @@
       "q": "Vad kan PrivacyNotes se om mina anteckningar?",
       "a": [
         "Anteckningar, titlar, taggar och bilagor är alltid krypterade, på din enhet och på väg till servern. [Med egen nyckelförvaring](/sv/help/threat-model-levels), som varje registrering med fras börjar med, har vi ingen dekrypteringsnyckel. Registrerar du dig med Google, Apple eller GitHub får du välja var din nyckel ska förvaras. Förvalet är ”Håll det enkelt och bekvämt”, som lagrar din fras på vår server, krypterad med en nyckel som vi har. I det läget kan vår server dekryptera frasen och därmed dina anteckningar. Inställningar > Konto > Nyckelförvaring visar ditt aktuella läge och låter dig byta.",
-        "Vi kan se den information som behövs för att driva tjänsten: den publika nyckel som din fras skapar, hur många objekt och hur mycket krypterat lagringsutrymme du har, hur många enheter du har anslutit, för varje enhet dess typ, appversion och när den senast var online, orderid:n för dina köp och tidsstämplar för synkronisering. [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#what-we-measure) listar allt. Våra hastighetsgränser ser också IP-adressen för varje begäran, som vi inte skriver in i ditt konto. Om du bara använder din fras och inte [har anslutit ett Google-, Apple- eller GitHub-konto](/sv/help/connected-logins) känner vi inte till din e-postadress."
+        "Vi kan se den information som behövs för att driva tjänsten: den publika nyckel som din fras skapar, hur många objekt och hur mycket krypterat lagringsutrymme du har, hur många enheter du har anslutit, för varje enhet dess typ, appversion och när den senast var online, orderid:n för dina köp och tidsstämplar för synkronisering. [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#what-we-measure) listar allt. Våra hastighetsgränser ser också IP-adressen för varje begäran, som vi inte skriver in i ditt konto. Om du bara använder din fras och inte [har anslutit ett Google-, Apple- eller GitHub-konto](/sv/help/connected-logins) känner vi inte till din e-postadress."
       ]
     },
     "us-company": {
       "q": "PrivacyNotes drivs av ett amerikanskt företag. Sätter det mina anteckningar i fara?",
       "a": [
-        "Dina anteckningar är krypterade på din enhet, och med [egen förvaring](/sv/help/threat-model-levels) har servern inget som öppnar dem. Det du skriver når den bara som chiffertext, så ett rättsligt beslut i vilket land som helst ger bara chiffertext, oavsett var företaget är registrerat. Kontrollera själv: koden har [öppen källkod på GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), och webbläsarens nätverksflik visar att dina ord bara lämnar enheten som chiffertext.",
+        "Dina anteckningar är krypterade på din enhet, och med [egen förvaring](/sv/help/threat-model-levels) har servern inget som öppnar dem. Det du skriver når den bara som chiffertext, så ett rättsligt beslut i vilket land som helst ger bara chiffertext, oavsett var företaget är registrerat. Kontrollera själv: koden har [öppen källkod på GitHub](https://github.com/uri-travoski/my-notes), och webbläsarens nätverksflik visar att dina ord bara lämnar enheten som chiffertext.",
         "Lifetime Labs LLC är ett amerikanskt företag eftersom det var det snabbaste sättet att samla våra projekt under ett namn. Ingen i teamet bor i USA, och dina synkade anteckningar lagras i Zürich i Schweiz.",
         "Det lagen kan komma åt är de data som tjänsten behöver: din publika nyckel, tidsstämplar för synk, lagringsstorlek, för varje enhet dess typ, appversion och när den senast var online, orderid:n för dina köp, kortlivade serverloggar och, om du kopplar Google, Apple eller GitHub, den e-postadressen. Med ”Håll det enkelt och bekvämt” lagras även din återställningsfras på vår server, och den öppnar dina anteckningar. Inställningar > Konto > Nyckelförvaring byter till egen förvaring. [Vad PrivacyNotes kan se](/sv/help/what-can-you-see) listar mer."
       ]
@@ -199,7 +199,7 @@
       "a": [
         "Ja, den engelska standardordlistan för BIP-39: 2048 ord, exakt samma lista som Bitcoin-plånböcker använder. Vi genererar fraser med [@scure/bip39](https://github.com/paulmillr/scure-bip39), ett granskat bibliotek med öppen källkod. Ingen egen ordlista och ingen hemmasnickrad kryptografi.",
         "Listan är gjord för att skrivas ner för hand: de fyra första bokstäverna i varje ord är unika, så ett kladdigt eller förkortat ord går ändå att tyda, och ord som liknar varandra är medvetet bortplockade.",
-        "Eftersom det är standardlistan kan du kontrollera din fras mot vilken offentlig BIP-39-referens som helst, och vår krypteringskod har [öppen källkod](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) så att du kan granska implementationen själv."
+        "Eftersom det är standardlistan kan du kontrollera din fras mot vilken offentlig BIP-39-referens som helst, och vår krypteringskod har [öppen källkod](https://github.com/uri-travoski/my-notes) så att du kan granska implementationen själv."
       ]
     },
     "search-local": {
@@ -230,8 +230,8 @@
         "Grunden kom först, och människor skrev den för hand, innan AI-verktyg för kod var bra nog att lita på med den. Krypteringskärnan, synkprotokollet och inloggningen byggdes vid sidan av deras jobb, långt innan appen hade ett namn. Våren 2026, när den grunden stod stadigt, började vi använda AI-verktyg enligt ett fast protokoll: först för [översättningar](/sv/help/translation-quality), sedan hjälpartiklar, sedan gränssnittsfunktioner och buggrättningar.",
         "Vi använder AI för att ett litet team ska hinna med det folk ber om. En bugg som en person rapporterar är ofta rättad i nästa version, eftersom de långsamma delarna av arbetet går snabbare: att hitta orsaken till en sällsynt bugg som för hand skulle ta veckor, att bygga delar av gränssnittet och att hålla alla språk uppdaterade. Det vi bygger kommer fortfarande från önskemålen folk skickar oss, inte från vad ett verktyg föreslår.",
         "Varje ändring går samma väg. En person läser den och godkänner den. Sedan körs automatiska kontroller: typkontroller, tester och spärrar för reglerna vi satt upp själva, från orden appen använder till hur mycket kod som laddas vid start. AI har hjälpt till att skriva många av de kontrollerna, och de håller varje ändring till samma standard, oavsett vem som skrev den. AI läser också varje ändring en andra gång och pekar ut specialfall som en trött granskare kan missa. Den andra läsningen kommer utöver den mänskliga granskningen och ersätter den aldrig.",
-        "Ändringar i kryptering, synk och inloggning får den strängaste granskningen, rad för rad, och måste klara samma tester innan de släpps. Hur den koden är utformad, och vilka avvägningar den gör, står nedskrivet i vår [hotmodell](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), så att du kan bedöma besluten och inte bara koden.",
-        "Allt det här kan du kontrollera själv. Appens kod är [offentlig](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), varje version är daterad i [changelog](/changelog), och [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md) visar hur du kontrollerar vårt viktigaste säkerhetspåstående i din egen webbläsare. Separat från det skickar appen aldrig dina anteckningar till en AI ([detaljer](/sv/help/no-ai)). Vi får den här frågan ofta. Den här sidan är det svar vi står för."
+        "Ändringar i kryptering, synk och inloggning får den strängaste granskningen, rad för rad, och måste klara samma tester innan de släpps. Hur den koden är utformad, och vilka avvägningar den gör, står nedskrivet i vår [hotmodell](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), så att du kan bedöma besluten och inte bara koden.",
+        "Allt det här kan du kontrollera själv. Appens kod är [offentlig](https://github.com/uri-travoski/my-notes), varje version är daterad i [changelog](/changelog), och [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md) visar hur du kontrollerar vårt viktigaste säkerhetspåstående i din egen webbläsare. Separat från det skickar appen aldrig dina anteckningar till en AI ([detaljer](/sv/help/no-ai)). Vi får den här frågan ofta. Den här sidan är det svar vi står för."
       ]
     },
     "burn-notes": {
@@ -244,16 +244,16 @@
     "open-source": {
       "q": "Är PrivacyNotes öppen källkod?",
       "a": [
-        "Ja. Webb-, dator- och mobilapparna är publicerade på [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), tillsammans med krypteringskoden som gör dina anteckningar oläsbara och hotmodellen som beskriver vad varje del skyddar. Det är samma kod som vi bygger våra utgåvor från.",
+        "Ja. Webb-, dator- och mobilapparna är publicerade på [GitHub](https://github.com/uri-travoski/my-notes), tillsammans med krypteringskoden som gör dina anteckningar oläsbara och hotmodellen som beskriver vad varje del skyddar. Det är samma kod som vi bygger våra utgåvor från.",
         "Det är det som gör ett löfte till något du kan kontrollera. Läs krypteringen i ett svep, öppna webbläsarens nätverksflik och [se dina egna anteckningar lämna datorn som oläslig text](/sv/help/what-can-you-see), eller bygg appen själv och [jämför den med den vi levererar](/sv/help/verify-download). Med egen förvaring behöver du inte ta oss på orden för något av det."
       ]
     },
     "report-vulnerability": {
       "q": "Jag har hittat en säkerhetsbrist. Hur rapporterar jag den?",
       "a": [
-        "Rapportera det privat [på GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new). Om du inte kan använda GitHub, mejla sec@lifetimelabs.dev. Samma adress finns också publicerad i vår [security.txt](https://privacynotes.app/.well-known/security.txt) på vår egen domän, så du kan bekräfta att den är äkta innan du skriver.",
-        "Vi svarar, och när en rättning kräver samordning kommer vi överens med dig om tidpunkten för publicering innan något blir offentligt. Rapporter går rakt till de människor som skrev koden, och den som vill ha omnämnande får det. [Testa mot demon på try.privacynotes.app](/sv/help/try-before-signup) eller ett engångskonto, aldrig mot någon annans anteckningar.",
-        "Innan du skickar den: kontrollera den mot den aktuella versionen och mot vår [hotmodell](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md), som listar de begränsningar vi redan känner till och accepterar. AI-verktyg är välkomna, men bekräfta varje påstående mot appen själv, säg till om ett verktyg har hjälpt till att skriva rapporten, och publicera aldrig ett okontrollerat fynd offentligt först: ett felaktigt offentligt påstående oroar människor innan någon hunnit kontrollera det. Hela vägledningen finns i [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md#reporting-a-vulnerability). Frågor om hur appen fungerar är välkomna överallt, ställda som frågor."
+        "Rapportera det privat [på GitHub](https://github.com/uri-travoski/my-notes/security/advisories/new). Om du inte kan använda GitHub, mejla GitHub Security Advisories. Samma adress finns också publicerad i vår [security.txt](http://localhost:5173/.well-known/security.txt) på vår egen domän, så du kan bekräfta att den är äkta innan du skriver.",
+        "Vi svarar, och när en rättning kräver samordning kommer vi överens med dig om tidpunkten för publicering innan något blir offentligt. Rapporter går rakt till de människor som skrev koden, och den som vill ha omnämnande får det. [Testa mot demon på localhost:5173/?demo=1](/sv/help/try-before-signup) eller ett engångskonto, aldrig mot någon annans anteckningar.",
+        "Innan du skickar den: kontrollera den mot den aktuella versionen och mot vår [hotmodell](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md), som listar de begränsningar vi redan känner till och accepterar. AI-verktyg är välkomna, men bekräfta varje påstående mot appen själv, säg till om ett verktyg har hjälpt till att skriva rapporten, och publicera aldrig ett okontrollerat fynd offentligt först: ett felaktigt offentligt påstående oroar människor innan någon hunnit kontrollera det. Hela vägledningen finns i [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md#reporting-a-vulnerability). Frågor om hur appen fungerar är välkomna överallt, ställda som frågor."
       ]
     },
     "lost-phrase": {
@@ -289,9 +289,9 @@
     "delete-account": {
       "q": "Hur raderar jag mitt konto?",
       "a": [
-        "Du kan radera ditt konto i appen eller i en webbläsare. I en webbläsare loggar du in på [use.privacynotes.app](https://use.privacynotes.app). Öppna sedan **Inställningar > Konto**, välj **Radera konto och data...**, välj **Radera molndata och konto**, skriv DELETE och välj **Radera permanent**. Om 2FA är på ber appen om en ny kod från din autentiseringsapp. Raderingen kan inte ångras, så [exportera först det du vill behålla](/sv/help/export) (Inställningar > Överföring).",
+        "Du kan radera ditt konto i appen eller i en webbläsare. I en webbläsare loggar du in på [localhost:5173](http://localhost:5173). Öppna sedan **Inställningar > Konto**, välj **Radera konto och data...**, välj **Radera molndata och konto**, skriv DELETE och välj **Radera permanent**. Om 2FA är på ber appen om en ny kod från din autentiseringsapp. Raderingen kan inte ångras, så [exportera först det du vill behålla](/sv/help/export) (Inställningar > Överföring).",
         "**Det här raderas:** dina synkade anteckningar, uppgifter, dagböcker, valvposter, filer och bilder, anteckningshistorik, inställningar, enheter, anslutna inloggningar, den förvarade kopian av din återställningsfras om du valde en, din Pro-post och själva kontot. De lokala data som finns på enheten du raderar från rensas också. [En aktiv lagringsprenumeration måste avslutas först](/sv/help/manage-storage-addon) under Inställningar > Lagring; en som redan är inställd på att avslutas hindrar inte raderingen.",
-        "**Det här finns kvar:** om du hade en lagringsprenumeration finns dess poster kvar för fakturering och återbetalningar. En minimal kontoidentifierare kan också finnas kvar, så att gamla inloggningstoken fortsätter att avvisas. Ingen av dem innehåller dina anteckningar eller filer, och ingen av dem löper ut automatiskt. Vår databasleverantör sparar loggar och dagliga säkerhetskopior i sju dagar, så en säkerhetskopia som togs före raderingen kan innehålla dina krypterade data i upp till en vecka. Krypterade kopior av dina filer kan finnas kvar i vår papperskorg för filer och i säkerhetskopior i upp till 30 dagar. Paddle, Apple och Google behåller sina egna transaktionsposter enligt sina egna villkor. [Integritetspolicyn](https://lifetimelabs.dev/privacy/) har detaljerna och förklarar hur du ber oss radera personuppgifter som sparats."
+        "**Det här finns kvar:** om du hade en lagringsprenumeration finns dess poster kvar för fakturering och återbetalningar. En minimal kontoidentifierare kan också finnas kvar, så att gamla inloggningstoken fortsätter att avvisas. Ingen av dem innehåller dina anteckningar eller filer, och ingen av dem löper ut automatiskt. Vår databasleverantör sparar loggar och dagliga säkerhetskopior i sju dagar, så en säkerhetskopia som togs före raderingen kan innehålla dina krypterade data i upp till en vecka. Krypterade kopior av dina filer kan finnas kvar i vår papperskorg för filer och i säkerhetskopior i upp till 30 dagar. Paddle, Apple och Google behåller sina egna transaktionsposter enligt sina egna villkor. [Integritetspolicyn](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) har detaljerna och förklarar hur du ber oss radera personuppgifter som sparats."
       ]
     },
     "what-syncs": {
@@ -344,7 +344,7 @@
       "q": "Var på disken sparar appen mina anteckningar?",
       "a": [
         "I en mapp per installation, i ditt kontos område för appdata. Var mappen ligger beror på plattformen:",
-        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, eller `app.privacynotes.appimage` för AppImage, som har med sig sin egen webbmotor och därför håller en egen profil\n- **Android, iOS**: appens privata lagring, som ingen annan app kommer åt\n- **Webbläsare**: din webbläsarprofil, under `use.privacynotes.app`",
+        "- **macOS**: `~/Library/WebKit/app.privacynotes/WebsiteData/`\n- **Windows**: `%LOCALAPPDATA%\\app.privacynotes`\n- **Linux**: `~/.local/share/app.privacynotes`, eller `app.privacynotes.appimage` för AppImage, som har med sig sin egen webbmotor och därför håller en egen profil\n- **Android, iOS**: appens privata lagring, som ingen annan app kommer åt\n- **Webbläsare**: din webbläsarprofil, under `localhost:5173`",
         "Varje anteckning där är ett förseglat block med titeln, texten och taggarna inuti, som öppnas av en nyckel som härleds ur din återställningsfras när du låser upp. I klartext blir bara det kvar som det lokala indexet behöver: id:n, tidsstämplar, typen av objekt och flaggor som fäst eller raderad. Dina inställningar är också förseglade där, utom det som låsskärmen behöver innan du låser upp, som reglaget för applåset och färgerna och namnet på temat du använder. Mappen innehåller också din återställningsfras, så att appen öppnas utan att fråga efter den. Om någon skulle kunna kopiera den mappen, aktivera applåset i Inställningar > Säkerhet, som då bara behåller frasen bakom låset.",
         "Vill du flytta anteckningarna till en annan enhet, eller ha en egen kopia, använd **Inställningar > Säkerhetskopiering > Manuellt** och välj ”Allt, krypterat (.pnbackupz)”. Den innehåller dina anteckningar, filer och inställningar (anteckningshistorik och PIN-koden för applåset ingår inte), är krypterad med din frasnyckel och [återställs med din fras på vilken enhet som helst](/sv/help/restore-backup). [Mer om säkerhetskopior](/sv/help/backup-strategy)."
       ]
@@ -375,7 +375,7 @@
       "a": [
         "Ja. Valvet rymmer dina inloggningar, kort och SSH-nycklar, krypterade på din enhet. Det kostnadsfria webbläsartillägget fyller i en inloggning bara på den webbplats den hör till. [En Bitwarden-import](/sv/help/import/bitwarden) flyttar över dina lösenord i ett steg.",
         "Din [återställningsfras](/sv/help/phrase-vs-password) är huvudnyckeln, inte din PIN-kod. PIN-koden eller lösenkoden låser en enhet där du redan är inloggad, som koden på din telefon. Tillägget har sin egen PIN-kod eller lösenkod, skild från appens. Efter 10 felaktiga försök inom 30 dagar kopplar tillägget bort den webbläsaren.",
-        "För det starkaste låset väljer du en lösenkod i stället för en fyrsiffrig PIN i Inställningar > Säkerhet > PIN, och väljer en lösenkod för tillägget också. Låt datorns diskkryptering och skärmlås vara på. Detaljerna finns i vår [hotmodell](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "För det starkaste låset väljer du en lösenkod i stället för en fyrsiffrig PIN i Inställningar > Säkerhet > PIN, och väljer en lösenkod för tillägget också. Låt datorns diskkryptering och skärmlås vara på. Detaljerna finns i vår [hotmodell](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "note-size-limit": {
@@ -390,7 +390,7 @@
       "q": "Vad händer med mina anteckningar om PrivacyNotes läggs ner?",
       "a": [
         "Du behåller dem. Dina anteckningar, uppgifter, dagboksinlägg och valvposter finns på din enhet eftersom appen är lokal först, och [att exportera dem till Markdown, JSON eller HTML fungerar offline](/sv/help/export). En bild eller fil stannar på en enhet när du har lagt till eller öppnat den där, och en som den här enheten aldrig har öppnat hämtas när du öppnar den, så [ta en fullständig säkerhetskopia](/sv/help/backup-strategy): den hämtar varje bild och fil som den här enheten saknar, och säger till om någon inte går att hämta.",
-        "Krypteringskoden har dessutom [öppen källkod](https://github.com/LifetimeLabsHQ/PrivacyNotes.app), så formatet går att läsa oberoende av oss även i en värld där våra servrar försvinner över en natt."
+        "Krypteringskoden har dessutom [öppen källkod](https://github.com/uri-travoski/my-notes), så formatet går att läsa oberoende av oss även i en värld där våra servrar försvinner över en natt."
       ]
     },
     "free-vs-pro": {
@@ -432,7 +432,7 @@
       "q": "Vad gäller för återbetalning?",
       "a": [
         "30 dagar, inga frågor, för köp med kort eller i en appbutik. Om Pro inte är något för dig begär du full återbetalning inom 30 dagar från köpet, så går pengarna tillbaka till samma betalsätt. Kunder i EU har dessutom kvar sin lagstadgade ångerrätt på 14 dagar. [Kryptobetalningar](/sv/help/pay-with-crypto) är slutgiltiga och kan inte återbetalas.",
-        "Betalningar hanteras av Paddle, [vår merchant of record](/sv/help/paddle-privacy), så återbetalningar sköts direkt av Paddle: svara på ditt kvittomejl eller besök [paddle.net](https://paddle.net). Hela policyn finns i [användarvillkoren](https://lifetimelabs.dev/terms/#refunds)."
+        "Betalningar hanteras av Paddle, [vår merchant of record](/sv/help/paddle-privacy), så återbetalningar sköts direkt av Paddle: svara på ditt kvittomejl eller besök [paddle.net](https://paddle.net). Hela policyn finns i [användarvillkoren](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "paddle-privacy": {
@@ -461,7 +461,7 @@
     "platforms": {
       "q": "Vilka plattformar kör PrivacyNotes på?",
       "a": [
-        "Webb, macOS, Windows, Linux, [iOS och Android](/sv/help/play-vs-apk). Varje app är byggd från samma kärna, krypterar dina anteckningar på din enhet på samma sätt och synkar via samma konto. [Nedladdningsavsnittet](https://privacynotes.app/sv#downloads) har alltid de senaste versionerna.",
+        "Webb, macOS, Windows, Linux, [iOS och Android](/sv/help/play-vs-apk). Varje app är byggd från samma kärna, krypterar dina anteckningar på din enhet på samma sätt och synkar via samma konto. [Nedladdningsavsnittet](http://localhost:5173/sv#downloads) har alltid de senaste versionerna.",
         "De nativa apparna kräver macOS 13 eller senare, Windows 10 eller senare, iOS 17.4 eller senare, Android 7.0 eller senare, eller en Linux-utgåva med webkit2gtk 4.1 (Ubuntu 22.04+, Debian 12+ eller motsvarande). Under de versionerna går appen inte att installera eller starta, så använd webbappen i stället.",
         "Webbappen är fullvärdig, inte en reservlösning: den håller dina anteckningar på din enhet och [fungerar offline](/sv/help/offline), så vilken modern webbläsare som helst är alltid en väg in."
       ]
@@ -471,7 +471,7 @@
       "a": [
         "Ofta några dagar. Små önskemål och buggrapporter hamnar oftast i nästa version, och nya versioner släpps nästan varje vecka i stället för ett par gånger om året. [Changelog](/changelog) är beviset: varje post är daterad, skriven på enkelt språk och säger vad som har ändrats. Läs en månad bakåt så vet du precis vad du kan vänta dig av oss innan du anförtror appen något.",
         "Det tempot kommer av hur arbetet är uppdelat. Krypteringskärnan, synkprotokollet och inloggningen skrevs av människor, vid sidan av deras jobb, långt innan appen hade ett namn. När den grunden stod stadigt, våren 2026, började vi använda AI-verktyg för kod enligt ett fast protokoll ([så använder vi dem](/sv/help/vibe-coded)): först för [översättningar](/sv/help/translation-quality), sedan hjälpartiklar, sedan gränssnittsfunktioner och rättningar av icke-kritiska buggar, där de är bra på att ringa in sällsynta specialfall som annars skulle ta veckor, och på att skriva testskripten som ser till att flera utvecklare följer samma standard. Det är därför det är värt att genomföra en enda persons önskemål i stället för att låta det vänta bakom de mest efterfrågade önskemålen.",
-        "En person läser och godkänner varje rad innan den släpps, och ändringar i kryptering, synk eller inloggning får den strängaste granskningen. Den koden är [offentlig](https://github.com/LifetimeLabsHQ/PrivacyNotes.app) så att du kan läsa den i stället för att tro oss. Mer om teamet och hur vi arbetar finns på vår [om oss-sida](https://lifetimelabs.dev/about).",
+        "En person läser och godkänner varje rad innan den släpps, och ändringar i kryptering, synk eller inloggning får den strängaste granskningen. Den koden är [offentlig](https://github.com/uri-travoski/my-notes) så att du kan läsa den i stället för att tro oss. Mer om teamet och hur vi arbetar finns på vår [om oss-sida](https://github.com/uri-travoski/my-notes).",
         "Appen själv skickar aldrig dina anteckningar till en AI, och den enda AI-funktionen den har körs bara på din enhet, om du slår på den ([detaljer](/sv/help/no-ai)). Det löftet står för sig, och det ändras inte."
       ]
     },
@@ -486,9 +486,9 @@
       "q": "Hur installerar jag Android-appen med Obtainium?",
       "a": [
         "Obtainium är en gratis Android-app med öppen källkod som installerar andra appar direkt från deras släppsidor. Det är från och med nu sättet vi rekommenderar för att installera PrivacyNotes på Android, eftersom det är den enda vägen som håller sig aktuell av sig själv. Har du den redan? Tryck på badgen så lägger den till PrivacyNotes åt dig.",
-        "[![Hämta på Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.privacynotes%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FLifetimeLabsHQ%2FPrivacyNotes.app%22%2C%22author%22%3A%22LifetimeLabsDev%22%2C%22name%22%3A%22PrivacyNotes%22%7D)",
+        "[![Hämta på Obtainium](/marketing/badge-obtainium.webp)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.mynotes.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Furi-travoski%2Fmy-notes%22%2C%22author%22%3A%22uri-travoski%22%2C%22name%22%3A%22My%20Notes%22%7D)",
         "Inte än? Installera [Obtainium](https://obtainium.imranr.dev/) först, lägg till en app och klistra in det här:",
-        "`https://github.com/LifetimeLabsHQ/PrivacyNotes.app`",
+        "`https://github.com/uri-travoski/my-notes`",
         "Obtainium läser våra släpp, väljer ut APK-filen och installerar varje ny version så fort den kommer. Inget Google-konto är inblandat i något led.",
         "Obtainium är inte vår app, och Android ber dig fortfarande bekräfta varje installation, så en uppdatering kommer som en avisering och en tryckning, inte tyst. APK-filen är samma bygge som vår nedladdningssida levererar, [signerad med samma nyckel](/sv/help/verify-download), så Obtainium tar över en app du redan har sidoladdat: inget att avinstallera, inget att logga in i igen. Utan Obtainium kan appen bara [säga till inne i appen](/sv/help/android-updates) att en version är klar."
       ]
@@ -497,14 +497,14 @@
       "q": "Vilka språk talar appen?",
       "a": [
         "Engelska, tyska, franska, italienska, spanska, nederländska, polska, tjeckiska, slovakiska, katalanska, turkiska, svenska, ukrainska, ryska, japanska, koreanska, traditionell kinesiska, thailändska, arabiska och portugisiska i både europeisk och brasiliansk variant. Appen följer ditt systemspråk som standard, eller så låser du ett språk uttryckligen under Inställningar > Språk på varje enhet.",
-        "[Översättningar är gratis för alla](/sv/help/translation-quality), ingen Pro-förmån. Fler språk är på gång; saknas ditt, säg till på [GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) eller [Reddit](https://www.reddit.com/r/PrivacyNotes/)."
+        "[Översättningar är gratis för alla](/sv/help/translation-quality), ingen Pro-förmån. Fler språk är på gång; saknas ditt, säg till på [GitHub](https://github.com/uri-travoski/my-notes/issues) eller [Reddit](https://github.com/uri-travoski/my-notes/discussions)."
       ]
     },
     "translation-quality": {
       "q": "Hur görs appens översättningar?",
       "a": [
         "Vi skriver engelskan först. [En AI-agent översätter sedan varje språk](/sv/help/languages) utifrån en gemensam ordlista, i det tilltal som bestämts för just det språket, och en andra agent granskar varje omgång för korrekthet, terminologi och tilltal innan den släpps. Personer med språket som modersmål granskar ett urval, med de nyaste språken och texterna om säkerhet, inloggning och betalning först, och två automatiska kontroller stoppar bygget så länge någon översättning saknas eller är inaktuell. Översättningar ingår i varje plan, aldrig som ett Pro-tillägg.",
-        "Du kan förbättra vilken som helst av dem. Låter en mening skev på ditt språk, [rapportera översättningen](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/new?template=translation.yml): ditt språk, skärmen den står på och vad det borde stå i stället. Rättelser kommer i nästa version."
+        "Du kan förbättra vilken som helst av dem. Låter en mening skev på ditt språk, [rapportera översättningen](https://github.com/uri-travoski/my-notes/issues/new?template=translation.yml): ditt språk, skärmen den står på och vad det borde stå i stället. Rättelser kommer i nästa version."
       ]
     },
     "markdown-syntax": {
@@ -594,14 +594,14 @@
       "q": "Kan kommandoradsverktyget eller en AI-agent läsa mina anteckningar?",
       "a": [
         "Nej. Kommandot `privacynotes` har en token som bara kan lägga till anteckningar och en publik nyckel som bara kan försegla en anteckning åt ditt konto, aldrig nyckeln som öppnar dina anteckningar. En anteckning krypteras på datorn som kör det och väntar på servern, förseglad, tills någon av dina appar öppnar den och lägger den i mappen Agent. Så en agent, eller vem som helst som kopierar token, kan lägga till anteckningar men inte öppna, ändra eller radera de anteckningar du har.",
-        "Token förvaras i en fil som bara ditt användarkonto på den datorn kan läsa. För att direkt stänga ute en dator väljer du Ta bort bredvid den i Inställningar > CLI; Stäng av kopplar från alla. Servern ser att en anteckning kom, när, och dess storlek avrundad uppåt. Detaljerna finns i vår [hotmodell](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Token förvaras i en fil som bara ditt användarkonto på den datorn kan läsa. För att direkt stänga ute en dator väljer du Ta bort bredvid den i Inställningar > CLI; Stäng av kopplar från alla. Servern ser att en anteckning kom, när, och dess storlek avrundad uppåt. Detaljerna finns i vår [hotmodell](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "browser-extension-security": {
       "q": "Kan webbläsartillägget läsa mina anteckningar?",
       "a": [
         "Nej. Tillägget har aldrig nyckeln som öppnar dina anteckningar. Det låser varje klipp innan det lämnar din webbläsare, och en av dina appar gör om det till en anteckning vid nästa synk.",
-        "Om du slår på inloggningar ser tillägget dina inloggningar och de passkeys som sparats i dem, dina kort, den publika halvan av dina SSH-nycklar, dina bokmärken och dina upplåsta tagg- och mappnamn (mappnamn med Pro), aldrig en anteckningstext och aldrig en privat SSH-nyckel. De skyddas av en PIN-kod eller lösenkod som du ställer in för tillägget, skild från appens. Efter 10 felaktiga försök inom 30 dagar kopplas webbläsaren bort, så en kopia av din webbläsare går inte att gissa upp. Inloggningar låses när datorn inte har haft någon tangentbords- eller musinmatning under den tid du väljer i tillägget (15 minuter om du inte ändrar det), senast efter 7 dagar, och alltid när webbläsaren stängs. Detaljerna finns i vår [hotmodell](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md)."
+        "Om du slår på inloggningar ser tillägget dina inloggningar och de passkeys som sparats i dem, dina kort, den publika halvan av dina SSH-nycklar, dina bokmärken och dina upplåsta tagg- och mappnamn (mappnamn med Pro), aldrig en anteckningstext och aldrig en privat SSH-nyckel. De skyddas av en PIN-kod eller lösenkod som du ställer in för tillägget, skild från appens. Efter 10 felaktiga försök inom 30 dagar kopplas webbläsaren bort, så en kopia av din webbläsare går inte att gissa upp. Inloggningar låses när datorn inte har haft någon tangentbords- eller musinmatning under den tid du väljer i tillägget (15 minuter om du inte ändrar det), senast efter 7 dagar, och alltid när webbläsaren stängs. Detaljerna finns i vår [hotmodell](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md)."
       ]
     },
     "contacts": {
@@ -636,7 +636,7 @@
     "ask-an-ai": {
       "q": "Kan jag använda min egen AI-agent för att få hjälp med PrivacyNotes?",
       "a": [
-        "Ja, och vi har byggt hjälpcentret för det. Varje svar publiceras som en enda textfil på [llms-full.txt](https://privacynotes.app/llms-full.txt), så en assistent läser alltihop på en gång. Rutan längst ner på varje hjälpsida kopierar en färdig prompt: klistra in den i ChatGPT, Claude, Gemini eller den assistent du redan använder, och fråga på ditt eget språk.",
+        "Ja, och vi har byggt hjälpcentret för det. Varje svar publiceras som en enda textfil på [llms-full.txt](http://localhost:5173/llms-full.txt), så en assistent läser alltihop på en gång. Rutan längst ner på varje hjälpsida kopierar en färdig prompt: klistra in den i ChatGPT, Claude, Gemini eller den assistent du redan använder, och fråga på ditt eget språk.",
         "Att skicka dig till ett verktyg du redan litar på håller oss helt utanför, och vi får aldrig veta vad du frågade om. En egen chattbot skulle innebära att dina frågor hamnar på våra servrar, och frågor om en anteckningsapp bär ofta med sig innehållet i anteckningarna. Det här är skilt från appen i sig, som aldrig skickar dina anteckningar till en AI ([detaljer](/sv/help/no-ai)).",
         "Klistra aldrig in din återställningsfras, din PIN eller texten i en anteckning i en assistent. Inget svar kräver dem, den kopierade prompten säger åt assistenten att neka dem, och allt du skriver i någon annans chattruta har lämnat din enhet."
       ]
@@ -674,8 +674,8 @@
     "passkey-sign-in": {
       "q": "Kan jag logga in i PrivacyNotes med en passkey?",
       "a": [
-        "Ja. I din webbläsare på [use.privacynotes.app](https://use.privacynotes.app) kan en passkey ersätta att skriva in din [återställningsfras](/sv/help/phrase-vs-password) på en ny enhet. Välj ”Logga in med fras” och sedan ”Logga in med en passkey”. Din passkey-app ber om ditt fingeravtryck, ditt ansikte eller enhetens lösenord, och sedan fortsätter inloggningen som med en inskriven fras, så [tvåfaktorsinloggning](/sv/help/enable-2fa) frågar fortfarande efter sin kod.",
-        "Lägg först till passkeyn i en webbläsare där du är inloggad: öppna Inställningar > Säkerhet > **2FA / Passkeys** och välj ”Lägg till en passkey”. Den frågar efter din PIN eller lösenkod om du har satt en, och efter en aktuell 2FA-kod om 2FA är på. Spara den utanför PrivacyNotes (på din enhet, på en säkerhetsnyckel eller i en annan passkey-app) - webbläsartillägget PrivacyNotes hoppar över use.privacynotes.app, så att du inte låser in din passkey för inloggning i ditt eget Valv. Du kan lägga till upp till 10. Din fras fortsätter att fungera.",
+        "Ja. I din webbläsare på [localhost:5173](http://localhost:5173) kan en passkey ersätta att skriva in din [återställningsfras](/sv/help/phrase-vs-password) på en ny enhet. Välj ”Logga in med fras” och sedan ”Logga in med en passkey”. Din passkey-app ber om ditt fingeravtryck, ditt ansikte eller enhetens lösenord, och sedan fortsätter inloggningen som med en inskriven fras, så [tvåfaktorsinloggning](/sv/help/enable-2fa) frågar fortfarande efter sin kod.",
+        "Lägg först till passkeyn i en webbläsare där du är inloggad: öppna Inställningar > Säkerhet > **2FA / Passkeys** och välj ”Lägg till en passkey”. Den frågar efter din PIN eller lösenkod om du har satt en, och efter en aktuell 2FA-kod om 2FA är på. Spara den utanför PrivacyNotes (på din enhet, på en säkerhetsnyckel eller i en annan passkey-app) - webbläsartillägget PrivacyNotes hoppar över localhost:5173, så att du inte låser in din passkey för inloggning i ditt eget Valv. Du kan lägga till upp till 10. Din fras fortsätter att fungera.",
         "Passkey-appar som stöder WebAuthn PRF-tillägget loggar in med ett klick. Passkey-appar utan PRF-stöd ber dig välja ett passkey-lösenord en gång när du lägger till passkeyn, och skriva in det efter att du har rört din passkey på en ny enhet. Det går inte att återställa ett passkey-lösenord: glömmer du det, logga in med din återställningsfras, ta bort den passkeyn och lägg till en ny.",
         "I båda lägena krypteras din fras på din enhet med hemligheter som bara lagras i din passkey-app (plus ditt passkey-lösenord när det är satt). Ingen av hemligheterna lämnar din enhet. Förvara passkeyn och eventuellt passkey-lösenord någonstans där bara du kan öppna det."
       ]
@@ -891,7 +891,7 @@
       "q": "Hur hanterar PrivacyNotes GDPR och mina datarättigheter?",
       "a": [
         "Mest genom att hålla så lite som möjligt. Registrera dig med en fras så finns det inget namn, ingen e-postadress och ingen identitet att begära ut: dina data är chiffertext under en slumpmässig publik nyckel, [lagrad i Zürich i Schweiz och i EU](/sv/help/data-location). Loggar du in med Google, Apple eller GitHub kopplas den inloggningens e-postadress och konto-ID till den nyckeln. Betaluppgifter stannar hos [Paddle](https://www.paddle.com), Apple eller Google; vi sparar de order- och prenumerationsposter som behövs för att bevilja och återställa köp.",
-        "De flesta rättigheter sköter du själv, utan blankett: tillgång och dataportabilitet är Inställningar > Överföring ([fullständig export i öppna format](/sv/help/export)), radering är Inställningar > Konto > ”Radera konto och data...” (vissa fakturerings- och säkerhetsposter finns kvar, [se vad raderingen tar bort](/sv/help/delete-account)), och rättelse är att redigera dina anteckningar. Den formella versionen, inklusive hur du når oss för sådant appen inte kan göra själv, finns i [integritetspolicyn](https://lifetimelabs.dev/privacy/)."
+        "De flesta rättigheter sköter du själv, utan blankett: tillgång och dataportabilitet är Inställningar > Överföring ([fullständig export i öppna format](/sv/help/export)), radering är Inställningar > Konto > ”Radera konto och data...” (vissa fakturerings- och säkerhetsposter finns kvar, [se vad raderingen tar bort](/sv/help/delete-account)), och rättelse är att redigera dina anteckningar. Den formella versionen, inklusive hur du når oss för sådant appen inte kan göra själv, finns i [integritetspolicyn](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md)."
       ]
     },
     "referral-links": {
@@ -906,7 +906,7 @@
       "q": "Jag har betalat för Pro men det är inte aktivt. Vad gör jag nu?",
       "a": [
         "Ge det en minut och ladda sedan om appen. Efter kassan pollar appen i ungefär 20 sekunder och låser upp av sig själv, och en omladdning kontrollerar Pro-statusen på nytt vid start. En [kryptobetalning](/sv/help/pay-with-crypto) tar längre tid, och en banner visar hur den ligger till. Om betalningen gick igenom men aktiveringen släpar efter visas en banner: ”Betalningen är mottagen, men Pro-aktiveringen tar längre tid än vanligt” - det läget löser sig självt i nästan alla fall. [I butiksversioner](/sv/help/store-purchases) görs ett nytt försök när du startar om appen om ett köp inte kunde valideras, och på Android återbetalas ett köp som aldrig aktiveras automatiskt av Google Play inom 3 dagar.",
-        "Fortfarande låst? Det handlar nästan alltid om fel konto: Pro knyts till kontot som var inloggat vid köpet, så en annan fras - eller en Google-, Apple- eller GitHub-inloggning i stället för ditt frasvalv - är ett annat konto. Jämför konto-ID under Inställningar > ID & Sync på enheten där köpet gjordes. Har det verkligen fastnat, [rapportera det](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues) och ta med det konto-ID:t: det identifierar köpet och avslöjar ingenting om dina anteckningar."
+        "Fortfarande låst? Det handlar nästan alltid om fel konto: Pro knyts till kontot som var inloggat vid köpet, så en annan fras - eller en Google-, Apple- eller GitHub-inloggning i stället för ditt frasvalv - är ett annat konto. Jämför konto-ID under Inställningar > ID & Sync på enheten där köpet gjordes. Har det verkligen fastnat, [rapportera det](https://github.com/uri-travoski/my-notes/issues) och ta med det konto-ID:t: det identifierar köpet och avslöjar ingenting om dina anteckningar."
       ]
     },
     "manage-storage-addon": {
@@ -1040,7 +1040,7 @@
     "shared-computer": {
       "q": "Kan jag använda PrivacyNotes på en delad eller offentlig dator?",
       "a": [
-        "Ja. Öppna webbappen på https://use.privacynotes.app, logga in med din återställningsfras och avmarkera **Lita på den här enheten** innan du fortsätter. Webbläsaren behåller då inloggningen bara i den fliken: när du stänger fliken eller fönstret loggas du ut, och nästa besök frågar efter hela frasen igen. Inget behöver installeras och inget behöver bäras med på ett USB-minne.",
+        "Ja. Öppna webbappen på http://localhost:5173, logga in med din återställningsfras och avmarkera **Lita på den här enheten** innan du fortsätter. Webbläsaren behåller då inloggningen bara i den fliken: när du stänger fliken eller fönstret loggas du ut, och nästa besök frågar efter hela frasen igen. Inget behöver installeras och inget behöver bäras med på ett USB-minne.",
         "Dina anteckningar är krypterade på datorn, och frasen som öppnar dem försvinner med fliken. Applås och biometrisk upplåsning är avstängda där, eftersom båda sparar en skyddad kopia av din fras på enheten. Rutan visas bara när du loggar in med [din återställningsfras](/sv/help/lost-phrase): en inloggning med Google, Apple eller GitHub litar alltid på enheten. När du är klar loggar du ut, vilket också rensar den krypterade kopian av dina anteckningar från den webbläsaren. På dina egna enheter låter du rutan vara ikryssad för att förbli inloggad."
       ]
     },
@@ -1084,7 +1084,7 @@
       "q": "Hur kontrollerar jag att appen jag laddade ner är äkta?",
       "a": [
         "Varje bygge vi släpper är signerat, och ditt operativsystem kontrollerar signaturen innan det kör något. macOS-byggen är signerade och notariserade av Apple. Windows-installerare bär en Authenticode-signatur som du kan läsa under Egenskaper > Digitala signaturer. Android-APK:n är signerad med vår egen nyckel, vilket är varför Android vägrar varje uppdatering som inte kommer från oss. Appen för iPhone och iPad är signerad av Apple och installeras bara via App Store. [Skrivbordsapparna avvisar också en uppdatering](/sv/help/desktop-updates) som inte är signerad med vår nyckel.",
-        "Ladda bara ner från PrivacyNotes.app eller från våra [utgåvor på GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/releases), där varje version finns. Signaturen är kontrollen som räknas, och ditt system gör den åt dig: den prövas mot en nyckel som inte finns någonstans på vår webbplats, så en utbytt fil faller på den kontrollen oavsett vad sidan bredvid påstår."
+        "Ladda bara ner från PrivacyNotes.app eller från våra [utgåvor på GitHub](https://github.com/uri-travoski/my-notes/releases), där varje version finns. Signaturen är kontrollen som räknas, och ditt system gör den åt dig: den prövas mot en nyckel som inte finns någonstans på vår webbplats, så en utbytt fil faller på den kontrollen oavsett vad sidan bredvid påstår."
       ]
     },
     "family-sharing": {
@@ -1173,7 +1173,7 @@
       "q": "Kan jag skapa ett eget färgtema?",
       "a": [
         "Ja, med Pro. Öppna Inställningar > Utseende och välj **Nytt tema**. Välj sex färger (Bakgrund, Sidofält, Kantlinje, Text, Dämpad text och Accentfärg) så föreslår appen resten, medan appen bakom panelen visar ditt tema medan du arbetar. En kontrastkontroll flaggar text som är svår att läsa och erbjuder **Åtgärda alla**. Spara blir tillgängligt när alla kontroller går igenom.",
-        "Menyn på varje temakort har **Kopiera kod**, som kopierar temat som en kort textkod du kan skicka till vem som helst, och med **Klistra in temakod** lägger du till en kod du har fått. [Du väljer ett tema för ljust läge och ett för mörkt](/sv/help/appearance), **Favorit** i ett temakorts meny lägger upp till tre teman för varje läge i knappen **Utseende** i sidfoten, och temana du skapar synkas till alla dina enheter. Fler hittar du på [temasidan](https://privacynotes.app/themes), där du också kan skicka in ditt eget. Skriv ett temas namn, till exempel `frost`, i [Ninja](/sv/help/ninja) för att byta till det, eller `tema` för att se alla. Temat Default är gratis, och alla andra teman kräver Pro."
+        "Menyn på varje temakort har **Kopiera kod**, som kopierar temat som en kort textkod du kan skicka till vem som helst, och med **Klistra in temakod** lägger du till en kod du har fått. [Du väljer ett tema för ljust läge och ett för mörkt](/sv/help/appearance), **Favorit** i ett temakorts meny lägger upp till tre teman för varje läge i knappen **Utseende** i sidfoten, och temana du skapar synkas till alla dina enheter. Fler hittar du på [temasidan](http://localhost:5173/themes), där du också kan skicka in ditt eget. Skriv ett temas namn, till exempel `frost`, i [Ninja](/sv/help/ninja) för att byta till det, eller `tema` för att se alla. Temat Default är gratis, och alla andra teman kräver Pro."
       ]
     },
     "note-font": {
@@ -1232,7 +1232,7 @@
       "q": "Vad är zenläge?",
       "a": [
         "Zenläget döljer allt utom anteckningen du skriver i: sidofältet, listan och sidfoten, och formatfältet börjar också dolt. Öppna flikar stannar kvar överst. Tryck på Cmd+Shift+F på en Mac eller Ctrl+Shift+F på Windows och Linux, klicka på **Zenläge** i sidfoten, eller högerklicka på en tom yta och välj **Zenläge**.",
-        "Tryck på Escape eller samma tangenter igen, eller klicka på **Avsluta Zen** överst i anteckningen, för att komma tillbaka. **Visa formateringsverktygsfältet** tar tillbaka formatfältet medan du stannar i zenläget. Zenläget ingår i Pro, och i [demon](https://try.privacynotes.app) kan du prova det utan konto."
+        "Tryck på Escape eller samma tangenter igen, eller klicka på **Avsluta Zen** överst i anteckningen, för att komma tillbaka. **Visa formateringsverktygsfältet** tar tillbaka formatfältet medan du stannar i zenläget. Zenläget ingår i Pro, och i [demon](http://localhost:5173/?demo=1) kan du prova det utan konto."
       ]
     },
     "date-format": {
@@ -1478,7 +1478,7 @@
       "q": "Hur uppdaterar jag skrivbordsappen?",
       "a": [
         "Det behöver du inte. Apparna för Mac och Windows och Linux-AppImage letar efter en uppdatering när de startar, var 4:e timme medan de är öppna och när du kommer online igen eller återvänder till fönstret, och laddar ner den i bakgrunden. Ett meddelande säger sedan **Uppdatering tillgänglig**, med **Starta om** för att slutföra och **Changelog** för att se vad som är nytt. Du kan också söka direkt i Inställningar > Om med **Sök efter uppdateringar**.",
-        "Linux-paketet .deb uppdateras med en ny nedladdning: meddelandet erbjuder **Ladda ner**, som öppnar [nedladdningsavsnittet](https://privacynotes.app/sv#downloads), och du installerar det nya paketet över det gamla. En .deb som är för gammal för att synka säkert pausar synkningen tills du gör det. Om du installerade med Scoop på Windows rekommenderar vi att du byter till winget, eftersom appen då uppdaterar sig själv. Meddelandet har **Kopiera kommando** för `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: stäng appen och klistra in det i PowerShell. Dina anteckningar och inställningar stannar kvar på enheten. På en Mac behöver Homebrew inget uppgraderingskommando, eftersom appen uppdaterar sig själv."
+        "Linux-paketet .deb uppdateras med en ny nedladdning: meddelandet erbjuder **Ladda ner**, som öppnar [nedladdningsavsnittet](http://localhost:5173/sv#downloads), och du installerar det nya paketet över det gamla. En .deb som är för gammal för att synka säkert pausar synkningen tills du gör det. Om du installerade med Scoop på Windows rekommenderar vi att du byter till winget, eftersom appen då uppdaterar sig själv. Meddelandet har **Kopiera kommando** för `winget install LifetimeLabs.PrivacyNotes; scoop uninstall privacynotes`: stäng appen och klistra in det i PowerShell. Dina anteckningar och inställningar stannar kvar på enheten. På en Mac behöver Homebrew inget uppgraderingskommando, eftersom appen uppdaterar sig själv."
       ]
     }
   }

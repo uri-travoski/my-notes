@@ -190,8 +190,8 @@ Umieść miejsce w notatce przez **Wstaw** > **Lokalizacja**. Mapa pochodzi z na
 
 Są dwa rodzaje i celowo wyglądają inaczej.
 
-- Link internetowy otwiera stronę: [privacynotes.app](https://privacynotes.app/pl)
-- Link internetowy może mieć tekst po najechaniu. Najedź na [ten link](https://privacynotes.app/pl/help "Nasze strony pomocy") i poczekaj.
+- Link internetowy otwiera stronę: [localhost:5173](http://localhost:5173/pl)
+- Link internetowy może mieć tekst po najechaniu. Najedź na [ten link](http://localhost:5173/pl/help "Nasze strony pomocy") i poczekaj.
 - Link do notatki otwiera inną twoją notatkę: [[Jak chronione są twoje notatki]]
 
 Oba mają przycisk na pasku. Łańcuch robi link internetowy. Nawiasy kwadratowe robią link do notatki: wypisują twoje notatki, a ty wybierasz tę, o którą ci chodzi. Wpisanie `[[` działa tak samo.

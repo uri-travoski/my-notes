@@ -580,7 +580,7 @@
           "h": "Wo deine Orte landen",
           "p": [
             "Journal speichert, wo ein Eintrag stattgefunden hat. Ein Ort, den es mit Koordinaten aufgezeichnet hat, wird zu einer Karte in einem Teil \"Places\" am Ende des Eintrags, und der erste ist zugleich der eigene Standort des Eintrags, auf seinem Standort-Chip.",
-            "Ein Ort, den Journal nur benannt hat, lässt sich nirgends markieren, daher wird er zu einem Link, der OpenStreetMap nach diesem Namen durchsucht. Die Karten werden von unserem eigenen Server maps.privacynotes.app geladen, wenn du den Eintrag öffnest. Ein Suchlink sendet nichts, bis du darauf klickst."
+            "Ein Ort, den Journal nur benannt hat, lässt sich nirgends markieren, daher wird er zu einem Link, der OpenStreetMap nach diesem Namen durchsucht. Die Karten werden von unserem eigenen Server localhost:8080 geladen, wenn du den Eintrag öffnest. Ein Suchlink sendet nichts, bis du darauf klickst."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Deine Microsoft-To-Do-Aufgaben in drei Schritten exportieren",
           "p": [
-            "Microsoft To Do hat noch keine eingebaute Export-Schaltfläche. Deshalb haben wir einen kostenlosen [Microsoft-To-Do-Exporter](https://todo.privacynotes.app) als Open Source gebaut, der direkt in deinem Browser unter Windows, Mac, Linux und auf dem Handy läuft."
+            "Microsoft To Do hat noch keine eingebaute Export-Schaltfläche. Deshalb haben wir einen kostenlosen [Microsoft-To-Do-Exporter](http://localhost:5173) als Open Source gebaut, der direkt in deinem Browser unter Windows, Mac, Linux und auf dem Handy läuft."
           ],
           "steps": [
-            "Öffne [todo.privacynotes.app](https://todo.privacynotes.app) und klicke auf **Sign in with Microsoft**.",
+            "Öffne [localhost:5173](http://localhost:5173) und klicke auf **Sign in with Microsoft**.",
             "Erlaube den Lesezugriff (`Tasks.Read`), damit dein Browser deine Listen lesen kann, ohne etwas zu ändern oder zu löschen.",
             "Klicke auf **Fetch my Microsoft To Do data** und dann auf **Download ZIP (recommended)**, um deine Listen, Aufgaben, Unteraufgaben, Notizen und Anhänge lokal zu speichern."
           ]

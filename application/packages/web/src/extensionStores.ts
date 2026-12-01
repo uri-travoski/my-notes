@@ -7,9 +7,9 @@
 type ExtensionBrowser = 'Chrome' | 'Firefox' | 'Edge';
 
 const EXTENSION_STORES: Record<ExtensionBrowser, string | null> = {
-  Chrome: 'https://chromewebstore.google.com/detail/privacynotes/bloonbldcmkoebhiihhmocolilhaemmd',
-  Firefox: 'https://addons.mozilla.org/firefox/addon/privacynotes/',
-  Edge: 'https://microsoftedge.microsoft.com/addons/detail/privacynotes/fkffeinaneapmidinjnoibadpcoknjdg',
+  Chrome: 'https://github.com/uri-travoski/my-notes/tree/main/application/packages/extension',
+  Firefox: 'https://github.com/uri-travoski/my-notes/tree/main/application/packages/extension',
+  Edge: 'https://github.com/uri-travoski/my-notes/tree/main/application/packages/extension',
 };
 
 /** Each store's own name, shown under the browser once its link is set. */

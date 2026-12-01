@@ -466,7 +466,7 @@
     "errorOff": "Location services are off on this phone. Turn them on in Settings, or paste coordinates.",
     "errorTimeout": "We could not get your location. Try again outside, or paste coordinates.",
     "saveFailed": "The place was not saved. Try again.",
-    "mapNotice": "Map from our own server, for your privacy: maps.privacynotes.app",
+    "mapNotice": "Map from our own server, for your privacy: localhost:8080",
     "mapLoading": "Loading the map",
     "mapLabel": "Map of {{place}}",
     "mapFailed": "The map cannot show here. Open it in OpenStreetMap instead.",

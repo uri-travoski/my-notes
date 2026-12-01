@@ -24,7 +24,7 @@ Começam todas no mesmo sítio: **Definições > Transferência**.
 - [ ] Larga o ficheiro em qualquer parte desta janela
 - [ ] Abre cinco notas de que gostas e confirma-as
 
-Os nossos guias de importação estão aqui: [privacynotes.app/pt/help](https://privacynotes.app/pt/help)
+Os nossos guias de importação estão aqui: [privacynotes.app/pt/help](http://localhost:5173/pt/help)
 
 > [!tip] Guarda a exportação antiga durante um mês
 > Importa-a, usa a aplicação umas semanas e só depois apaga o ficheiro. Não há pressa, e tentar não te faz perder nada.
@@ -43,14 +43,14 @@ Uma entrada de diário guarda mais do que texto. Por cima da área de escrita es
 - [ ] Exporta os marcadores do teu navegador como ficheiro `.html`
 - [ ] Importa esse ficheiro: **Definições > Transferência > Importar > Marcadores do navegador**
 
-Também podes colar uma ligação numa nota vazia. O título e o ícone do site chegam sozinhos: [privacynotes.app/pt/help/import/browser-bookmarks](https://privacynotes.app/pt/help/import/browser-bookmarks)
+Também podes colar uma ligação numa nota vazia. O título e o ícone do site chegam sozinhos: [privacynotes.app/pt/help/import/browser-bookmarks](http://localhost:5173/pt/help/import/browser-bookmarks)
 
 ## Palavras-passe
 
 - [ ] Importa um ficheiro `.json` do Bitwarden, ou o `.csv` de palavras-passe do teu navegador
 - [ ] **Apaga esse ficheiro logo a seguir**
 
-Como importar as palavras-passe do navegador: [privacynotes.app/pt/help/import/browser-passwords](https://privacynotes.app/pt/help/import/browser-passwords)
+Como importar as palavras-passe do navegador: [privacynotes.app/pt/help/import/browser-passwords](http://localhost:5173/pt/help/import/browser-passwords)
 
 > [!warning] Uma exportação de palavras-passe é texto simples
 > Quem abrir esse ficheiro lê todas as palavras-passe lá dentro. Importa-o, confere o **Cofre**, e depois apaga o ficheiro e esvazia a reciclagem.

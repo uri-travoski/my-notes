@@ -24,7 +24,7 @@ Všechny začínají na stejném místě: **Nastavení > Přenos**.
 - [ ] Přetáhni soubor kamkoli do tohohle okna
 - [ ] Otevři pět poznámek, na kterých ti záleží, a zkontroluj je
 
-Naše návody k importu najdeš tady: [privacynotes.app/cs/help](https://privacynotes.app/cs/help)
+Naše návody k importu najdeš tady: [privacynotes.app/cs/help](http://localhost:5173/cs/help)
 
 > [!tip] Nech si starý export měsíc
 > Naimportuj ho, používej aplikaci pár týdnů a pak soubor smaž. Nikam to nespěchá a zkoušením nemůžeš nic ztratit.
@@ -43,14 +43,14 @@ Záznam v deníku obsahuje víc než text. Nad psacím polem sedí sledované ho
 - [ ] Vyexportuj záložky z prohlížeče jako soubor `.html`
 - [ ] Naimportuj ten soubor: **Nastavení > Přenos > Import > Záložky prohlížeče**
 
-Můžeš taky vložit odkaz do prázdné poznámky. Název a ikona stránky dorazí samy: [privacynotes.app/cs/help/import/browser-bookmarks](https://privacynotes.app/cs/help/import/browser-bookmarks)
+Můžeš taky vložit odkaz do prázdné poznámky. Název a ikona stránky dorazí samy: [privacynotes.app/cs/help/import/browser-bookmarks](http://localhost:5173/cs/help/import/browser-bookmarks)
 
 ## Hesla
 
 - [ ] Naimportuj soubor `.json` z Bitwardenu, nebo `.csv` s hesly z prohlížeče
 - [ ] **Ten soubor hned poté smaž**
 
-Jak naimportovat hesla z prohlížeče: [privacynotes.app/cs/help/import/browser-passwords](https://privacynotes.app/cs/help/import/browser-passwords)
+Jak naimportovat hesla z prohlížeče: [privacynotes.app/cs/help/import/browser-passwords](http://localhost:5173/cs/help/import/browser-passwords)
 
 > [!warning] Export hesel je čitelný text
 > Kdo ten soubor otevře, přečte v něm každé heslo. Naimportuj ho, zkontroluj **Trezor**, pak soubor smaž a vysyp koš.

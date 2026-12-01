@@ -169,7 +169,7 @@
       "question4": "Suggereix dos o tres canvis petits que pugui provar durant dues setmanes, i què he de registrar per veure si funcionen.",
       "question5": "Assenyala tot el que valgui la pena comentar amb un metge. No facis diagnòstics.",
       "question6": "Si les dades et deixen dubtes, fes-me abans fins a tres preguntes.",
-      "footer": "Generat amb PrivacyNotes (privacynotes.app)",
+      "footer": "Generat amb PrivacyNotes (localhost:5173)",
       "period": "Període: del {{from}} al {{to}}",
       "trackerLine": "{{name}}: mitjana {{avg}}, mínim {{low}}, màxim {{high}}, {{count}} dies",
       "trackerYesLine": "{{name}}: sí en {{yes}} de {{count}} dies",

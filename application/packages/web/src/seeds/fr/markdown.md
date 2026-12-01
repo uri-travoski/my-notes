@@ -190,8 +190,8 @@ Place un lieu dans une note avec **Insérer** > **Lieu**. La carte vient de notr
 
 Il y en a deux sortes, et elles ne se ressemblent pas, exprès.
 
-- Un lien web ouvre un site : [privacynotes.app](https://privacynotes.app/fr)
-- Un lien web peut porter un texte au survol. Pointe [celui-ci](https://privacynotes.app/fr/help "Nos pages d'aide") et attends.
+- Un lien web ouvre un site : [localhost:5173](http://localhost:5173/fr)
+- Un lien web peut porter un texte au survol. Pointe [celui-ci](http://localhost:5173/fr/help "Nos pages d'aide") et attends.
 - Un lien de note ouvre une autre de tes notes : [[Comment tes notes sont protégées]]
 
 Les deux ont un bouton dans la barre. La chaîne fait un lien web. Les crochets font un lien de note : ils listent tes notes et tu choisis celle que tu veux. Taper `[[` fait la même chose.

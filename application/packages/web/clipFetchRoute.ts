@@ -69,13 +69,9 @@ const USER_AGENT =
 
 /** The demo's hosts. The app host is allowed too, so a demo opened there
  *  with `?demo=1` works. */
-const DEMO_ORIGINS = new Set(['https://try.privacynotes.app', 'https://use.privacynotes.app']);
-/** The local dev server, accepted only when the Worker itself runs locally. */
+const DEMO_ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173']);
 const DEV_ORIGIN = 'http://localhost:5173';
-/** The beta site is static (Cloudflare Pages, no Worker), so it calls this
- *  route on the app host, cross-origin (GitHub #849). Only this origin gets
- *  the CORS answer. Spec: docs/internal/repos-runbook.md (section 2, CORS) */
-const BETA_ORIGIN = 'https://beta.privacynotes.app';
+const BETA_ORIGIN = 'http://localhost:5173';
 /** What the beta page may send and read across origins. */
 const BETA_CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': BETA_ORIGIN,

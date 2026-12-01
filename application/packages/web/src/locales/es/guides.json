@@ -580,7 +580,7 @@
           "h": "A dónde van tus ubicaciones",
           "p": [
             "Diario registra dónde ocurrió una entrada. Un lugar que registró con coordenadas se convierte en un mapa en una parte \"Places\" al final de la entrada, y el primero es también el lugar propio de la entrada, en su chip de ubicación.",
-            "Un lugar del que Diario solo guardó el nombre no tiene nada que marcar, así que se convierte en un enlace que busca ese nombre en OpenStreetMap. Los mapas se cargan desde nuestro propio servidor, maps.privacynotes.app, cuando abres la entrada. Un enlace de búsqueda no envía nada hasta que haces clic."
+            "Un lugar del que Diario solo guardó el nombre no tiene nada que marcar, así que se convierte en un enlace que busca ese nombre en OpenStreetMap. Los mapas se cargan desde nuestro propio servidor, localhost:8080, cuando abres la entrada. Un enlace de búsqueda no envía nada hasta que haces clic."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Exporta tus tareas de Microsoft To Do en tres pasos",
           "p": [
-            "Microsoft To Do todavía no tiene un botón de exportación integrado, así que hemos creado un [exportador de Microsoft To Do](https://todo.privacynotes.app) gratuito y open source que se ejecuta directamente en tu navegador en Windows, Mac, Linux y móvil."
+            "Microsoft To Do todavía no tiene un botón de exportación integrado, así que hemos creado un [exportador de Microsoft To Do](http://localhost:5173) gratuito y open source que se ejecuta directamente en tu navegador en Windows, Mac, Linux y móvil."
           ],
           "steps": [
-            "Abre [todo.privacynotes.app](https://todo.privacynotes.app) y haz clic en **Sign in with Microsoft**.",
+            "Abre [localhost:5173](http://localhost:5173) y haz clic en **Sign in with Microsoft**.",
             "Permite el acceso de solo lectura (`Tasks.Read`) para que tu navegador pueda leer tus listas sin cambiar ni eliminar nada.",
             "Haz clic en **Fetch my Microsoft To Do data** y luego en **Download ZIP (recommended)** para guardar tus listas, tareas, subtareas, notas y archivos adjuntos en local."
           ]

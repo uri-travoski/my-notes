@@ -475,7 +475,7 @@
     "errorOff": "Els serveis de localització estan desactivats en aquest telèfon. Activa'ls a Configuració, o enganxa unes coordenades.",
     "errorTimeout": "No hem pogut obtenir la teva ubicació. Torna-ho a provar a l'aire lliure, o enganxa unes coordenades.",
     "saveFailed": "El lloc no s'ha desat. Torna-ho a provar.",
-    "mapNotice": "Mapa del nostre propi servidor, per a la teva privadesa: maps.privacynotes.app",
+    "mapNotice": "Mapa del nostre propi servidor, per a la teva privadesa: localhost:8080",
     "mapLoading": "S'està carregant el mapa",
     "mapLabel": "Mapa de {{place}}",
     "mapFailed": "El mapa no es pot mostrar aquí. Obre'l a OpenStreetMap.",

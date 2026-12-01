@@ -19,7 +19,7 @@ import { detectDeviceOs } from './deviceFingerprint';
  * Spec: docs/contrib/gotchas.md (not every channel auto-updates).
  */
 
-const REPO = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
+const REPO = 'https://github.com/uri-travoski/my-notes';
 
 /** Verbatim from bug_report.yml's `Where?` dropdown. Order irrelevant, spelling is not. */
 const WHERE_OPTIONS = {

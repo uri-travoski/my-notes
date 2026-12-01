@@ -206,7 +206,7 @@ export const PUBLIC_ROADMAP: RoadmapItem[] = [
     id: 'demo',
     title: 'Public demo',
     status: 'shipped',
-    description: 'try.privacynotes.app: the full app, no signup, no account.',
+    description: 'http://localhost:5173/?demo=1: the full app, no signup, no account.',
     icon: 'play',
   },
   {

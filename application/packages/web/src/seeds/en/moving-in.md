@@ -28,7 +28,7 @@ They all start in the same place: **Settings > Transfer**.
 - [ ] Drop the file anywhere in this window
 - [ ] Open five notes you care about and check them
 
-You can find our import guides here: [privacynotes.app/help](https://privacynotes.app/help)
+You can find our import guides here: [localhost:5173/help](http://localhost:5173/help)
 
 > [!tip] Keep the old export for a month
 > Import it, use the app for a few weeks, then delete the file. There is no hurry, and no way to lose the original by trying.
@@ -47,14 +47,14 @@ A journal entry holds more than text. Above the writing area sit the trackers: m
 - [ ] Export your browser bookmarks as an `.html` file
 - [ ] Import that file: **Settings > Transfer > Import > Browser bookmarks**
 
-You can also paste a link into an empty note. The title and the site icon arrive on their own: [privacynotes.app/help/import/browser-bookmarks](https://privacynotes.app/help/import/browser-bookmarks)
+You can also paste a link into an empty note. The title and the site icon arrive on their own: [localhost:5173/help/import/browser-bookmarks](http://localhost:5173/help/import/browser-bookmarks)
 
 ## Passwords
 
 - [ ] Import a Bitwarden `.json` file, or your browser's password `.csv`
 - [ ] **Delete that file straight afterwards**
 
-How to import browser passwords: [privacynotes.app/help/import/browser-passwords](https://privacynotes.app/help/import/browser-passwords)
+How to import browser passwords: [localhost:5173/help/import/browser-passwords](http://localhost:5173/help/import/browser-passwords)
 
 > [!warning] A password export is plain text
 > Anyone who opens that file can read every password in it. Import it, check the **Vault**, then delete the file and empty your trash.

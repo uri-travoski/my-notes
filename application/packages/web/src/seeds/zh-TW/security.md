@@ -36,17 +36,17 @@ title: 你的筆記如何受到保護
 
 ## 自己查證
 
-[GitHub 上的完整查證步驟](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[GitHub 上的完整查證步驟](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] 打開瀏覽器的網路分頁，然後編輯一則筆記。看看我們收到什麼：一團讀不懂的文字。
 - [ ] 讀一讀加密的程式碼。它是公開的，而且短到可以一次讀完。
 
 | 內容 | 位置 |
 | --- | --- |
-| 加密本身 | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| 我們的伺服器收到什麼 | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| 攻擊者做得到與做不到的事 | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| 怎麼回報漏洞 | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| 加密本身 | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| 我們的伺服器收到什麼 | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| 攻擊者做得到與做不到的事 | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| 怎麼回報漏洞 | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] 同一把鎖罩住全部
 > 筆記、日誌紀錄、書籤、保險庫項目和附件，都用同樣的方式加密。[[搬家]] 會示範怎麼把每一種搬過來。

@@ -247,7 +247,7 @@
     "retired": "Vor der Änderung deiner Phrase erstellt. Entferne ihn und füge ihn erneut hinzu.",
     "tooMany": "Du hast {{count}} Passkeys zum Anmelden. Entferne einen, um einen weiteren hinzuzufügen.",
     "failed": "Der Passkey konnte nicht hinzugefügt werden. Prüfe deine Verbindung und versuche es erneut.",
-    "appsOnly": "Füge Passkeys in deinem Browser unter use.privacynotes.app hinzu. Die Anmeldung damit in den Apps kommt später.",
+    "appsOnly": "Füge Passkeys in deinem Browser unter localhost:5173 hinzu. Die Anmeldung damit in den Apps kommt später.",
     "empty": "Noch keine Passkeys.",
     "loadFailed": "Deine Passkeys konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
     "removeFailed": "Der Passkey konnte nicht entfernt werden. Prüfe deine Verbindung und versuche es erneut.",

@@ -39,8 +39,8 @@ function findRepoRoot(): string {
 }
 const REPO_ROOT = findRepoRoot();
 /** The public repository. Every document below is published from it. */
-export const REPO_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
-const ORIGIN = 'https://privacynotes.app';
+export const REPO_URL = 'https://github.com/uri-travoski/my-notes';
+const ORIGIN = 'http://localhost:5173';
 
 /**
  * One served document.
@@ -220,7 +220,7 @@ ${ORIGIN}/changelog.md.
 
 The encryption code itself is code rather than prose, so quote it from the
 file and never from memory:
-https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts
+https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts
 
 ${blocks}
 `;

@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "Pripojenie tohto prehliadača",
-    "step1": "Otvor PrivacyNotes na tomto počítači alebo use.privacynotes.app.",
+    "step1": "Otvor PrivacyNotes na tomto počítači alebo localhost:5173.",
     "step2": "Otvor Nastavenia > Rozšírenie a vyber Vytvoriť kód.",
     "step3": "Vlož kód sem.",
     "codeLabel": "Kód z aplikácie",

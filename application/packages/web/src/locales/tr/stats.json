@@ -166,7 +166,7 @@
       "question4": "İki hafta boyunca deneyebileceğim iki üç küçük değişiklik öner ve işe yarayıp yaramadığını görmek için neyi takip etmem gerektiğini söyle.",
       "question5": "Bir doktora götürmeye değer her şeyi belirt. Teşhis koyma.",
       "question6": "Veriler seni kararsız bırakıyorsa, önce bana en fazla üç soru sor.",
-      "footer": "PrivacyNotes ile oluşturuldu (privacynotes.app)",
+      "footer": "PrivacyNotes ile oluşturuldu (localhost:5173)",
       "period": "Dönem: {{from}} - {{to}}",
       "trackerLine": "{{name}}: ortalama {{avg}}, en düşük {{low}}, en yüksek {{high}}, {{count}} gün",
       "trackerYesLine": "{{name}}: {{count}} günün {{yes}} gününde evet",

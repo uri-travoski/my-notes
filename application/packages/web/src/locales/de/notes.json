@@ -466,7 +466,7 @@
     "errorOff": "Die Ortungsdienste sind auf diesem Telefon aus. Schalte sie in den Einstellungen ein oder füge Koordinaten ein.",
     "errorTimeout": "Wir konnten deinen Standort nicht ermitteln. Versuche es draußen noch einmal oder füge Koordinaten ein.",
     "saveFailed": "Der Ort wurde nicht gespeichert. Versuche es noch einmal.",
-    "mapNotice": "Karte von unserem eigenen Server, für deine Privatsphäre: maps.privacynotes.app",
+    "mapNotice": "Karte von unserem eigenen Server, für deine Privatsphäre: localhost:8080",
     "mapLoading": "Karte wird geladen",
     "mapLabel": "Karte von {{place}}",
     "mapFailed": "Die Karte kann hier nicht angezeigt werden. Öffne sie stattdessen in OpenStreetMap.",

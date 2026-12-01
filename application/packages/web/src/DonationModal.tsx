@@ -29,7 +29,7 @@ export function DonationModal({ reason, onClose }: Props) {
             {t('donation.maybeLater')}
           </Button>
           <a
-            href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app"
+            href="https://github.com/uri-travoski/my-notes"
             target="_blank"
             rel="noreferrer"
             onClick={onClose}

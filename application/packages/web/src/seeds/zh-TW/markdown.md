@@ -190,8 +190,8 @@ $$i\hbar\frac{\partial}{\partial t}\Psi = \hat{H}\Psi$$
 
 有兩種，而且刻意長得不一樣。
 
-- 網頁連結會打開一個網站：[privacynotes.app](https://privacynotes.app/tw)
-- 網頁連結可以帶提示文字。把指標停在[這一個](https://privacynotes.app/tw/help "我們的說明頁面")上，稍等一下。
+- 網頁連結會打開一個網站：[localhost:5173](http://localhost:5173/tw)
+- 網頁連結可以帶提示文字。把指標停在[這一個](http://localhost:5173/tw/help "我們的說明頁面")上，稍等一下。
 - 筆記連結會打開你的另一則筆記：[[你的筆記如何受到保護]]
 
 兩種在工具列都有按鈕。鎖鏈圖示做的是網頁連結。方括號做的是筆記連結：會列出你的筆記，你挑要指向哪一則。打 `[[` 也一樣。

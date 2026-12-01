@@ -786,7 +786,7 @@
     "add": "Adicionar a este dispositivo",
     "storage": "Neste dispositivo: {{size}}",
     "engine": "Motor de plugins",
-    "footer": "Escolhemos e testamos cada plugin, e alojamos cada ficheiro no nosso próprio servidor, plugins.privacynotes.app. O primeiro plugin que precisar dele também transfere o motor de plugins ({{size}}) uma única vez, e os plugins seguintes partilham-no.",
+    "footer": "Escolhemos e testamos cada plugin, e alojamos cada ficheiro no nosso próprio servidor, localhost:8080. O primeiro plugin que precisar dele também transfere o motor de plugins ({{size}}) uma única vez, e os plugins seguintes partilham-no.",
     "removeAllConfirm": "Remover todos os plugins deste dispositivo? Podes transferi-los novamente a qualquer momento.",
     "stopJobConfirm": "Isto interrompe o trabalho que ainda está em curso.",
     "builtIn": "Integrado neste dispositivo",

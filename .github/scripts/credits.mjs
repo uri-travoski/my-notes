@@ -21,7 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const REPO_SLUG = 'LifetimeLabsHQ/PrivacyNotes.app';
+const REPO_SLUG = 'uri-travoski/my-notes';
 
 // Lowest shipped count for each tier, highest first.
 export const TIERS = [50, 25, 10, 5, 3];

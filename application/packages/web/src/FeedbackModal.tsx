@@ -45,7 +45,7 @@ export function FeedbackModal({ onClose }: Props) {
           components={{
             contact: (
               <a
-                href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md"
+                href="https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"

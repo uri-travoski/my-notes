@@ -1,9 +1,8 @@
-# Security contact for PrivacyNotes
+# Security contact for My Notes
 # https://securitytxt.org/
 
-Contact: mailto:sec@lifetimelabs.dev
-Contact: https://github.com/LifetimeLabsHQ/PrivacyNotes.app/security/advisories/new
+Contact: https://github.com/uri-travoski/my-notes/security/advisories/new
 Expires: 2027-04-19T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://privacynotes.app/.well-known/security.txt
-Policy: https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md
+Canonical: http://localhost:5173/.well-known/security.txt
+Policy: https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md

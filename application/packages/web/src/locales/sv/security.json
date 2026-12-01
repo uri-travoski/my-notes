@@ -247,7 +247,7 @@
     "retired": "Skapad innan din fras ändrades. Ta bort den och lägg till den igen.",
     "tooMany": "Du har {{count}} passkeys för inloggning. Ta bort en för att lägga till en till.",
     "failed": "Passkeyn kunde inte läggas till. Kontrollera anslutningen och försök igen.",
-    "appsOnly": "Lägg till passkeys i din webbläsare på use.privacynotes.app. Inloggning med dem i apparna kommer senare.",
+    "appsOnly": "Lägg till passkeys i din webbläsare på localhost:5173. Inloggning med dem i apparna kommer senare.",
     "empty": "Inga passkeys än.",
     "loadFailed": "Dina passkeys kunde inte läsas in. Kontrollera anslutningen och försök igen.",
     "removeFailed": "Passkeyn kunde inte tas bort. Kontrollera anslutningen och försök igen.",

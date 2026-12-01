@@ -7,7 +7,7 @@
     "conflict": "Jedna z tvých poznámek má konflikt synchronizace, který vyžaduje tvé rozhodnutí. Vyřeš ho v dialogu a zkus to znovu."
   },
   "moveScreen": {
-    "title": "Aplikace se přestěhovala na use.privacynotes.app",
+    "title": "Aplikace se přestěhovala na localhost:5173",
     "bodySignIn": "Přihlas se tam svou obnovovací frází nebo přes „{{scanQr}}“. Toto zařízení se nejdřív synchronizuje, takže tam na tebe čekají všechny tvoje poznámky, a tady se nic nemaže.",
     "openNotes": "Otevři tady jednou svoje poznámky a vyřeš to",
     "showPhrase": "Zobrazit moji obnovovací frázi",

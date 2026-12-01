@@ -580,7 +580,7 @@
           "h": "On van les teves ubicacions",
           "p": [
             "Diari registra on va passar una entrada. Un lloc que ha registrat amb coordenades es converteix en un mapa en una part «Places» al final de l'entrada, i el primer és també el lloc propi de l'entrada, a la seva etiqueta d'ubicació.",
-            "Un lloc que Diari només va anomenar no té res on marcar, així que es converteix en un enllaç que cerca aquest nom a OpenStreetMap. Els mapes es carreguen del nostre propi servidor, maps.privacynotes.app, quan obres l'entrada. Un enllaç de cerca no envia res fins que hi cliques."
+            "Un lloc que Diari només va anomenar no té res on marcar, així que es converteix en un enllaç que cerca aquest nom a OpenStreetMap. Els mapes es carreguen del nostre propi servidor, localhost:8080, quan obres l'entrada. Un enllaç de cerca no envia res fins que hi cliques."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Exporta les teves tasques de Microsoft To Do en tres passos",
           "p": [
-            "Microsoft To Do encara no té cap botó d'exportació integrat, així que hem creat un [exportador de Microsoft To Do](https://todo.privacynotes.app) gratuït i de codi obert que s'executa directament al teu navegador a Windows, Mac, Linux i mòbil."
+            "Microsoft To Do encara no té cap botó d'exportació integrat, així que hem creat un [exportador de Microsoft To Do](http://localhost:5173) gratuït i de codi obert que s'executa directament al teu navegador a Windows, Mac, Linux i mòbil."
           ],
           "steps": [
-            "Obre [todo.privacynotes.app](https://todo.privacynotes.app) i fes clic a **Sign in with Microsoft**.",
+            "Obre [localhost:5173](http://localhost:5173) i fes clic a **Sign in with Microsoft**.",
             "Permet l'accés només de lectura (`Tasks.Read`) perquè el navegador pugui llegir les teves llistes sense canviar ni suprimir res.",
             "Fes clic a **Fetch my Microsoft To Do data** i després fes clic a **Download ZIP (recommended)** per desar les teves llistes, tasques, subtasques, notes i adjunts en local."
           ]

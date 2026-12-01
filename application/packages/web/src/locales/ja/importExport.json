@@ -94,7 +94,7 @@
     "appleNotes": "無料のExporterアプリでMarkdownとして書き出し、その.zipをここにドロップしてください。",
     "appleJournal": "Journal(ジャーナル)をMacまたはiPhoneから書き出し、AppleJournalEntriesフォルダを圧縮して、その.zipをドロップしてください。エントリーは写真、動画、ボイスメモ、位置情報とともにジャーナルのエントリーとして読み込まれます。",
     "dayOne": "Day Oneで、ウェブ版は Edit Journal > Journal Settings > Export Journal > Export journal JSON file (with media)、MacやiOSは File > Export > JSON を選んでください。書き出した.zipまたは.jsonをここにドロップします。エントリーは日付、タグ、スター、場所、天気、メディアを保持します。",
-    "microsoftToDo": "無料のブラウザ完結ツール（todo.privacynotes.app）でMicrosoft To Doのアカウントを書き出し、その.zipまたは.jsonをここにドロップしてください。各リストは、完了済みタスク、サブタスク、優先度、期限、繰り返し、カテゴリ、メモ、添付ファイルを持つタスクリストになります。",
+    "microsoftToDo": "無料のブラウザ完結ツール（localhost:5173）でMicrosoft To Doのアカウントを書き出し、その.zipまたは.jsonをここにドロップしてください。各リストは、完了済みタスク、サブタスク、優先度、期限、繰り返し、カテゴリ、メモ、添付ファイルを持つタスクリストになります。",
     "todoist": "Todoistで Settings > Backups (Pro) からバックアップの.zipをダウンロードするか、プロジェクトを開いて ... > Import & export > Export as CSV を選んでください。各プロジェクトはセクション、サブタスク、優先度、期限、ラベル、説明、コメントを持つタスクリストになります。",
     "daylio": "Daylioで More > Backup & Restore > Advanced Options > Export を選び、Daylioを閉じてから、.daylioファイルをドロップしてください。各エントリーは気分、アクティビティ、スケール、写真、ボイスメモを持つジャーナルの記録になります。More > Export Entries のCSVにも対応していますが、写真は含まれません。",
     "diaro": "Diaroで Settings > Data > Backup & restore を選び、+ をタップして暗号化をオフ、添付ファイルをオンにしたまま作成し、バックアップの.zipをここにドロップしてください。単体のDiaroBackup.xmlにも対応していますが、写真は含まれません。エントリーは日付、フォルダ、タグ、気分、場所、天気、写真を保持します。",

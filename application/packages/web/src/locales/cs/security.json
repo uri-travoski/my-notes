@@ -249,7 +249,7 @@
     "retired": "Vytvořený před změnou tvé fráze. Odeber ho a přidej znovu.",
     "tooMany": "Máš {{count}} přístupových klíčů pro přihlášení. Jeden odeber, ať můžeš přidat další.",
     "failed": "Přístupový klíč se nepodařilo přidat. Zkontroluj připojení a zkus to znovu.",
-    "appsOnly": "Přístupové klíče přidáš v prohlížeči na use.privacynotes.app. Přihlašování s nimi v aplikacích přijde později.",
+    "appsOnly": "Přístupové klíče přidáš v prohlížeči na localhost:5173. Přihlašování s nimi v aplikacích přijde později.",
     "empty": "Zatím žádné přístupové klíče.",
     "loadFailed": "Tvoje přístupové klíče se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.",
     "removeFailed": "Přístupový klíč se nepodařilo odebrat. Zkontroluj připojení a zkus to znovu.",

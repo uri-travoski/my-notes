@@ -7,7 +7,7 @@
     "conflict": "Une de tes notes a un conflit de synchronisation qui nécessite ta décision. Résous-le dans la boîte de dialogue, puis réessaie."
   },
   "moveScreen": {
-    "title": "L'application a déménagé sur use.privacynotes.app",
+    "title": "L'application a déménagé sur localhost:5173",
     "bodySignIn": "Connecte-toi là-bas avec ta phrase de récupération ou via « {{scanQr}} ». Cet appareil synchronise d'abord, donc toutes tes notes t'y attendent, et rien n'est supprimé ici.",
     "openNotes": "Ouvre tes notes ici une fois pour corriger le problème",
     "showPhrase": "Afficher ma phrase de récupération",

@@ -3,15 +3,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Made a color theme you like? Share it here. We look at every theme that comes in. When we
-        add yours, it shows in the app's theme gallery and on privacynotes.app/themes with your
-        GitHub username as the credit. This thread stays open, so people can leave feedback.
+        Made a color theme you like? Share it here. When added, it shows in the app's
+        theme gallery and on your local instance's themes page (`http://localhost:5173/themes`)
+        with your GitHub username as the credit.
 
         We may adjust a color so that text stays easy to read in every part of the app.
 
-        Upvotes on your thread decide where your theme shows on privacynotes.app/themes. When we
-        add it, share your thread: on [r/PrivacyNotes](https://www.reddit.com/r/PrivacyNotes/),
-        on X, or with your friends and family.
+        Upvotes on your thread help prioritize community themes for future releases.
 
         To get the code, open Settings > Design, open the menu on your theme's card and press
         Copy code. Put your GitHub username in the theme's Credit field first, and the code
@@ -48,7 +46,7 @@ body:
       options:
         - label: I made this theme, or I have the right to share it.
           required: true
-        - label: You may show my GitHub username with the theme in the app and on privacynotes.app/themes.
+        - label: You may show my GitHub username with the theme in the app and themes gallery.
           required: true
         - label: You may adjust its colors before you add it.
           required: true

@@ -847,7 +847,7 @@
     "add": "Dodaj do tego urządzenia",
     "storage": "Na tym urządzeniu: {{size}}",
     "engine": "Silnik wtyczek",
-    "footer": "Każdą wtyczkę sami wybieramy i testujemy, a każdy jej plik udostępniamy z własnego serwera, plugins.privacynotes.app. Pierwsza wtyczka, która go potrzebuje, pobiera też jednorazowo silnik wtyczek ({{size}}), a kolejne wtyczki z niego korzystają.",
+    "footer": "Każdą wtyczkę sami wybieramy i testujemy, a każdy jej plik udostępniamy z własnego serwera, localhost:8080. Pierwsza wtyczka, która go potrzebuje, pobiera też jednorazowo silnik wtyczek ({{size}}), a kolejne wtyczki z niego korzystają.",
     "removeAllConfirm": "Usunąć wszystkie wtyczki z tego urządzenia? Możesz je pobrać ponownie w dowolnym momencie.",
     "stopJobConfirm": "To zatrzyma pracę, która jeszcze trwa.",
     "builtIn": "Wbudowane w to urządzenie",

@@ -7,7 +7,7 @@
     "conflict": "One of your notes has a sync conflict that needs your decision. Resolve it in the dialog, then try again."
   },
   "moveScreen": {
-    "title": "The app has moved to use.privacynotes.app",
+    "title": "The app has moved to localhost:5173",
     "bodySignIn": "Sign in there with your recovery phrase or “{{scanQr}}”. This device syncs first, so all your notes are waiting for you, and nothing here is deleted.",
     "openNotes": "Open your notes here once to fix this",
     "showPhrase": "Show my recovery phrase",

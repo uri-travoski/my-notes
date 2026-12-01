@@ -190,8 +190,8 @@ Metti un luogo in una nota con **Inserisci** > **Posizione**. La mappa arriva da
 
 Ce ne sono due tipi, e sono diversi di proposito.
 
-- Un link web apre un sito: [privacynotes.app](https://privacynotes.app/it)
-- Un link web può avere un testo al passaggio del mouse. Punta [questo](https://privacynotes.app/it/help "Le nostre pagine di aiuto") e aspetta.
+- Un link web apre un sito: [localhost:5173](http://localhost:5173/it)
+- Un link web può avere un testo al passaggio del mouse. Punta [questo](http://localhost:5173/it/help "Le nostre pagine di aiuto") e aspetta.
 - Un collegamento fra note apre un'altra delle tue note: [[Come sono protette le tue note]]
 
 Entrambi hanno un pulsante nella barra. La catena fa un link web. Le parentesi quadre fanno un link a una nota: elencano le tue note e scegli quella che vuoi. Digitare `[[` fa la stessa cosa.

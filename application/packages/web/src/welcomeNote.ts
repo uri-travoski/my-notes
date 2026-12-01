@@ -261,11 +261,11 @@ async function seedDoc(pubkey: string, doc: SeedDoc, timestamp: string): Promise
  * what a new vault links to. Same idempotent seedNote path; bodies use
  * the canonical link-body JSON. Spec: docs/internal/specs/bookmarks-pillar.md */
 const BOOKMARK_SEEDS: { sentinel: string; title: string; url: string; tags: string[] }[] = [
-  { sentinel: '10b1', title: 'Like on AlternativeTo.net', url: 'https://alternativeto.net/software/privacynotes/about/', tags: ['rating'] },
-  { sentinel: '10b2', title: 'Rate on PrivacyTools.io', url: 'https://privacytools.io/app/privacynotes', tags: ['privacy', 'rating'] },
-  { sentinel: '10b3', title: 'Star ⭐ on Github.com', url: 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app', tags: ['rating'] },
-  { sentinel: '10b4', title: 'Review on SaasHub.com', url: 'https://www.saashub.com/privacynotes-alternatives', tags: ['rating'] },
-  { sentinel: '10b5', title: 'Review on Capterra.com', url: 'https://www.capterra.com/p/10050664/PrivacyNotes/', tags: ['rating'] },
+  { sentinel: '10b1', title: 'My Notes on GitHub', url: 'https://github.com/uri-travoski/my-notes', tags: ['github'] },
+  { sentinel: '10b2', title: 'My Notes Releases', url: 'https://github.com/uri-travoski/my-notes/releases', tags: ['releases'] },
+  { sentinel: '10b3', title: 'My Notes Local Web App', url: 'http://localhost:5173', tags: ['local'] },
+  { sentinel: '10b4', title: 'Report an Issue', url: 'https://github.com/uri-travoski/my-notes/issues', tags: ['issues'] },
+  { sentinel: '10b5', title: 'Local Backend Health Check', url: 'http://localhost:8080/healthz', tags: ['backend'] },
 ];
 
 async function seedBookmarkNotes(pubkey: string, baseTs: number): Promise<void> {
@@ -330,17 +330,15 @@ function contactSeeds(): { sentinel: string; title: string; tags: string[]; body
         { label: 'home', street: 'Ninth Torii, Inari Shrine', city: 'Shibuya', region: 'Tokyo', postal: '', country: 'Japan' },
       ],
       urls: [
-        { label: 'homepage', value: 'https://privacynotes.app/' },
-        { label: 'Issues', value: 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/' },
+        { label: 'homepage', value: 'http://localhost:5173/' },
+        { label: 'Issues', value: 'https://github.com/uri-travoski/my-notes/issues/' },
       ],
       // A profile row only offers an Open button when its value parses as
       // a link, so these hold the whole URL rather than a bare handle.
       profiles: [
-        { label: 'X', value: 'https://x.com/PrivacyNotesApp' },
-        { label: 'Reddit', value: 'https://www.reddit.com/r/PrivacyNotes/' },
-        { label: 'Mastodon', value: 'https://mastodon.social/@privacynotes' },
-        { label: 'YouTube', value: 'https://www.youtube.com/@PrivacyNotesApp' },
-        { label: 'Facebook', value: 'https://www.facebook.com/PrivacyNotesApp/' },
+        { label: 'GitHub', value: 'https://github.com/uri-travoski/my-notes' },
+        { label: 'Releases', value: 'https://github.com/uri-travoski/my-notes/releases' },
+        { label: 'Discussions', value: 'https://github.com/uri-travoski/my-notes/discussions' },
       ],
       dates: [
         { label: 'birthday', value: birthdaySoon() },

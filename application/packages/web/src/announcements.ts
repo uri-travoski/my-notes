@@ -33,7 +33,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     textNarrowKey: 'announcement.ossTextNarrow',
     ctaKey: 'announcement.ossCta',
     ctaNarrowKey: 'security:connectedAccounts.providers.github',
-    href: 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app',
+    href: 'https://github.com/uri-travoski/my-notes',
   },
 ];
 

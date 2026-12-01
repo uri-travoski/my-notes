@@ -167,7 +167,7 @@
       "question4": "Suggerisci due o tre piccoli cambiamenti da provare per due settimane, e cosa monitorare per capire se funzionano.",
       "question5": "Segnala tutto ciò che vale la pena discutere con un medico. Non fare diagnosi.",
       "question6": "Se i dati ti lasciano dei dubbi, fammi prima fino a tre domande.",
-      "footer": "Generato con PrivacyNotes (privacynotes.app)",
+      "footer": "Generato con PrivacyNotes (localhost:5173)",
       "period": "Periodo: da {{from}} a {{to}}",
       "trackerLine": "{{name}}: media {{avg}}, minimo {{low}}, massimo {{high}}, {{count}} giorni",
       "trackerYesLine": "{{name}}: sì in {{yes}} giorni su {{count}}",

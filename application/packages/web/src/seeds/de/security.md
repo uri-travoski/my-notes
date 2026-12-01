@@ -36,17 +36,17 @@ Mit Google, Apple oder GitHub angemeldet? Zwischen den ersten beiden kannst du s
 
 ## Prüf es selbst
 
-[Ausführliche Anleitung zum Nachprüfen auf GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[Ausführliche Anleitung zum Nachprüfen auf GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] Öffne den Netzwerk-Tab deines Browsers und bearbeite dann eine Notiz. Sieh dir an, was bei uns ankommt: ein Block aus unlesbarem Text.
 - [ ] Lies den Verschlüsselungscode. Er ist öffentlich und kurz genug, um ihn in einem Zug zu lesen.
 
 | Was | Wo |
 | --- | --- |
-| Die Verschlüsselung selbst | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| Was unser Server empfängt | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| Was ein Angreifer kann und was nicht | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| Wie man eine Lücke meldet | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| Die Verschlüsselung selbst | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| Was unser Server empfängt | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| Was ein Angreifer kann und was nicht | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| Wie man eine Lücke meldet | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] Ein Schloss deckt alles ab
 > Notizen, Tagebucheinträge, Lesezeichen, Tresor-Einträge und Dateianhänge werden genauso verschlüsselt. [[Einzug]] zeigt, wie du jedes davon herüberholst.

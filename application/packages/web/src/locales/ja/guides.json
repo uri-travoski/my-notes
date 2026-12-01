@@ -580,7 +580,7 @@
           "h": "位置情報の行き先",
           "p": [
             "ジャーナルは記録が起きた場所を残します。座標付きで記録された場所は、記録の末尾にある「Places」部分で地図になり、最初の1つは、その記録自身の場所として、場所チップにも使われます。",
-            "名前だけが記録された場所にはピンを立てる地点がないので、その名前でOpenStreetMapを検索するリンクになります。記録を開くと、地図は当社自身のサーバー maps.privacynotes.app から読み込まれます。検索リンクは、クリックするまで何も送信しません。"
+            "名前だけが記録された場所にはピンを立てる地点がないので、その名前でOpenStreetMapを検索するリンクになります。記録を開くと、地図は当社自身のサーバー localhost:8080 から読み込まれます。検索リンクは、クリックするまで何も送信しません。"
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "3ステップでMicrosoft To Doのタスクを書き出す",
           "p": [
-            "Microsoft To Doにはまだ組み込みの書き出しボタンがないため、Windows、Mac、Linux、スマートフォンのブラウザ上で直接動く、無料のオープンソース[Microsoft To Do書き出しツール](https://todo.privacynotes.app)を用意しました。"
+            "Microsoft To Doにはまだ組み込みの書き出しボタンがないため、Windows、Mac、Linux、スマートフォンのブラウザ上で直接動く、無料のオープンソース[Microsoft To Do書き出しツール](http://localhost:5173)を用意しました。"
           ],
           "steps": [
-            "[todo.privacynotes.app](https://todo.privacynotes.app)を開き、**Sign in with Microsoft**をクリックします。",
+            "[localhost:5173](http://localhost:5173)を開き、**Sign in with Microsoft**をクリックします。",
             "読み取り専用のアクセス(`Tasks.Read`)を許可すると、ブラウザが何も変更・削除せずにリストを読み取れます。",
             "**Fetch my Microsoft To Do data**をクリックし、続いて**Download ZIP (recommended)**をクリックして、リスト、タスク、サブタスク、メモ、添付ファイルをローカルに保存します。"
           ]

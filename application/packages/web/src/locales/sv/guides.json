@@ -580,7 +580,7 @@
           "h": "Vart dina platser tar vägen",
           "p": [
             "Journal registrerar platsen för ett inlägg. En plats som den registrerade med koordinater blir en karta i en Places-del i slutet av inlägget, och den första är också inläggets egen plats, på dess platschip.",
-            "En plats som Journal bara gav ett namn har inget att sätta en nål på, så den blir en länk som söker efter det namnet i OpenStreetMap. Kartorna laddas från vår egen server, maps.privacynotes.app, när du öppnar inlägget. En söklänk skickar ingenting förrän du klickar på den."
+            "En plats som Journal bara gav ett namn har inget att sätta en nål på, så den blir en länk som söker efter det namnet i OpenStreetMap. Kartorna laddas från vår egen server, localhost:8080, när du öppnar inlägget. En söklänk skickar ingenting förrän du klickar på den."
           ]
         },
         {
@@ -1565,10 +1565,10 @@
         {
           "h": "Exportera dina Microsoft To Do-uppgifter i tre steg",
           "p": [
-            "Microsoft To Do har ingen inbyggd exportknapp än, så vi har byggt ett gratis [exportverktyg för Microsoft To Do](https://todo.privacynotes.app) med öppen källkod som körs direkt i din webbläsare på Windows, Mac, Linux och mobil."
+            "Microsoft To Do har ingen inbyggd exportknapp än, så vi har byggt ett gratis [exportverktyg för Microsoft To Do](http://localhost:5173) med öppen källkod som körs direkt i din webbläsare på Windows, Mac, Linux och mobil."
           ],
           "steps": [
-            "Öppna [todo.privacynotes.app](https://todo.privacynotes.app) och klicka på **Sign in with Microsoft**.",
+            "Öppna [localhost:5173](http://localhost:5173) och klicka på **Sign in with Microsoft**.",
             "Tillåt skrivskyddad åtkomst (`Tasks.Read`) så att din webbläsare kan läsa dina listor utan att ändra eller radera någonting.",
             "Klicka på **Fetch my Microsoft To Do data** och sedan på **Download ZIP (recommended)** för att spara dina listor, uppgifter, deluppgifter, anteckningar och bilagor lokalt."
           ]

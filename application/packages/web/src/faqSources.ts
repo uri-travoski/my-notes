@@ -26,7 +26,7 @@
  */
 
 /** Repository root. Every document below is published from it. */
-const REPO_URL = 'https://github.com/LifetimeLabsHQ/PrivacyNotes.app';
+const REPO_URL = 'https://github.com/uri-travoski/my-notes';
 
 /** The published files a source row may point at, keyed to their paths. */
 export const SOURCE_FILES = {

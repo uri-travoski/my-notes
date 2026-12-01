@@ -43,7 +43,7 @@ import { brandMark, CHROME_CSS, ogLocaleTag } from './static-page-chrome.ts';
 // reached mid-sign-in from a desktop application, and the locale the person
 // picked lives in that application rather than in this browser.
 
-const CANONICAL = 'https://use.privacynotes.app/auth/desktop';
+const CANONICAL = 'http://localhost:5173/auth/desktop';
 const TITLE = 'Finish signing in';
 const DESC = 'Copy the one-time code and paste it back into the PrivacyNotes desktop app to finish signing in.';
 
@@ -101,7 +101,7 @@ ${THEME_SCRIPT_TAG}
 export function renderHtml(connect = false): string {
   const title = connect ? 'Finish connecting your account' : TITLE;
   const description = connect ? 'Return to PrivacyNotes to finish connecting this sign-in account to your vault.' : DESC;
-  const canonical = connect ? 'https://use.privacynotes.app/auth/connect' : CANONICAL;
+  const canonical = connect ? 'http://localhost:5173/auth/connect' : CANONICAL;
   return `${pageHead(title, description, canonical)}<body ${connect ? 'data-static-page="auth-connect"' : 'data-static-page="auth-desktop"'}>
 <div class="wrap">
   <div class="card">
@@ -190,7 +190,7 @@ export function authConnectPagePlugin(): Plugin {
 export function renderCallbackHtml(): string {
   const title = 'Finish signing in';
   const description = 'Open the PrivacyNotes app to finish signing in.';
-  return `${pageHead(title, description, 'https://use.privacynotes.app/auth/callback')}<body>
+  return `${pageHead(title, description, 'http://localhost:5173/auth/callback')}<body>
 <div class="wrap">
   <div class="card">
     <h1>${title}</h1>

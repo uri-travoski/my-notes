@@ -193,8 +193,8 @@ Miesto vložíš do poznámky cez **Vložiť** > **Poloha**. Mapa pochádza z n�
 
 Sú dva druhy a zámerne vyzerajú inak.
 
-- Webový odkaz otvorí stránku: [privacynotes.app](https://privacynotes.app/sk)
-- Webový odkaz môže mať text pri prejdení myšou. Ukáž na [tento odkaz](https://privacynotes.app/sk/help "Naše stránky pomoci") a počkaj.
+- Webový odkaz otvorí stránku: [localhost:5173](http://localhost:5173/sk)
+- Webový odkaz môže mať text pri prejdení myšou. Ukáž na [tento odkaz](http://localhost:5173/sk/help "Naše stránky pomoci") a počkaj.
 - Odkaz na poznámku otvorí inú tvoju poznámku: [[Ako sú tvoje poznámky chránené]]
 
 Oba majú tlačidlo na lište. Reťaz vytvorí webový odkaz. Hranaté zátvorky vytvoria odkaz na poznámku: vypíšu tvoje poznámky a ty vyberieš tú, ktorú myslíš. Napísať `[[` urobí to isté.

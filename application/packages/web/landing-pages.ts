@@ -53,8 +53,8 @@ const PAGES_DIR = path.resolve(__dirname, 'src/landingData/pages');
 // build input rather than deployment-only config, and why the published tree
 // has to carry it: a build without it fails closed here.
 const WORKER_PATH = path.resolve(__dirname, 'worker.ts');
-const ORIGIN = 'https://privacynotes.app';
-const DEMO_ORIGIN = 'https://try.privacynotes.app';
+const ORIGIN = 'http://localhost:5173';
+const DEMO_ORIGIN = 'http://localhost:5173/?demo=1';
 const HOME = '/en';
 
 // Same beta-price pick as marketing-shell.ts: the flag mirrors isBetaPricing()

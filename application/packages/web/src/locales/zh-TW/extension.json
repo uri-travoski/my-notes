@@ -28,7 +28,7 @@
   },
   "connect": {
     "title": "連結這個瀏覽器",
-    "step1": "在這台電腦上開啟 PrivacyNotes，或前往 use.privacynotes.app。",
+    "step1": "在這台電腦上開啟 PrivacyNotes，或前往 localhost:5173。",
     "step2": "開啟 設定 > 擴充功能，然後選擇「產生代碼」。",
     "step3": "把代碼貼到這裡。",
     "codeLabel": "應用程式提供的代碼",

@@ -504,7 +504,7 @@
     "errorOff": "Usługi lokalizacji są wyłączone na tym telefonie. Włącz je w Ustawieniach albo wklej współrzędne.",
     "errorTimeout": "Nie udało się ustalić Twojej lokalizacji. Spróbuj ponownie na zewnątrz albo wklej współrzędne.",
     "saveFailed": "Nie zapisano miejsca. Spróbuj ponownie.",
-    "mapNotice": "Mapa z naszego własnego serwera, dla Twojej prywatności: maps.privacynotes.app",
+    "mapNotice": "Mapa z naszego własnego serwera, dla Twojej prywatności: localhost:8080",
     "mapLoading": "Wczytywanie mapy",
     "mapLabel": "Mapa: {{place}}",
     "mapFailed": "Nie można tu pokazać mapy. Otwórz ją zamiast tego w OpenStreetMap.",

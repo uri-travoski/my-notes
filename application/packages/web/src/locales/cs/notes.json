@@ -503,7 +503,7 @@
     "errorOff": "Polohové služby jsou na tomto telefonu vypnuté. Zapni je v Nastavení, nebo vlož souřadnice.",
     "errorTimeout": "Tvoji polohu se nepodařilo zjistit. Zkus to znovu venku, nebo vlož souřadnice.",
     "saveFailed": "Místo se nepodařilo uložit. Zkus to znovu.",
-    "mapNotice": "Mapa z našeho vlastního serveru, kvůli tvému soukromí: maps.privacynotes.app",
+    "mapNotice": "Mapa z našeho vlastního serveru, kvůli tvému soukromí: localhost:8080",
     "mapLoading": "Načítám mapu",
     "mapLabel": "Mapa: {{place}}",
     "mapFailed": "Mapu tady nelze zobrazit. Otevři ji místo toho v OpenStreetMap.",

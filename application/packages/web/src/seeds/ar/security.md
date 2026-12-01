@@ -36,17 +36,17 @@ title: كيف تُحمى ملاحظاتك
 
 ## تحقق بنفسك
 
-[تعليمات تحقق مفصَّلة على GitHub](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[تعليمات تحقق مفصَّلة على GitHub](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] افتح تبويب الشبكة في متصفحك، ثم عدِّل ملاحظة. انظر إلى ما يصلنا: كتلة من نص غير مقروء.
 - [ ] اقرأ شفرة التشفير. إنها منشورة، وقصيرة بما يكفي لإنهائها في جلسة واحدة.
 
 | ماذا | أين |
 | --- | --- |
-| التشفير نفسه | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| ما يتلقاه خادمنا | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| ما يستطيعه المهاجم وما لا يستطيعه | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| كيفية الإبلاغ عن ثغرة | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| التشفير نفسه | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| ما يتلقاه خادمنا | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| ما يستطيعه المهاجم وما لا يستطيعه | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| كيفية الإبلاغ عن ثغرة | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] قفل واحد يغطي كل شيء
 > الملاحظات والتدوينات اليومية والإشارات المرجعية وعناصر الخزنة والمرفقات تُشفَّر بالطريقة نفسها. [[الانتقال]] تبيّن كيف تنقل كلًّا منها.

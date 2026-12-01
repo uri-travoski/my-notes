@@ -82,7 +82,7 @@
   # checkout visibly instead of loosening the app silently. Keep in sync with
   # CSP in worker.ts. This file is the whole policy on the beta site (Pages,
   # no Worker), which reaches /clip-fetch on use.privacynotes.app (GitHub #849).
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob: https://sync.privacynotes.app https://files.privacynotes.app https://releases.privacynotes.app https://maps.privacynotes.app https://plugins.privacynotes.app https://challenges.cloudflare.com https://use.privacynotes.app; img-src 'self' data: blob: https://sync.privacynotes.app; frame-src https://challenges.cloudflare.com; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob: http://localhost:8080 http://localhost:8787 http://127.0.0.1:8080 http://127.0.0.1:8787 https://github.com https://challenges.cloudflare.com; img-src 'self' data: blob: http://localhost:8080 http://localhost:8787; frame-src https://challenges.cloudflare.com; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 
 # The plugin worker (Settings > Plugins), the one script that runs WebAssembly.
 # After /* on purpose: `!` removes only a header an earlier rule set, so this
@@ -105,7 +105,5 @@
 # app host, so production keeps its own indexing. Crawling stays allowed on
 # purpose: a robots.txt Disallow would hide this header from the crawler, and a
 # blocked URL can still be listed from links.
-https://beta.privacynotes.app/*
-  X-Robots-Tag: noindex
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

@@ -190,8 +190,8 @@ Zet een plaats in een notitie met **Invoegen** > **Locatie**. De kaart komt van 
 
 Er zijn twee soorten, en ze zien er met opzet anders uit.
 
-- Een weblink opent een site: [privacynotes.app](https://privacynotes.app/nl)
-- Een weblink kan een tekst tonen als je erboven zweeft. Wijs [deze](https://privacynotes.app/nl/help "Onze hulppagina's") aan en wacht even.
+- Een weblink opent een site: [localhost:5173](http://localhost:5173/nl)
+- Een weblink kan een tekst tonen als je erboven zweeft. Wijs [deze](http://localhost:5173/nl/help "Onze hulppagina's") aan en wacht even.
 - Een notitielink opent een andere notitie van jou: [[Hoe je notities beschermd zijn]]
 
 Allebei hebben een knop in de balk. De ketting maakt een weblink. De haakjes maken een notitielink: ze sommen je notities op, en jij kiest welke je bedoelt. `[[` typen doet hetzelfde.

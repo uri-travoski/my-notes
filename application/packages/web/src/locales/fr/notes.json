@@ -466,7 +466,7 @@
     "errorOff": "Le service de localisation est désactivé sur ce téléphone. Active-le dans les réglages, ou colle des coordonnées.",
     "errorTimeout": "Impossible d'obtenir ta position. Réessaie à l'extérieur, ou colle des coordonnées.",
     "saveFailed": "Le lieu n'a pas été enregistré. Réessaie.",
-    "mapNotice": "Carte servie par notre propre serveur, pour ta confidentialité : maps.privacynotes.app",
+    "mapNotice": "Carte servie par notre propre serveur, pour ta confidentialité : localhost:8080",
     "mapLoading": "Chargement de la carte",
     "mapLabel": "Carte : {{place}}",
     "mapFailed": "La carte ne peut pas s'afficher ici. Ouvre-la plutôt dans OpenStreetMap.",

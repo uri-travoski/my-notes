@@ -33,7 +33,7 @@ import { DEMO_SCREENSHOTS } from './src/demoScreenshots.ts';
 
 const M = '/marketing';
 const B = `${M}/brand`;
-const CANONICAL = 'https://privacynotes.app/brand';
+const CANONICAL = 'http://localhost:5173/brand';
 const DESC =
   'Official PrivacyNotes logos, icons, colors, and boilerplate. Download individual SVG and PNG assets and copy ready-made descriptions for articles and app round-ups.';
 
@@ -206,8 +206,8 @@ function copyBlock(c: CopyBlock): string {
 
 const FACTS: Array<[string, string]> = [
   ['Product', `${brandMark()}, a personal workspace encrypted on your device`],
-  ['Developer', '<a href="https://lifetimelabs.dev" target="_blank" rel="noopener noreferrer">Lifetime Labs LLC</a>'],
-  ['Website', '<a href="https://privacynotes.app/en">PrivacyNotes.app</a>'],
+  ['Developer', '<a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer">My Notes Contributors</a>'],
+  ['Website', '<a href="http://localhost:5173/en">localhost:5173</a>'],
   ['Model', 'Free forever tier + one-time lifetime Pro purchase; optional storage add-ons billed yearly'],
   // A platform list is a dated claim, and this row, the homepage downloads
   // availability line, the /help platforms answer and the JSON-LD in
@@ -215,10 +215,10 @@ const FACTS: Array<[string, string]> = [
   // docs/internal/mobile-release-status.md keeps the list.
   ['Platforms', 'Web, macOS, Windows, Linux, iOS, Android'],
   ['Stack', 'React + TypeScript, local-first storage'],
-  ['Source', 'Open source: <a href="https://github.com/LifetimeLabsHQ/PrivacyNotes.app" target="_blank" rel="noopener noreferrer">github.com/LifetimeLabsHQ/PrivacyNotes.app</a>'],
+  ['Source', 'Open source: <a href="https://github.com/uri-travoski/my-notes" target="_blank" rel="noopener noreferrer">github.com/uri-travoski/my-notes</a>'],
   ['Encryption', 'XChaCha20-Poly1305, BIP-39 recovery phrase, encrypted on the device'],
-  ['Press contact', '<a href="https://lifetimelabs.dev/contact/" target="_blank" rel="noopener noreferrer">LifetimeLabs.Dev/contact</a>'],
-  ['Established', 'App in development since early 2025. Lifetime Labs LLC est. April 2026.'],
+  ['Issues', '<a href="https://github.com/uri-travoski/my-notes/issues" target="_blank" rel="noopener noreferrer">github.com/uri-travoski/my-notes/issues</a>'],
+  ['Established', 'Self-hosted fork My Notes Contributors.'],
 ];
 
 const SWATCHES: Array<{ name: string; hex: string; rgb: string; cmyk: string; role: string; border?: boolean }> = [

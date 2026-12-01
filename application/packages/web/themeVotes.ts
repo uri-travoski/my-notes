@@ -14,10 +14,10 @@
 const THEMES_CATEGORY = 'DIC_kwDOSS8DwM4DHd8x';
 /** One page of Themes threads, after `cursor` when given. */
 const query = (cursor: string | null) =>
-  `query{repository(owner:"LifetimeLabsHQ",name:"PrivacyNotes.app"){discussions(first:100,categoryId:"${THEMES_CATEGORY}"${cursor ? `,after:${JSON.stringify(cursor)}` : ''}){nodes{number upvoteCount category{slug}} pageInfo{hasNextPage endCursor}}}}`;
+  `query{repository(owner:"uri-travoski",name:"my-notes"){discussions(first:100,categoryId:"${THEMES_CATEGORY}"${cursor ? `,after:${JSON.stringify(cursor)}` : ''}){nodes{number upvoteCount category{slug}} pageInfo{hasNextPage endCursor}}}}`;
 /** Pages read at most per refresh: 1,000 theme threads. */
 const MAX_PAGES = 10;
-const CACHE_KEY = 'https://privacynotes.app/_edge/theme-votes?_cv=v1';
+const CACHE_KEY = 'http://localhost:5173/_edge/theme-votes?_cv=v1';
 const TTL = 24 * 60 * 60;
 /** After a failed read, wait this long before this isolate asks GitHub again. */
 const RETRY_MS = 10 * 60 * 1000;

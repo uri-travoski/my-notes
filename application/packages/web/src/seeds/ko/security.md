@@ -36,17 +36,17 @@ Google, Apple, GitHub로 로그인했나요? 처음 두 가지는 나중에 **�
 
 ## 직접 확인해 보세요
 
-[GitHub의 자세한 검증 안내](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md)
+[GitHub의 자세한 검증 안내](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md)
 
 - [ ] 브라우저의 네트워크 탭을 열고 노트를 고쳐 보세요. 저희에게 무엇이 도착하는지 보세요. 읽을 수 없는 문자열 덩어리예요.
 - [ ] 암호화 코드를 읽어 보세요. 공개돼 있고, 한자리에서 다 읽을 만큼 짧아요.
 
 | 무엇을 | 어디서 |
 | --- | --- |
-| 암호화 그 자체 | [crypto.ts](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/crypto/crypto.ts) |
-| 저희 서버가 받는 것 | [VERIFY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
-| 공격자가 할 수 있는 것과 없는 것 | [THREAT_MODEL.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/THREAT_MODEL.md) |
-| 취약점을 알리는 방법 | [SECURITY.md](https://github.com/LifetimeLabsHQ/PrivacyNotes.app/blob/main/SECURITY.md) |
+| 암호화 그 자체 | [crypto.ts](https://github.com/uri-travoski/my-notes/blob/main/crypto/crypto.ts) |
+| 저희 서버가 받는 것 | [VERIFY.md](https://github.com/uri-travoski/my-notes/blob/main/VERIFY.md#tier-1-one-minute-no-tools) |
+| 공격자가 할 수 있는 것과 없는 것 | [THREAT_MODEL.md](https://github.com/uri-travoski/my-notes/blob/main/THREAT_MODEL.md) |
+| 취약점을 알리는 방법 | [SECURITY.md](https://github.com/uri-travoski/my-notes/blob/main/SECURITY.md) |
 
 > [!info] 하나의 자물쇠가 전부를 덮어요
 > 노트, 저널 기록, 북마크, 보관함 항목, 첨부 파일은 모두 같은 방식으로 암호화돼요. [[이사]]에 각각을 옮겨 오는 방법이 있어요.

@@ -786,7 +786,7 @@
     "add": "Zu diesem Gerät hinzufügen",
     "storage": "Auf diesem Gerät: {{size}}",
     "engine": "Plugin-Engine",
-    "footer": "Wir wählen und testen jedes Plugin, und wir hosten jede Datei auf unserem eigenen Server, plugins.privacynotes.app. Das erste Plugin, das sie braucht, lädt außerdem einmalig die Plugin-Engine ({{size}}) herunter, und spätere Plugins nutzen sie mit.",
+    "footer": "Wir wählen und testen jedes Plugin, und wir hosten jede Datei auf unserem eigenen Server, localhost:8080. Das erste Plugin, das sie braucht, lädt außerdem einmalig die Plugin-Engine ({{size}}) herunter, und spätere Plugins nutzen sie mit.",
     "removeAllConfirm": "Alle Plugins von diesem Gerät entfernen? Du kannst sie jederzeit erneut herunterladen.",
     "stopJobConfirm": "Damit wird die Arbeit gestoppt, die noch läuft.",
     "builtIn": "In dieses Gerät integriert",
