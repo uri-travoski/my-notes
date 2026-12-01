@@ -117,8 +117,11 @@ export async function probeServerHealth(url: string): Promise<{ ok: boolean; err
       return { ok: false, error: `HTTP ${res.status}` };
     }
     const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
-    if (body && body.ok === false) {
-      return { ok: false, error: 'Backend reported unhealthy' };
+    if (!body || body.ok !== true) {
+      return {
+        ok: false,
+        error: 'Endpoint responded 200 OK, but it is not a My Notes backend (/healthz must return JSON {"ok":true}).',
+      };
     }
     return { ok: true };
   } catch (err) {

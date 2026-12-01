@@ -3,6 +3,12 @@ set -euo pipefail
 
 # Build macOS .app and .dmg (universal, aarch64, or x86_64).
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ -f "$ROOT_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT_DIR/.env"
+  set +a
+fi
 TARGET="${1:-universal-apple-darwin}"
 
 case "$TARGET" in

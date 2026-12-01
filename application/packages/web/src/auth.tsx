@@ -343,6 +343,24 @@ if (!hmrGlobal.__pnAuthDiagWired) {
  * in," which was only true while the server derived their phrase from
  * a server-side secret. See docs/internal/specs/oauth-zk-fix.md.
  */
+function isTransportFailure(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { name?: string; message?: string; status?: number };
+  const msg = e.message ?? '';
+  return (
+    /failed to fetch|load failed|networkerror|fetch failed|load cannot follow more than/i.test(msg) ||
+    (e.name === 'AuthRetryableFetchError' && (e.status === undefined || e.status === 0))
+  );
+}
+
+class NetworkSignInError extends Error {
+  constructor(serverUrl: string, rawMessage: string) {
+    const detail = rawMessage.trim() || 'network error';
+    super(`Could not reach server at ${serverUrl} (${detail}). Check your Server URL or connection.`);
+    this.name = 'NetworkSignInError';
+  }
+}
+
 export type AuthMethod = 'phrase' | 'oauth';
 
 export type AuthState =
@@ -501,7 +519,7 @@ type AuthContextValue = {
      * not that anything is wrong with the phrase. The caller renders
      * the Turnstile widget and retries with the token it produces.
      */
-    | { ok: false; error: string; captchaRequired?: boolean; phraseReplaced?: boolean }
+    | { ok: false; error: string; captchaRequired?: boolean; phraseReplaced?: boolean; networkError?: boolean }
   >;
   /**
    * From the `phrase_replaced` state: sign in with the account's new phrase.
@@ -1499,6 +1517,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // should surface (a banned user must not quietly re-enter through a
         // fresh anonymous identity).
         if (pwCode !== 'invalid_credentials' && pwCode !== 'email_provider_disabled') {
+          if (isTransportFailure(pwError)) {
+            throw new NetworkSignInError(SERVER_URL, pwError?.message ?? 'network error');
+          }
           throw new Error(
             `Sign-in failed: ${pwError?.message ?? 'no session returned'}`,
           );
@@ -1564,6 +1585,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           throw new RateLimitedError(
             `Sign-in failed: ${signInError?.message ?? 'rate limit reached'}`,
           );
+        }
+        if (isTransportFailure(signInError)) {
+          throw new NetworkSignInError(SERVER_URL, signInError?.message ?? 'network error');
         }
         throw new Error(
           `Sign-in failed: ${signInError?.message ?? 'no session returned'}`,
@@ -2855,7 +2879,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const phraseIsAccount = claim !== null && (await phraseSignsFor(trimmed, claim, true));
         const provider = session?.user?.app_metadata?.provider;
         const isOAuth =
-          provider === 'google' || provider === 'apple' || provider === 'github';
+          provider === 'google' || provider === 'apple' || provider === 'github' || provider === 'email';
         // A connected account signs in as the vault's own phrase account,
         // so its session names no provider. When that session already
         // passed two-factor verification for this vault, a password grant
@@ -2949,10 +2973,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // a message: the sign-in screens react to it by mounting the
       // Turnstile widget, and matching on error text would break the
       // moment the server rewords itself.
+      const isNet = err instanceof NetworkSignInError || isTransportFailure(err);
       return {
         ok: false as const,
-        error: (err as Error).message,
+        error: isNet && !(err instanceof NetworkSignInError)
+          ? new NetworkSignInError(SERVER_URL, (err as Error).message).message
+          : (err as Error).message,
         captchaRequired: err instanceof CaptchaRequiredError,
+        ...(isNet ? { networkError: true } : {}),
       };
     }
     });

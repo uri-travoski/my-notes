@@ -5,6 +5,12 @@ set -euo pipefail
 # for x86_64 or aarch64.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ -f "$ROOT_DIR/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT_DIR/.env"
+  set +a
+fi
 ARCH="${1:-$(uname -m)}"
 case "$ARCH" in
   amd64|x86_64) ARCH="x86_64"; RUST_TARGET="x86_64-unknown-linux-gnu" ;;

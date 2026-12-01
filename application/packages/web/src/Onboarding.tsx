@@ -120,6 +120,9 @@ export function Onboarding({ onAuthedEnterApp }: { onAuthedEnterApp?: () => void
   // Whether a new phrase account syncs (GitHub #821): a phrase sign-up
   // starts on this device only, and SignInStep applies it as the sync pause.
   const [syncOn, setSyncOn] = useState(false);
+  // Returning phrase login defaults to online sync; on installed apps users who
+  // created a local-only vault (or are offline) can turn it off before continuing.
+  const [importSyncOn, setImportSyncOn] = useState(true);
 
   // True while hydration is still running after an OAuth redirect. Shows
   // the setup screen with a spinner immediately so the user doesn't stare
@@ -295,9 +298,11 @@ export function Onboarding({ onAuthedEnterApp }: { onAuthedEnterApp?: () => void
           onBack={() => setMode('choose')}
           trustDevice={trustDevice}
           onTrustDeviceChange={setTrustDevice}
+          syncOn={importSyncOn}
+          onSyncOnChange={setImportSyncOn}
         />
       ) : pendingPhrase ? (
-        <SignInStep phrase={pendingPhrase} trustDevice={trustDevice} freshVault={preSignInMode === 'create'} syncOn={preSignInMode === 'create' ? syncOn : undefined} onBack={handleSignInBack} />
+        <SignInStep phrase={pendingPhrase} trustDevice={trustDevice} freshVault={preSignInMode === 'create'} syncOn={preSignInMode === 'create' ? syncOn : importSyncOn} onBack={handleSignInBack} />
       ) : null}
     </LandingPage>
   );
@@ -1188,11 +1193,15 @@ function ImportPhrase({
   onBack,
   trustDevice,
   onTrustDeviceChange,
+  syncOn,
+  onSyncOnChange,
 }: {
   onReady: (phrase: string) => void;
   onBack: () => void;
   trustDevice: boolean;
   onTrustDeviceChange: (v: boolean) => void;
+  syncOn?: boolean;
+  onSyncOnChange?: (v: boolean) => void;
 }) {
   const { t } = useTranslation('auth');
   const { supabase } = useAuth();
@@ -1531,10 +1540,24 @@ function ImportPhrase({
         }}
       />
       {error && <p className="text-body text-danger">{error}</p>}
-      <TrustDeviceCheckbox
-        trustDevice={trustDevice}
-        onTrustDeviceChange={onTrustDeviceChange}
-      />
+      {(() => {
+        const installed = isInstalledApp();
+        const showSync = installed && syncOn !== undefined && onSyncOnChange !== undefined;
+        const localOnly = showSync && !syncOn;
+        return (
+          <>
+            {showSync && (
+              <SyncCheckbox syncOn={syncOn} onSyncOnChange={onSyncOnChange} restoreBy="phrase" localOnly={installed} />
+            )}
+            <TrustDeviceCheckbox
+              trustDevice={localOnly ? true : trustDevice}
+              onTrustDeviceChange={onTrustDeviceChange}
+              disabled={localOnly}
+              description={localOnly ? t('trustDevice.lockedLocalOnly') : undefined}
+            />
+          </>
+        );
+      })()}
       <div className="flex gap-2 pt-1">
         <Button action="back" onClick={onBack} />
         <Button
@@ -1589,9 +1612,10 @@ function SignInStep({
 }) {
   const { t } = useTranslation('auth');
   const { signInWithPhrase, createLocalVault } = useAuth();
-  const isLocalOnlyFlow = freshVault && syncOn === false && isInstalledApp();
+  const isLocalOnlyFlow = syncOn === false && isInstalledApp();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [networkFailed, setNetworkFailed] = useState(false);
 
   // Signing in with a phrase this device does not own destroys what is
   // on it. The question is asked here rather than inside the sign-in,
@@ -1665,6 +1689,7 @@ function SignInStep({
     }
     setBusy(true);
     setError(null);
+    setNetworkFailed(false);
 
     // Installed-app local-only vault creation (GitHub #862): skip all backend
     // auth, Turnstile, and timeouts; initialize the encrypted local vault.
@@ -1694,7 +1719,7 @@ function SignInStep({
           captchaTokenRef.current ?? undefined,
         ),
         SIGNIN_TIMEOUT_MS,
-        () => ({ ok: false as const, error: t('signIn.timedOut') }),
+        () => ({ ok: false as const, error: t('signIn.timedOut'), networkError: true }),
       );
       if (!result.ok) {
         if (syncOn !== undefined) setSyncPaused(pausedBefore);
@@ -1720,6 +1745,7 @@ function SignInStep({
         // again is the way out. A second challenge refusal carries the
         // internal 'session_expired' taxonomy string as its message -
         // show the generic failure copy instead of that raw token.
+        setNetworkFailed(Boolean(result.networkError));
         setError(
           result.captchaRequired ? t('signIn.failedUnexpectedly') : result.error,
         );
@@ -1727,6 +1753,23 @@ function SignInStep({
     } catch (err) {
       if (syncOn !== undefined) setSyncPaused(pausedBefore);
       captchaTokenRef.current = null;
+      setNetworkFailed(false);
+      setError((err as Error).message || t('signIn.failedUnexpectedly'));
+      setBusy(false);
+    }
+  }
+
+  async function openOfflineLocalVault() {
+    setBusy(true);
+    setError(null);
+    setNetworkFailed(false);
+    try {
+      const result = await createLocalVault(phrase);
+      if (!result.ok) {
+        setError(result.error);
+        setBusy(false);
+      }
+    } catch (err) {
       setError((err as Error).message || t('signIn.failedUnexpectedly'));
       setBusy(false);
     }
@@ -1790,6 +1833,16 @@ function SignInStep({
         <Callout tone="danger">
           {error}
         </Callout>
+        {networkFailed && <SelfHostedServerCard compact />}
+        {networkFailed && isInstalledApp() && (
+          <Button
+            icon={<Key aria-hidden="true" />}
+            onClick={() => { void openOfflineLocalVault(); }}
+            className="w-full"
+          >
+            Work offline (local vault)
+          </Button>
+        )}
         <div className="flex gap-2">
           <Button
             action="back"

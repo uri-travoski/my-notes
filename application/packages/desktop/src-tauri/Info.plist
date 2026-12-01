@@ -16,6 +16,11 @@
      docs/contrib/biometric-unlock.md (native path) -->
 <plist version="1.0">
 <dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>PrivacyNotes uses the camera to scan sign-in QR codes and pages.</string>
 	<key>NSMicrophoneUsageDescription</key>

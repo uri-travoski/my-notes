@@ -75,3 +75,24 @@ test('legacy VITE_SUPABASE_* env fallback and offline fallback work when VITE_AP
   assert.equal(noEnv.getServerUrl(), 'http://localhost:8080');
   assert.equal(noEnv.getServerAnonKey(), 'mynotes-selfhosted-anon-key');
 });
+
+test('probeServerHealth rejects unrelated 200 OK text services and accepts My Notes JSON healthz', async () => {
+  const plainTextMock = await (async () => {
+    const store = new Map();
+    const exp = {};
+    const ctx = vm.createContext({
+      URL,
+      localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
+      globalThis: { __TEST_ENV: {} },
+      fetch: async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token o'); } }),
+      exports: exp,
+      module: { exports: exp },
+    });
+    vm.runInContext(bundled, ctx);
+    return ctx.module.exports.probeServerHealth('http://localhost:8080');
+  })();
+  assert.equal(plainTextMock.ok, false);
+
+  const validMock = await loadModule({}).mod.probeServerHealth('http://localhost:8787');
+  assert.equal(validMock.ok, true);
+});
