@@ -19,7 +19,6 @@ import {
 import { NO_TEXT_ASSIST } from './formFields';
 import { saveBlob } from './saveFile';
 import { useAuth } from './auth';
-import type { OAuthProvider } from './auth';
 import { QrScannerModal } from './QrScannerModal';
 import { TurnstileWidget } from './TurnstileWidget';
 import { readResumablePhrase } from './phraseAtRest';
@@ -27,7 +26,7 @@ import { isTrustedDevice } from './trustStorage';
 import { detectPlatform, warmAuthEdgeFunctions } from './devices';
 import { keyboardViewportHeightClass, useKeyboardOpen } from './useKeyboardOpen';
 import { useSecretOnScreen } from './privacyScreen';
-import { isAppHost, isBetaHost } from './hosts';
+import { isAppHost } from './hosts';
 import { applyStoredTheme } from './theme';
 import { ConfirmModal } from './ConfirmModal';
 import { switchWouldWipe } from './authStorage';
@@ -43,7 +42,6 @@ import { isUnsyncedLocalVault } from './localOnly';
 import { Badge, Button, Callout, Checkbox, IconButton, IconTile, StatusLine, TextField } from './ui';
 import { PHRASE_INPUT_IDLE_CLEAR_SECONDS, PhraseInput } from './PhraseInput';
 import { isImeComposing } from './imeComposing';
-import { AppleIcon, GithubIcon, GoogleIcon, PROVIDER_CONTINUE_KEY, PROVIDER_ORDER } from './providerIcons';
 
 /** Native (Tauri) build - desktop or mobile wrapper, not the web app.
  *  Checked dynamically so tests and embedded shells see the live runtime. */
@@ -313,7 +311,7 @@ export function Onboarding({ onAuthedEnterApp }: { onAuthedEnterApp?: () => void
  */
 function OAuthHandoffStep({ onEnterPhrase, onBack }: { onEnterPhrase: () => void; onBack: () => void }) {
   const { t } = useTranslation('auth');
-  const provider = useSessionProvider();
+  const provider = useSessionProviderLabel();
   if (provider === undefined) return <LoadingScreen inline />;
   return (
     <div className="space-y-5">
@@ -326,7 +324,7 @@ function OAuthHandoffStep({ onEnterPhrase, onBack }: { onEnterPhrase: () => void
         </div>
         <h3 className="text-heading font-bold text-[var(--wl-ink)] mt-3">
           {provider
-            ? t('oauthHandoff.verifiedTitle', { provider: OAUTH_META[provider].name })
+            ? t('oauthHandoff.verifiedTitle', { provider })
             : t('oauthHandoff.verifiedTitleGeneric')}
         </h3>
         <p className="text-body text-[var(--wl-sub)] leading-relaxed">
@@ -361,19 +359,14 @@ function OAuthHandoffStep({ onEnterPhrase, onBack }: { onEnterPhrase: () => void
 
 function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
   const { t } = useTranslation('auth');
-  const { signInWithOAuth, completeDesktopOAuth, signInWithPhrase, unlockLocally } = useAuth();
-  const [oauthPending, setOauthPending] = useState<null | 'google' | 'apple' | 'github'>(
-    null
-  );
-  const [oauthError, setOauthError] = useState<string | null>(null);
+  const { signUpWithEmail, signInWithEmail, signInWithPhrase, unlockLocally } = useAuth();
+  const [emailMode, setEmailMode] = useState<'signup' | 'signin'>('signup');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailBusy, setEmailBusy] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [resumeError, setResumeError] = useState<string | null>(null);
   const [ladderOpen, setLadderOpen] = useState(false);
-  // Non-null once a desktop sign-in is waiting for the code the browser is
-  // showing. Desktop gets no callback of its own: no desktop operating system
-  // can say which application owns a custom scheme, so the browser stops on
-  // our own return page and the person carries the code across.
-  // Spec: docs/internal/plans/oauth-redirect-binding-handoff.md (section 8.3)
-  const [pastedCode, setPastedCode] = useState<string | null>(null);
-  const [pasteBusy, setPasteBusy] = useState(false);
   // Set when this install is still holding a usable phrase while showing this
   // screen. A boot that could not finish its handshake lands here on purpose
   // and leaves the phrase alone, because an unreachable server is not a
@@ -419,57 +412,55 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
     };
   }, [resumable]);
 
-  // Reset "Redirecting..." state when the user navigates back via browser
-  // Back button. The OAuth redirect navigates away entirely; if the user
-  // hits Back, the browser restores this page from bfcache (pageshow with
-  // persisted=true) or re-renders it (popstate). Without this reset the
-  // button stays stuck on "Redirecting..." until a manual refresh.
-  // See: github.com/LifetimeLabsHQ/PrivacyNotes.app/issues/123
-  useEffect(() => {
-    function reset() { setOauthPending(null); }
-    function handlePageShow(e: PageTransitionEvent) {
-      if (e.persisted) reset();
-    }
-    window.addEventListener('pageshow', handlePageShow);
-    window.addEventListener('popstate', reset);
-    return () => {
-      window.removeEventListener('pageshow', handlePageShow);
-      window.removeEventListener('popstate', reset);
-    };
-  }, []);
-
-  async function handleOAuth(provider: 'google' | 'apple' | 'github') {
-    setOauthError(null);
-    setOauthPending(provider);
-    // The handshake follows the provider round trip, which gives the
-    // isolates time to boot.
-    warmAuthEdgeFunctions();
-    const result = await signInWithOAuth(provider);
-    // On failure we surface the error inline and clear the pending state so
-    // the user can retry. On success the browser takes over, except on
-    // desktop, where it stops on our return page and hands the code back
-    // through the person: show the box that asks for it, or the button sits
-    // on "Redirecting..." waiting for a callback that never arrives.
-    if (!result.ok) {
-      setOauthError(result.error);
-      setOauthPending(null);
+  async function handleEmailSubmit() {
+    if (emailBusy) return;
+    setEmailError(null);
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setEmailError(t('chooseMode.emailRequired'));
       return;
     }
-    if (result.awaitPastedCode) {
-      setOauthPending(null);
-      setPastedCode('');
+    if (cleanEmail.endsWith('@phrase.privacynotes.app')) {
+      setEmailError(t('chooseMode.emailReservedDomain'));
+      return;
+    }
+    if (emailMode === 'signup' && password.length < 8) {
+      setEmailError(t('chooseMode.passwordTooShort'));
+      return;
+    }
+    if (!password) {
+      setEmailError(t('chooseMode.invalidCredentials'));
+      return;
+    }
+
+    setEmailBusy(true);
+    warmAuthEdgeFunctions();
+    const result = emailMode === 'signup'
+      ? await signUpWithEmail(cleanEmail, password)
+      : await signInWithEmail(cleanEmail, password);
+    setEmailBusy(false);
+
+    if (!result.ok) {
+      const lower = result.error.toLowerCase();
+      if (lower.includes('already registered') || lower.includes('user_already_exists')) {
+        setEmailError(t('chooseMode.emailAlreadyExists'));
+      } else if (lower.includes('invalid login credentials') || lower.includes('invalid_credentials')) {
+        setEmailError(t('chooseMode.invalidCredentials'));
+      } else {
+        setEmailError(result.error);
+      }
     }
   }
 
   async function handleResume() {
     if (!resumable || resumeBusy) return;
-    setOauthError(null);
+    setResumeError(null);
     setResumeBusy(true);
     // An unsynced local vault whose OS keyring was locked at boot resumes straight
     // into local mode without contacting any server.
     if (isUnsyncedLocalVault()) {
       if (!(await unlockLocally(resumable))) {
-        setOauthError(t('signIn.failedUnexpectedly'));
+        setResumeError(t('signIn.failedUnexpectedly'));
       }
       setResumeBusy(false);
       return;
@@ -483,19 +474,7 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
     // (beta.privacynotes.app #213 item 7).
     const result = await signInWithPhrase(resumable, isTrustedDevice(), false, undefined, false);
     setResumeBusy(false);
-    if (!result.ok) setOauthError(result.error || t('chooseMode.resumeFailed'));
-  }
-
-  async function handlePastedCode() {
-    if (pasteBusy) return;
-    setOauthError(null);
-    setPasteBusy(true);
-    const result = await completeDesktopOAuth(pastedCode ?? '');
-    setPasteBusy(false);
-    // A success replaces this whole screen, so only a failure needs handling:
-    // keep the box open with the reason beside it, because the person is
-    // looking at the box rather than at the buttons above it.
-    if (!result.ok) setOauthError(result.error);
+    if (!result.ok) setResumeError(result.error || t('chooseMode.resumeFailed'));
   }
 
   // ---------- Default: normal login options ----------
@@ -524,62 +503,16 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
           >
             {resumeBusy ? t('chooseMode.resumeWorking') : t('chooseMode.resumeAction')}
           </Button>
-        </div>
-      )}
-
-      {/* Desktop OAuth stops on our return page, so the next step is here,
-          above both cards and in the accent colour: it is the one thing left
-          to do, and at the foot of a card it read as an afterthought. */}
-      {pastedCode !== null && (
-        <div className="rounded-2xl border-2 border-[var(--wl-pro)] bg-[var(--wl-tint-blue)] shadow-sm p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <div className="sm:w-56 sm:shrink-0">
-            <div className="text-body font-semibold text-[var(--wl-ink)]">
-              {t('chooseMode.desktopCodeTitle')}
-            </div>
-            <div className="text-small text-[var(--wl-sub)] mt-0.5">
-              {t('chooseMode.desktopCodeHint')}
-            </div>
-          </div>
-          <div className="flex-1 min-w-0 space-y-2">
-            <div className="flex flex-wrap gap-2 sm:flex-nowrap">
-              <TextField
-                type="text"
-                autoFocus
-                spellCheck={false}
-                autoCapitalize="none"
-                autoCorrect="off"
-                value={pastedCode}
-                onChange={(e) => setPastedCode(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter' && !isImeComposing(e)) void handlePastedCode(); }}
-                placeholder={t('chooseMode.desktopCodePlaceholder')}
-                className="basis-full sm:basis-0 flex-1 font-mono"
-              />
-              <Button
-                action="next"
-                variant="primary"
-                disabled={pasteBusy || !pastedCode.trim()}
-                onClick={() => void handlePastedCode()}
-                className="flex-1 sm:flex-none"
-              >
-                {pasteBusy ? t('auth:chooseMode.resumeWorking') : t('auth:chooseMode.resumeAction')}
-              </Button>
-              <Button
-                action="cancel"
-                disabled={pasteBusy}
-                onClick={() => { setPastedCode(null); setOauthError(null); }}
-              />
-            </div>
-            {oauthError && (
-              <p className="text-body text-danger">{oauthError}</p>
-            )}
-          </div>
+          {resumeError && (
+            <p className="text-body text-danger">{resumeError}</p>
+          )}
         </div>
       )}
 
       <div className="grid sm:grid-cols-2 gap-4">
-        {/* Easy & Convenient - OAuth providers */}
+        {/* Email & password - signup (no email verification) or sign in */}
         <div className="rounded-2xl border border-[var(--wl-line)] bg-[var(--wl-bg)] shadow-sm p-5 flex flex-col gap-3">
-          <div className="flex-1 flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center">
             <div className="mb-2 flex flex-wrap items-center justify-center gap-1.5">
               <Badge tone="success">{t('chooseMode.oneClickLogin')}</Badge>
             </div>
@@ -590,26 +523,76 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
               {t('chooseMode.easySubtitle')}
             </div>
           </div>
-          <div className="space-y-2">
-            {OAUTH_ORDER.map((p) => {
-              const { Icon, labelKey } = OAUTH_META[p];
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  disabled={OAUTH_OFF || oauthPending !== null}
-                  onClick={() => handleOAuth(p)}
-                  className="w-full rounded-lg border border-[var(--wl-line)] bg-[var(--wl-card)] px-4 py-3 font-medium text-[var(--wl-ink)] flex items-center justify-center gap-2.5 hover:bg-[var(--wl-tint)] transition disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  <Icon />
-                  {oauthPending === p ? t('chooseMode.redirecting') : t(labelKey)}
-                </button>
-              );
-            })}
+
+          <div className="grid grid-cols-2 gap-1 rounded-lg bg-[var(--wl-card)] p-1 border border-[var(--wl-line)]">
+            <button
+              type="button"
+              disabled={emailBusy}
+              onClick={() => { setEmailMode('signup'); setEmailError(null); }}
+              className={`rounded-md px-3 py-1.5 text-small font-medium transition ${
+                emailMode === 'signup'
+                  ? 'bg-[var(--wl-bg)] text-[var(--wl-ink)] shadow-sm'
+                  : 'text-[var(--wl-sub)] hover:text-[var(--wl-ink)]'
+              }`}
+            >
+              {t('chooseMode.emailSignUp')}
+            </button>
+            <button
+              type="button"
+              disabled={emailBusy}
+              onClick={() => { setEmailMode('signin'); setEmailError(null); }}
+              className={`rounded-md px-3 py-1.5 text-small font-medium transition ${
+                emailMode === 'signin'
+                  ? 'bg-[var(--wl-bg)] text-[var(--wl-ink)] shadow-sm'
+                  : 'text-[var(--wl-sub)] hover:text-[var(--wl-ink)]'
+              }`}
+            >
+              {t('chooseMode.emailSignIn')}
+            </button>
           </div>
-          {oauthError && pastedCode === null && (
-            <p className="text-body text-danger">{oauthError}</p>
-          )}
+
+          <form
+            className="space-y-2.5 flex-1 flex flex-col justify-end"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleEmailSubmit();
+            }}
+          >
+            <TextField
+              label={t('chooseMode.emailLabel')}
+              type="email"
+              value={email}
+              onChange={(e) => { setEmail(e.target.value); setEmailError(null); }}
+              placeholder={t('chooseMode.emailPlaceholder')}
+              autoComplete="email"
+              spellCheck={false}
+              autoCapitalize="none"
+              disabled={emailBusy}
+            />
+            <TextField
+              label={t('chooseMode.passwordLabel')}
+              type="password"
+              value={password}
+              onChange={(e) => { setPassword(e.target.value); setEmailError(null); }}
+              placeholder={t('chooseMode.passwordPlaceholder')}
+              autoComplete={emailMode === 'signup' ? 'new-password' : 'current-password'}
+              disabled={emailBusy}
+            />
+            {emailError && (
+              <p role="alert" className="text-body text-danger">{emailError}</p>
+            )}
+            <Button
+              type="submit"
+              action="next"
+              variant="primary"
+              disabled={emailBusy}
+              className="w-full py-3"
+            >
+              {emailBusy
+                ? t(emailMode === 'signup' ? 'chooseMode.creatingAccount' : 'chooseMode.signingIn')
+                : t(emailMode === 'signup' ? 'chooseMode.createAccountAction' : 'chooseMode.signInAction')}
+            </Button>
+          </form>
         </div>
 
         {/* Anonymous & Uncompromising - phrase auth */}
@@ -693,40 +676,15 @@ function ChooseMode({ onPick }: { onPick: (m: Mode) => void }) {
   );
 }
 
-/** Sign-in order: one list for every screen that offers the providers. */
-const OAUTH_ORDER = PROVIDER_ORDER;
-
-/** The provider logins return to use.privacynotes.app, never to the beta
- *  site, so on beta the buttons stay disabled and only the phrase signs in
- *  (GitHub #847). Spec: docs/internal/repos-runbook.md (section 2) */
-const OAUTH_OFF = isBetaHost();
-
-const OAUTH_META: Record<OAuthProvider, {
-  Icon: () => ReactNode;
-  labelKey: string;
-  /** The brand, printed untranslated in every language. */
-  name: string;
-}> = {
-  google: { Icon: GoogleIcon, labelKey: PROVIDER_CONTINUE_KEY.google, name: 'Google' },
-  apple: { Icon: AppleIcon, labelKey: PROVIDER_CONTINUE_KEY.apple, name: 'Apple' },
-  github: { Icon: GithubIcon, labelKey: PROVIDER_CONTINUE_KEY.github, name: 'GitHub' },
-};
-
-/**
- * The provider the OAuth session carries (`app_metadata.provider`, the claim
- * Settings reads): undefined while the read is in flight, null when it names
- * no provider offered here. Never a guess: a wrong name can send the reader to
- * a different, empty account on their next device.
- */
-function useSessionProvider(): OAuthProvider | null | undefined {
+function useSessionProviderLabel(): string | null | undefined {
   const { supabase } = useAuth();
-  const [provider, setProvider] = useState<OAuthProvider | null | undefined>(undefined);
+  const [provider, setProvider] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let cancelled = false;
     void supabase.auth.getSession().then(
       ({ data }) => {
         const claim = data.session?.user?.app_metadata?.provider;
-        if (!cancelled) setProvider(OAUTH_ORDER.find((p) => p === claim) ?? null);
+        if (!cancelled) setProvider(claim === 'email' ? 'Email' : null);
       },
       () => {
         if (!cancelled) setProvider(null);
@@ -740,7 +698,7 @@ function useSessionProvider(): OAuthProvider | null | undefined {
 }
 
 /**
- * Key custody choice screen for new OAuth users.
+ * Key custody choice screen for new Email users.
  * "Keep it simple & convenient" (custodial) vs "Maximum security & privacy" (self-custody).
  * Spec: docs/contrib/custodial-key-spec.md (one-way: custodial can upgrade later, self-custody cannot downgrade)
  */
@@ -756,7 +714,7 @@ function KeyCustodyChoice({ onBack }: { onBack: () => void }) {
   const [syncOn, setSyncOn] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const provider = useSessionProvider();
+  const provider = useSessionProviderLabel();
 
   async function handleContinue() {
     // The pause is set before the account opens, so the first sync never
@@ -812,7 +770,7 @@ function KeyCustodyChoice({ onBack }: { onBack: () => void }) {
         </div>
         <h3 className="text-heading font-bold text-[var(--wl-ink)] mt-3">
           {provider
-            ? t('custody.signedIn', { provider: OAUTH_META[provider].name })
+            ? t('custody.signedIn', { provider })
             : t('custody.signedInGeneric')}
         </h3>
         <p className="text-body text-[var(--wl-sub)]">
@@ -1045,7 +1003,8 @@ function CreatePhrase({
   const [failedFiles, setFailedFiles] = useState<ReadonlySet<string>>(() => new Set());
   const qrWrapperRef = useRef<HTMLDivElement | null>(null);
 
-  const words = phrase.split(' ');
+  const words = phrase.trim().split(/\s+/).filter(Boolean);
+  const normalizedPhrase = words.join(' ');
 
   // A new phrase of the picked length, in place: nothing was saved under the
   // one on screen, so what the person confirmed or saved starts over.
@@ -1059,7 +1018,7 @@ function CreatePhrase({
 
   async function copyPhrase() {
     try {
-      await navigator.clipboard.writeText(phrase);
+      await navigator.clipboard.writeText(normalizedPhrase);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -1102,7 +1061,7 @@ function CreatePhrase({
       }
     });
     if (!blob) return;
-    await savePhraseFile(blob, 'privacynotes-phrase-qr.png');
+    await savePhraseFile(blob, 'mynotes-phrase-qr.png');
   }
 
   return (
@@ -1128,6 +1087,14 @@ function CreatePhrase({
             {w}
           </div>
         ))}
+      </div>
+
+      <div
+        dir="ltr"
+        data-testid="phrase-single-line"
+        className="rounded-md bg-[var(--wl-bg)] border border-[var(--wl-line)] text-[var(--wl-ink)] px-3 py-2.5 text-body font-mono select-all break-words leading-relaxed"
+      >
+        {normalizedPhrase}
       </div>
 
 

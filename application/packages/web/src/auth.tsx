@@ -551,6 +551,10 @@ type AuthContextValue = {
   adoptWithProvider: (
     provider: OAuthProvider,
   ) => Promise<{ ok: true; awaitPastedCode?: boolean } | { ok: false; error: string }>;
+  adoptWithEmail: (
+    email: string,
+    password: string,
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
   /**
    * Authenticate the app-lock screen from this device's own data.
    *
@@ -587,6 +591,14 @@ type AuthContextValue = {
   signInWithOAuth: (
     provider: OAuthProvider
   ) => Promise<{ ok: true; awaitPastedCode?: boolean } | { ok: false; error: string }>;
+  signUpWithEmail: (
+    email: string,
+    password: string,
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
+  signInWithEmail: (
+    email: string,
+    password: string,
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
   /**
    * Finish a desktop sign-in from the code the person pasted back from the
    * return page. Desktop receives no callback of its own, because no desktop
@@ -3432,6 +3444,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     registerOAuthListener,
     handleWebOAuthCallback,
     signInWithOAuth,
+    signUpWithEmail,
+    signInWithEmail,
     completeDesktopOAuth,
     retryOAuthHydration,
     abandonOAuthHydration,
@@ -3523,6 +3537,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     removeBiometricCredential();
     removePinWrappedPhrase();
     return signInWithOAuth(provider);
+  }
+
+  async function adoptWithEmail(email: string, password: string) {
+    if (!holdsReplacedAccount()) return { ok: false as const, error: i18n.t('auth:signIn.failedUnexpectedly') };
+    endOlderTabs();
+    trustAwareStorage.removeItem(PHRASE_STORAGE_KEY);
+    removeBiometricCredential();
+    removePinWrappedPhrase();
+    return signInWithEmail(email, password);
   }
 
   // The screen of a replaced phrase over a change this device sent and did
@@ -4287,6 +4310,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         graduateLocalVault,
         revalidationExpired,
         signInWithOAuth,
+        signUpWithEmail,
+        signInWithEmail,
         completeDesktopOAuth,
         signOut,
         resolveDeviceLimit,
@@ -4300,6 +4325,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         adoptCustody,
         adoptNewPhrase,
         adoptWithProvider,
+        adoptWithEmail,
         phraseChangeActor,
         loadPhraseChange: phraseChangeModule,
         changePhrase,

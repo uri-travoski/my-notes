@@ -169,7 +169,7 @@ export function useOAuthFlows({
         }
         if (handled) return;
         const provider = session?.user?.app_metadata?.provider;
-        const eligible = provider === 'google' || provider === 'apple' || provider === 'github';
+        const eligible = provider === 'google' || provider === 'apple' || provider === 'github' || provider === 'email';
         // A stored provider session with the app lock's own copy of the
         // phrase on this device: the lock screen is the door, and its unlock
         // signs in from that copy. Asking the server for the phrase here
@@ -301,7 +301,7 @@ export function useOAuthFlows({
   // for its measurement only (custodial_release_take).
   // `wait`: the person said they do not have their other device, so the
   // release may start its wait (custodial_release_approval).
-  async function hydrateFromOAuthSession(accessToken: string, trust: boolean, verifiedProvider?: AccountOAuthProvider, expectedGeneration?: number, byHand = true, cause: 'start' | 'found' | 'retry' = 'start', wait = false) {
+  async function hydrateFromOAuthSession(accessToken: string, trust: boolean, verifiedProvider?: AccountOAuthProvider | 'email', expectedGeneration?: number, byHand = true, cause: 'start' | 'found' | 'retry' = 'start', wait = false) {
     return withBackendNetworkAllowed(async () => {
     // Abort marker: true once the user has started their own phrase
     // sign-in (or one is mid-flight). Checked before every side effect
@@ -336,7 +336,7 @@ export function useOAuthFlows({
     }
     accessToken = session.access_token;
     const provider = verifiedProvider ?? session.user.app_metadata?.provider;
-    if (provider !== 'google' && provider !== 'apple' && provider !== 'github') {
+    if (provider !== 'google' && provider !== 'apple' && provider !== 'github' && provider !== 'email') {
       setAuth({ status: 'onboarding' });
       return;
     }
@@ -1049,6 +1049,54 @@ export function useOAuthFlows({
     });
   }
 
+  async function signUpWithEmail(email: string, password: string) {
+    return withBackendNetworkAllowed(async () => {
+      try {
+        await signOutFinishSettled();
+        const gen = ++userAuthGen.current;
+        setTabTrust(true);
+        oauthExchangeInFlight.current = true;
+        try {
+          const { data, error } = await supabase.auth.signUp({ email, password });
+          if (error) return { ok: false as const, error: error.message };
+          if (!data.session?.access_token) {
+            return { ok: false as const, error: 'Could not start email session.' };
+          }
+          await hydrateFromOAuthSession(data.session.access_token, true, 'email', gen, true, 'start');
+          return { ok: true as const };
+        } finally {
+          oauthExchangeInFlight.current = false;
+        }
+      } catch (err) {
+        return { ok: false as const, error: (err as Error).message };
+      }
+    });
+  }
+
+  async function signInWithEmail(email: string, password: string) {
+    return withBackendNetworkAllowed(async () => {
+      try {
+        await signOutFinishSettled();
+        const gen = ++userAuthGen.current;
+        setTabTrust(true);
+        oauthExchangeInFlight.current = true;
+        try {
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) return { ok: false as const, error: error.message };
+          if (!data.session?.access_token) {
+            return { ok: false as const, error: 'Could not start email session.' };
+          }
+          await hydrateFromOAuthSession(data.session.access_token, true, 'email', gen, true, 'start');
+          return { ok: true as const };
+        } finally {
+          oauthExchangeInFlight.current = false;
+        }
+      } catch (err) {
+        return { ok: false as const, error: (err as Error).message };
+      }
+    });
+  }
+
   /** Give up on a failed hydration: local sign-out, back to sign-in options. */
   async function abandonOAuthHydration() {
     userAuthGen.current++;
@@ -1061,6 +1109,8 @@ export function useOAuthFlows({
     registerOAuthListener,
     handleWebOAuthCallback,
     signInWithOAuth,
+    signUpWithEmail,
+    signInWithEmail,
     completeDesktopOAuth,
     retryOAuthHydration,
     abandonOAuthHydration,

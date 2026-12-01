@@ -5,27 +5,21 @@
  * one keeps it away from `navigator.share`.
  */
 
-export const PHRASE_FILE_NAME = 'privacynotes-recovery-phrase.txt';
+export const PHRASE_FILE_NAME = 'mynotes-recovery-phrase.txt';
+
+/** Collapse whitespace so recovery phrases always copy and export with one space between words. */
+export function normalizePhraseLine(phrase: string): string {
+  return phrase.trim().split(/\s+/).filter(Boolean).join(' ');
+}
 
 /**
- * The words appear twice by design. The numbered list is for reading and
- * for copying onto paper; the single line under it is the only form the
- * sign-in field accepts, because BIP-39 validation splits the input on
- * single spaces and rejects a paste that carries numbering or line breaks.
+ * Exports the recovery phrase as a single space-separated line
+ * (`word1 word2 word3 ...`) so users can copy and paste it directly
+ * into the sign-in field.
  */
 export function buildPhraseFile(
   phrase: string,
-  strings: { title: string; oneLine: string; footer: string },
+  _strings?: { title: string; oneLine: string; footer: string },
 ): string {
-  return [
-    strings.title,
-    '',
-    ...phrase.split(' ').map((w, i) => `${i + 1}. ${w}`),
-    '',
-    strings.oneLine,
-    phrase,
-    '',
-    strings.footer,
-    '',
-  ].join('\n');
+  return `${normalizePhraseLine(phrase)}\n`;
 }

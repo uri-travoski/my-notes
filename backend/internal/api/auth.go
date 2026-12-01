@@ -160,6 +160,14 @@ func (s *Server) handleAuthSignup(w http.ResponseWriter, r *http.Request) {
 	provider := "anonymous"
 	if !isAnon {
 		lower := strings.ToLower(strings.TrimSpace(body.Email))
+		if !strings.Contains(lower, "@") || strings.HasSuffix(lower, "@"+crypto.AuthEmailDomain) {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"code": "validation_failed", "message": "Please enter a valid email address"})
+			return
+		}
+		if len(body.Password) < 8 {
+			writeJSON(w, http.StatusUnprocessableEntity, map[string]any{"code": "weak_password", "message": "Password should be at least 8 characters"})
+			return
+		}
 		emailPtr = &lower
 		h, err := crypto.HashPassword(body.Password)
 		if err != nil {

@@ -31,7 +31,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-change-me-32-byte-jwt-signing-secret-0123456789}
       ANON_KEY: ${ANON_KEY:-mynotes-selfhosted-anon-key}
       STAMP_SECRET: ${STAMP_SECRET:-change-me-stamp-secret}
-      CUSTODIAL_MASTER_KEY: ${CUSTODIAL_MASTER_KEY:-}
+      CUSTODIAL_MASTER_KEY: ${CUSTODIAL_MASTER_KEY:-change-me-custodial-master-key-0123456789}
       STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
       BLOB_DIR: /data/blobs
       S3_ENDPOINT: ${S3_ENDPOINT:-}

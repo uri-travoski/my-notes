@@ -41,7 +41,7 @@ func Load() Config {
 	}
 	stampSecret := envOr("STAMP_SECRET", jwtSecret)
 	anonKey := envOr("ANON_KEY", "mynotes-selfhosted-anon-key")
-	custodialKey := envOr("CUSTODIAL_MASTER_KEY", "")
+	custodialKey := envOr("CUSTODIAL_MASTER_KEY", jwtSecret)
 
 	corsRaw := envOr("CORS_ORIGINS", "*")
 	var corsOrigins []string

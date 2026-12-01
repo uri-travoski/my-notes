@@ -5,7 +5,7 @@ import { useAuth } from './auth';
 import { useAccountLogins } from './accountLogins';
 import { AccountConnectionError, beginAccountConnection, type AccountConnection } from './accountConnection';
 import { accountErrorKey, AccountSignInSetup } from './AccountSignInSetup';
-import { ConnectedAccounts, ProviderLabel, type ConnectedAccountProvider } from './ConnectedAccounts';
+import { ConnectedAccounts, type ConnectedAccountProvider } from './ConnectedAccounts';
 import { mfaSessionIdentity } from './sessionWriteGuard';
 import { isDemoMode } from './demo';
 import { SETTINGS_HELP, SectionEyebrow } from './settingsUI';
@@ -109,14 +109,17 @@ function RealAccountLoginsPanel({ onOpenCustody, onOpenPhrase, autoFocus }: { on
     {status && (!status.managed || status.wrong_login || status.deleted) ? <>
       <SectionEyebrow setting="account.connectedAccounts" icon={SignIn}>{t('connectedAccounts.title')}</SectionEyebrow>
       {!status.managed && signedIn && <>
-        <p className={SETTINGS_HELP}>{t('connectedAccounts.description')}</p>
-        <div className="divide-y divide-divider rounded-md border border-divider">
-          {PROVIDERS.map((provider) => <div key={provider} className="flex items-center justify-between gap-2 p-3">
-            <ProviderLabel provider={provider} detail={signedIn.provider === provider ? signedIn.email || t('connectedAccounts.emailHidden') : undefined} />
-            {signedIn.provider === provider && <Badge tone="info">{t('connectedAccounts.signedInNow')}</Badge>}
-          </div>)}
-        </div>
-        {!signedIn.provider && <p className={SETTINGS_HELP}>{t('connectedAccounts.signedInPhrase')}</p>}
+        {signedIn.email && !signedIn.email.endsWith('@phrase.privacynotes.app') ? (
+          <div className="flex items-center justify-between gap-2 rounded-md border border-divider p-3">
+            <div className="min-w-0">
+              <p className="text-body text-pn">Email</p>
+              <p className="break-all text-small text-pn-soft">{signedIn.email}</p>
+            </div>
+            <Badge tone="info">{t('connectedAccounts.signedInNow')}</Badge>
+          </div>
+        ) : (
+          <p className={SETTINGS_HELP}>{t('connectedAccounts.signedInPhrase')}</p>
+        )}
       </>}
       <AccountSignInSetup purpose="accounts" onReady={() => { void account.refresh().catch(() => {}); }} />
     </> : <ConnectedAccounts

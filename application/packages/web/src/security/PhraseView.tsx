@@ -64,7 +64,8 @@ export function PhraseView({
   hasPin?: boolean;
 }) {
   const { t } = useTranslation('security');
-  const words = phrase.trim().split(/\s+/);
+  const words = phrase.trim().split(/\s+/).filter(Boolean);
+  const normalizedPhrase = words.join(' ');
   // A longer phrase gets a third column and a larger QR, so it keeps the
   // module size a 12-word QR has at 180 px (measured on the longest words).
   const long = words.length > 12;
@@ -105,7 +106,7 @@ export function PhraseView({
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(phrase);
+      await navigator.clipboard.writeText(normalizedPhrase);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -137,7 +138,7 @@ export function PhraseView({
     });
     if (!blob) return;
 
-    const filename = 'privacynotes-phrase-qr.png';
+    const filename = 'mynotes-phrase-qr.png';
 
     // Download only. Never route this through `navigator.share` - the
     // QR decrypts the entire vault, and the system share sheet would
@@ -198,6 +199,14 @@ export function PhraseView({
                 {w}
               </div>
             ))}
+          </div>
+
+          <div
+            dir="ltr"
+            data-testid="phrase-single-line"
+            className="rounded bg-track border border-divider text-pn px-2.5 py-2 text-small font-mono select-all break-words leading-relaxed"
+          >
+            {normalizedPhrase}
           </div>
 
           {/* Cover them again, by hand or when the minute runs out. Sits

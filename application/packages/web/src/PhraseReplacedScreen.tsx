@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuth, type OAuthProvider } from './auth';
-import { NO_TEXT_ASSIST } from './formFields';
+import { useAuth } from './auth';
 import { ConfirmModal } from './ConfirmModal';
 import { db } from './db';
 import { BoxArrowUp, Key, QrCode, SignOut, UserCircle } from './icons';
 import { listNotes } from './notesRepo';
-import { PROVIDER_CONTINUE_KEY, PROVIDER_ICON, PROVIDER_ORDER } from './providerIcons';
 import { QrScannerModal } from './QrScannerModal';
 import { isTrustedDevice } from './trustStorage';
 import { Button, Callout, Divider, FieldLabel, Modal, PhraseInput, RowTitle, SETTINGS_HELP, SETTINGS_ROW, TextField } from './ui';
@@ -36,15 +34,15 @@ import { loadLocalSettings } from './userSettings';
  */
 export function PhraseReplacedScreen() {
   const { t } = useTranslation(['auth', 'settings']);
-  const { auth, adoptNewPhrase, adoptWithProvider, completeDesktopOAuth, signOut } = useAuth();
+  const { auth, adoptNewPhrase, adoptWithEmail, signOut } = useAuth();
   const [phrase, setPhrase] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
   // The phrase waiting for the account-switch answer.
   const [switchFor, setSwitchFor] = useState<string | null>(null);
-  // Non-null once a desktop provider sign-in waits for the code the browser shows.
-  const [pastedCode, setPastedCode] = useState<string | null>(null);
   const [exported, setExported] = useState<'idle' | 'busy' | 'done' | 'failed'>('idle');
   const [askSignOut, setAskSignOut] = useState(false);
   if (auth.status !== 'phrase_replaced') return null;
@@ -71,23 +69,16 @@ export function PhraseReplacedScreen() {
     );
   }
 
-  async function withProvider(provider: OAuthProvider) {
+  async function withEmail() {
     if (busy) return;
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
+      setError(t('chooseMode.invalidCredentials'));
+      return;
+    }
     setBusy(true);
     setError(null);
-    const result = await adoptWithProvider(provider);
-    setBusy(false);
-    // On the web the browser leaves for the provider. A desktop stops on our
-    // return page and the person carries the code across.
-    if (!result.ok) setError(result.error);
-    else if (result.awaitPastedCode) setPastedCode('');
-  }
-
-  async function finishProvider() {
-    if (busy || !pastedCode?.trim()) return;
-    setBusy(true);
-    setError(null);
-    const result = await completeDesktopOAuth(pastedCode);
+    const result = await adoptWithEmail(cleanEmail, password);
     setBusy(false);
     if (!result.ok) setError(result.error);
   }
@@ -155,39 +146,39 @@ export function PhraseReplacedScreen() {
       {isCustodial && (
         <div>
           <Divider />
-          <div className="space-y-3 pt-4">
+          <form
+            className="space-y-3 pt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void withEmail();
+            }}
+          >
             <div>
               <RowTitle icon={UserCircle}>{t('phraseReplaced.providerTitle')}</RowTitle>
               <p className={SETTINGS_HELP}>{t('phraseReplaced.providerBody')}</p>
             </div>
-            <div className="flex flex-col gap-2">
-              {PROVIDER_ORDER.map((p) => {
-                const Icon = PROVIDER_ICON[p];
-                return (
-                  <Button key={p} icon={<Icon />} disabled={busy} onClick={() => void withProvider(p)}>
-                    {t(PROVIDER_CONTINUE_KEY[p])}
-                  </Button>
-                );
-              })}
-            </div>
-            {pastedCode !== null && (
-              <div className="space-y-2">
-                <TextField
-                  label={t('chooseMode.desktopCodeTitle')}
-                  hint={t('chooseMode.desktopCodeHint')}
-                  placeholder={t('chooseMode.desktopCodePlaceholder')}
-                  value={pastedCode}
-                  onChange={(e) => setPastedCode(e.target.value)}
-                  autoComplete="off"
-                  {...NO_TEXT_ASSIST}
-                  disabled={busy}
-                />
-                <Button action="next" disabled={busy || !pastedCode.trim()} onClick={() => void finishProvider()}>
-                  {t('chooseMode.resumeAction')}
-                </Button>
-              </div>
-            )}
-          </div>
+            <TextField
+              label={t('chooseMode.emailLabel')}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t('chooseMode.emailPlaceholder')}
+              autoComplete="email"
+              disabled={busy}
+            />
+            <TextField
+              label={t('chooseMode.passwordLabel')}
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t('chooseMode.passwordPlaceholder')}
+              autoComplete="current-password"
+              disabled={busy}
+            />
+            <Button type="submit" action="next" variant="primary" disabled={busy || !email.trim() || !password}>
+              {t('chooseMode.signInAction')}
+            </Button>
+          </form>
         </div>
       )}
 
